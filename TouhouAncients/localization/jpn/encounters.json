@@ -19,7 +19,7 @@
   "TOUHOUANCIENTS-HAKUREI_REIMU_ENCOUNTER.bgm": "少女綺想曲　～ Capriccio",
 
   "TOUHOUANCIENTS-REMILIA_SCARLET_ENCOUNTER.title": "レミリア・スカーレット",
-  "TOUHOUANCIENTS-REMILIA_SCARLET_ENCOUNTER.loss": "{character}の運命は[gold]{encounter}[/gold]の威厳の下で終わりを告げた。",
+  "TOUHOUANCIENTS-REMILIA_SCARLET_ENCOUNTER.loss": "{character}の運命は[red]{encounter}[/red]の威厳に征服された。",
 
   "TOUHOUANCIENTS-KOMEJI_SATORI_ENCOUNTER.title": "古明地さとり",
   "TOUHOUANCIENTS-KOMEJI_SATORI_ENCOUNTER.loss": "[gold]{encounter}[/gold]は{character}の意図をすべて見抜いた。",
@@ -40,7 +40,7 @@
   "TOUHOUANCIENTS-MEDICINE_MELANCHOLY_ENCOUNTER.bgm": "ポイズンボディ　～ Forsaken Doll",
 
   "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.title": "蓬莱山輝夜",
-  "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.loss": "{character}の旅は[gold]{encounter}[/gold]の魅力の前に幕を閉じた。",
+  "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.loss": "{character}は[gold]{encounter}[/gold]の魅力と謎かけの前にひれ伏した。",
   "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.loss.mokou": "それは[gold]永遠に終わらない死闘の宿命[/gold]の一片にすぎない。",
   "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.bgm": "竹取飛翔　～ Lunatic Princess",
 

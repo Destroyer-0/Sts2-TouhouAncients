@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Threading.Tasks;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
@@ -25,12 +24,6 @@ namespace TouhouAncients.Scripts.relics.Akyuu;
 public class FantasyChronicle : TouhouAncientRelics
 {
     private const string CardListKey = "CardList";
-
-    private static readonly MethodInfo? GetStarterCardMethod = typeof(ArchaicTooth).GetMethod(
-        "GetTranscendenceStarterCard", BindingFlags.NonPublic | BindingFlags.Instance, null, [typeof(Player)], null);
-
-    private static readonly MethodInfo? GetTransformedCardMethod = typeof(ArchaicTooth).GetMethod(
-        "GetTranscendenceTransformedCard", BindingFlags.NonPublic | BindingFlags.Instance, null, [typeof(CardModel)], null);
 
     private List<IHoverTip> _extraHoverTips = [];
     private ModelId? _dustyTomeCard;
@@ -189,15 +182,14 @@ public class FantasyChronicle : TouhouAncientRelics
     }
 
     /// <summary>
-    /// 照「虹光之梦」反射调原版私有方法：牌组里可升华的起手牌 → 对应的升华牌。
-    /// BaseLib / RitsuLib 都改的是这两个方法读的表，所以一次覆盖全部来源。
+    /// 照「虹光之梦」复用原版 SetupForPlayer：牌组里可升华的起手牌 → 对应的升华牌。
+    /// 必须用可变克隆并补上 Owner：canonical 实例读 Owner 会抛，而第三方 patch（Flandre）会读它。
     /// </summary>
     private static SerializableCard? ResolveToothCard(Player player)
     {
-        ArchaicTooth canonical = ModelDb.Relic<ArchaicTooth>();
-        if (GetStarterCardMethod?.Invoke(canonical, [player]) is not CardModel starter) return null;
-        if (GetTransformedCardMethod?.Invoke(canonical, [starter]) is not CardModel transformed) return null;
+        var tooth = (ArchaicTooth)ModelDb.Relic<ArchaicTooth>().MutableClone();
+        tooth.Owner = player;
 
-        return transformed.ToSerializable();
+        return tooth.SetupForPlayer(player) ? tooth.AncientCard : null;
     }
 }
