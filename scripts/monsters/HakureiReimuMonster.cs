@@ -122,8 +122,8 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
     // --- 台词 ---
 
     /// <summary>
-    /// 切换进入梦想天生时的台词。仅由「无差别降伏」计数归零强制切换意图时播放
-    /// （<see cref="ForceDreamNatureNext"/>），开场固定的第一回合梦想天生不播放。
+    /// 切换进入梦想天生时的台词。仅由「无差别降伏」计数归零强制切换时、在准备演出开始时播放
+    /// （见 <see cref="PlayFantasyNaturePrepAnimation"/>），开场固定的第一回合梦想天生不播放。
     /// </summary>
     private static readonly LocString _fantasyNatureLine =
         new LocString("monsters", "TOUHOUANCIENTS-HAKUREI_REIMU_MONSTER.moves.FANTASY_NATURE.banter");
@@ -180,9 +180,11 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
     /// 梦想天生准备演出：先播放 jump_rise 动画并向上移动 80 像素，抵达目标位置后依次播放
     /// spell_1（不循环）与 spell_2（循环）。演出期间禁止受击动画（不播 hurt），
     /// 结束后保持 spell_2 循环姿态，等待梦想天生攻击（攻击落地后由 <see cref="FantasyNatureMove"/> 恢复）。
+    /// <paramref name="playBanter"/>：仅无差别降伏强制切换时播台词，开场固定的第一回合梦想天生不播。
     /// </summary>
-    private async Task PlayFantasyNaturePrepAnimation()
+    private async Task PlayFantasyNaturePrepAnimation(bool playBanter = false)
     {
+
         _isFantasyNaturePrepAnimating = true;
         NCreature? creatureNode = base.Creature.GetCreatureNode();
         Node2D? body = creatureNode?.Visuals.GetCurrentBody();
@@ -196,6 +198,10 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
             riseTween.TweenProperty(body, "position", _fantasyNatureLiftOffset.Value, 0.3f)
                 .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
             await Cmd.Wait(0.35f);
+        }
+        if (playBanter)
+        {
+            TalkCmd.Play(_fantasyNatureLine, base.Creature, VfxColor.White);
         }
 
         // 进入梦想天生：同步获得翱翔
@@ -217,8 +223,32 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
     {
         if (_dreamNatureMove == null) return;
 
-        // 切换进入梦想天生的台词（本方法只由无差别降伏触发，故第一回合的固定梦想天生不会播放）
-        TalkCmd.Play(_fantasyNatureLine, base.Creature, VfxColor.White);
+        // 出招中：等准备演出（飞到天上）播完再切意图，否则头顶意图伤害会提前刷新成梦想天生
+        if (IsExecutingMove)
+        {
+            _pendingDreamNatureNext = true;
+            return;
+        }
+
+        // 不在出招中（反弹伤害等）：此时无人会再收尾，立即摆出施法姿态
+        if (!_isFantasyNaturePrepAnimating)
+        {
+            await RetractAllAmulets();
+            await PlayFantasyNaturePrepAnimation(playBanter: true);
+        }
+
+        // 准备演出（飞到天上）播完后才切意图，避免头顶伤害提前刷新
+        SwitchIntentToDreamNature();
+    }
+
+    /// <summary>
+    /// 真正切到梦想天生：接回原序列、刷新头顶意图，并把无差别降伏计数复位。
+    /// 台词在准备演出开始时播放（见 <see cref="PlayFantasyNaturePrepAnimation"/>），不在这里重复。
+    /// </summary>
+    private void SwitchIntentToDreamNature()
+    {
+        _pendingDreamNatureNext = false;
+        if (_dreamNatureMove == null) return;
 
         // 保存当前技能的下一个意图：梦想天生执行后继续原序列
         MonsterState? originalNext = base.NextMove?.FollowUpState;
@@ -231,12 +261,7 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
         _dreamNatureMove.MustPerformOnceBeforeTransitioning = true;
         base.SetMoveImmediate(_dreamNatureMove, forceTransition: true);
 
-        // 不在出招中（反弹伤害等）：此时无人会再收尾，立即摆出施法姿态
-        if (!IsExecutingMove && !_isFantasyNaturePrepAnimating)
-        {
-            await RetractAllAmulets();
-            await PlayFantasyNaturePrepAnimation();
-        }
+        base.Creature.GetPower<IndiscriminateSubjugationPower>()?.ResetHitsLeft();
     }
 
     // --- 状态机 ---
@@ -639,8 +664,11 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
 
     private bool IsExecutingMove => _moveDepth > 0;
 
+    /// <summary>无差别降伏在出招中登记的意图切换，等准备演出（飞到天上）播完再应用。</summary>
+    private bool _pendingDreamNatureNext;
+
     /// <summary>
-    /// 包一层技能执行体，统计「是否正在出招」。无差别降伏会在攻击结算中途切意图，
+    /// 包一层技能执行体，统计「是否正在出招」。无差别降伏会在攻击结算中途登记意图切换，
     /// 需要区分「出招中断诉求→交给收尾」与「非出招期诉求（如反弹伤害）→立即补播」。
     /// </summary>
     private Func<IReadOnlyList<Creature>, Task> TrackMove(Func<IReadOnlyList<Creature>, Task> move)
@@ -673,7 +701,7 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
     private HakureiReimuVisuals? ReimuVisuals =>
         base.Creature.GetCreatureNode()?.Visuals as HakureiReimuVisuals;
 
-    /// <summary>下一意图是否为梦想天生（无差别降伏在本次攻击过程中已完成切换）。</summary>
+    /// <summary>下一意图是否为梦想天生（无差别降伏在本次技能收尾时已完成切换）。</summary>
     private bool IsDreamNatureNext =>
         _dreamNatureMove != null && ReferenceEquals(base.NextMove, _dreamNatureMove);
 
@@ -702,12 +730,13 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
     }
 
     /// <summary>
-    /// 攻击收尾：若下一意图已切到梦想天生，则收回灵符、补播准备演出并返回 true，
-    /// 调用方据此跳过落地与回循环。必须等到当前技能动画播完才调用——无差别降伏是在攻击结算中就切意图的。
+    /// 攻击收尾：先播准备演出（飞到天上），播完才应用无差别降伏登记的意图切换；
+    /// 下一意图为梦想天生时收回灵符并返回 true。
     /// </summary>
     private async Task<bool> TryHoldDreamNaturePoseAsync()
     {
-        if (!IsDreamNatureNext)
+        // 出招中登记的意图切换：等准备演出播完再刷新头顶意图伤害
+        if (!_pendingDreamNatureNext && !IsDreamNatureNext)
         {
             return false;
         }
@@ -717,18 +746,24 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
             // 灵符已全部激活：先渐隐收回，再落回原位（升空高度按「原位 + 100px」重算）
             await RetractAllAmulets();
             SnapBodyPosition(Vector2.Zero);
-            await PlayFantasyNaturePrepAnimation();
-            return true;
+            await PlayFantasyNaturePrepAnimation(playBanter: _pendingDreamNatureNext);
         }
-
-        // 演出已被后续位移动画打断：拉回升空高度并恢复 spell_2 姿态
-        if (_fantasyNatureLiftOffset is { } lift)
+        else
         {
-            SnapBodyPosition(lift);
+            // 演出已被后续位移动画打断：拉回升空高度并恢复 spell_2 姿态
+            if (_fantasyNatureLiftOffset is { } lift)
+            {
+                SnapBodyPosition(lift);
+            }
+
+            Anim.Trigger("spell_2");
+            await Cmd.Wait(0.2f);
         }
 
-        Anim.Trigger("spell_2");
-        await Cmd.Wait(0.2f);
+        if (_pendingDreamNatureNext)
+        {
+            SwitchIntentToDreamNature();
+        }
         return true;
     }
 
