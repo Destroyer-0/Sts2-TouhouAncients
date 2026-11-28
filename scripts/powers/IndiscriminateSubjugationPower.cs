@@ -20,6 +20,7 @@ namespace TouhouAncients.Scripts.powers;
 /// 倒计时显示与凋萎存在（WitheringPresencePower）一致：图标上直接显示剩余次数。
 /// 多人模式下按"段"计数（参考化石追踪者的吮吸 SuckPower）：一段攻击内无论命中多少个玩家，
 /// 只要其中任一玩家受到未被格挡的伤害就只计 1 次，而不是按玩家数量累加。
+/// 灵梦的非技能未格挡伤害（倒映反伤等）由本类的 <see cref="AfterDamageGiven"/> 补计 1 次。
 /// </summary>
 public sealed class IndiscriminateSubjugationPower : TouhouAncientPowerModel
 {
@@ -67,8 +68,22 @@ public sealed class IndiscriminateSubjugationPower : TouhouAncientPowerModel
     }
 
     /// <summary>
-    /// 减少梦想天生计数（HitsLeft）：「降神」等效果使用。
-    /// 计数不会低于 0；归零后仍由 <see cref="AfterAttack"/> 在造成伤害时触发意图切换。
+    /// 非技能来源的未被格挡伤害（倒映反伤等都是 ValueProp.Unpowered）也计入无差别降伏。
+    /// 技能攻击带 ValueProp.Move，已由 <see cref="AfterAttack"/> 按段计数，这里跳过避免重复。
+    /// </summary>
+    public override async Task AfterDamageGiven(PlayerChoiceContext choiceContext, Creature? dealer, DamageResult result,
+        ValueProp props, Creature target, CardModel? cardSource)
+    {
+        if (dealer != base.Owner) return;
+        if (props.HasFlag(ValueProp.Move)) return;
+        if (result.UnblockedDamage <= 0) return;
+
+        await DecreaseHitsLeft(1);
+    }
+
+    /// <summary>
+    /// 减少梦想天生计数（HitsLeft）：「降神」、倒映反伤等效果使用。
+    /// 计数不会低于 0；归零后由 <see cref="TryTrigger"/> 触发意图切换。
     /// </summary>
     public async Task DecreaseHitsLeft(int amount)
     {
@@ -91,14 +106,20 @@ public sealed class IndiscriminateSubjugationPower : TouhouAncientPowerModel
     {
         if (base.DynamicVars[_hitsLeftKey].IntValue <= 0 && base.Owner.Monster is HakureiReimuMonster reimu)
         {
-            // 等待本次命中特效播放完毕后，将意图切换至梦想天生（并同步进入翱翔）
+            // 意图切换与计数复位同一时刻进行；出招中会延后到本次技能动画播完
+            // （见 HakureiReimuMonster.SwitchIntentToDreamNature），避免动画中途就刷新头顶意图伤害
             shouldTriggerThisTurn = false;
             await Cmd.Wait(0.5f);
             Flash();
             await reimu.ForceDreamNatureNext();
-            base.DynamicVars[_hitsLeftKey].BaseValue = _baseHitsLeft;
-            InvokeDisplayAmountChanged();
         }
+    }
+
+    /// <summary>计数复位：梦想天生意图真正切换后由怪物调用。</summary>
+    public void ResetHitsLeft()
+    {
+        base.DynamicVars[_hitsLeftKey].BaseValue = _baseHitsLeft;
+        InvokeDisplayAmountChanged();
     }
 
     public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
