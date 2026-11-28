@@ -17,5 +17,9 @@
 
   "TOUHOUANCIENTS-REBELLION_TIDE.title": "叛乱之潮",
   "TOUHOUANCIENTS-REBELLION_TIDE.description": "成为鬼人正邪的征招对象，打出后重置为[purple]魔力躁动[/purple]。",
-  "TOUHOUANCIENTS-REBELLION_TIDE.extraCardText": "起义的狂徒"
+  "TOUHOUANCIENTS-REBELLION_TIDE.extraCardText": "起义的狂徒",
+
+  "TOUHOUANCIENTS-CONSPIRACY.title": "阴谋",
+  "TOUHOUANCIENTS-CONSPIRACY.description": "打出此牌时，向你的[gold]抽牌堆[/gold]顶加入一张[gold]虚构都市[/gold]。",
+  "TOUHOUANCIENTS-CONSPIRACY.extraCardText": "此乃真实？！"
 }
