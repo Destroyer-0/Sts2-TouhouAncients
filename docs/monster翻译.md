@@ -127,13 +127,13 @@
 | KIRISAME_MARISA_ENCOUNTER | Marisa Kirisame | {character} fell before the dazzling, overwhelming firepower of [gold]{encounter}[/gold]. |
 | WATARI_NINA_ENCOUNTER | Nina Watari | {character} lost the will to fight amid the conspiracy theories touted by [gold]{encounter}[/gold]. |
 | KOTIYA_SANAE_ENCOUNTER | Sanae Kochiya | {character} failed to bring about a miracle great enough to overcome [aqua]the living god[/aqua] [gold]{encounter}[/gold]. |
-| REMILIA_SCARLET_ENCOUNTER | Remilia Scarlet | {character}'s fate came to an end beneath the majesty of [gold]{encounter}[/gold]. |
+| REMILIA_SCARLET_ENCOUNTER | Remilia Scarlet | {character}'s fate was conquered by the majesty of [red]{encounter}[/red]. |
 | KOMEJI_SATORI_ENCOUNTER | Satori Komeji | [gold]{encounter}[/gold] saw through every intention of {character}. |
 | HINANAWI_TENSHI_ENCOUNTER | Tenshi Hinanawi | {character} lowered their proud head before [gold]{encounter}[/gold]. |
 | INABA_TEWI_ENCOUNTER | Tewi Inaba | {character} stepped right into a trap long prepared by [gold]{encounter}[/gold]. |
 | KIJIN_SEIJA_ENCOUNTER | Seija Kijin | [gold]{encounter}[/gold] flipped the scales tipping toward {character}'s victory. |
 | MEDICINE_MELANCHOLY_ENCOUNTER | Medicine Melancholy | {character} slumbers in [gold]{encounter}[/gold]'s sea of lily of the valley. |
-| HOURAISAN_KAGUYA_ENCOUNTER | Kaguya Houraisan | {character}'s journey came to an end beneath the allure of [gold]{encounter}[/gold]. |
+| HOURAISAN_KAGUYA_ENCOUNTER | Kaguya Houraisan | {character} fell to their knees before the allure and riddles of [gold]{encounter}[/gold]. |
 | HOURAISAN_KAGUYA_ENCOUNTER.loss.mokou | （妹红彩蛋） | Just a single grain in the [gold]endless fate of deadly duels[/gold]. |
 | SAIGYOUJI_YUYUKO_ENCOUNTER | Yuyuko Saigyouji | [gold]{encounter}[/gold] brought [purple]death[/purple] itself to {character}. |
 | JUNKO_ENCOUNTER | Junko | {character} submitted to the absolute power of [gold]{encounter}[/gold]. |

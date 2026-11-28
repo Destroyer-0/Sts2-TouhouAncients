@@ -19,7 +19,7 @@
   "TOUHOUANCIENTS-HAKUREI_REIMU_ENCOUNTER.bgm": "少女绮想曲　～ Capriccio",
 
   "TOUHOUANCIENTS-REMILIA_SCARLET_ENCOUNTER.title": "蕾米莉亚·斯卡雷特",
-  "TOUHOUANCIENTS-REMILIA_SCARLET_ENCOUNTER.loss": "{character}的命运终止于[gold]{encounter}[/gold]的威严之下。",
+  "TOUHOUANCIENTS-REMILIA_SCARLET_ENCOUNTER.loss": "{character}的命运被[red]{encounter}[/red]的威严所征服。",
 
   "TOUHOUANCIENTS-KOMEJI_SATORI_ENCOUNTER.title": "古明地觉",
   "TOUHOUANCIENTS-KOMEJI_SATORI_ENCOUNTER.loss": "[gold]{encounter}[/gold]看穿了{character}的一切意图。",
@@ -40,7 +40,7 @@
   "TOUHOUANCIENTS-MEDICINE_MELANCHOLY_ENCOUNTER.bgm": "剧毒身体　～ Forsaken Doll",
 
   "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.title": "蓬莱山辉夜",
-  "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.loss": "{character}的旅途终止于[gold]{encounter}[/gold]的石榴裙下。",
+  "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.loss": "{character}拜倒在[gold]{encounter}[/gold]的石榴裙与谜题之下。",
   "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.loss.mokou": "只是那[gold]永无尽头的死斗宿命[/gold]中的一粟而已。",
   "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.bgm": "竹取飞翔　～ Lunatic Princess",
 

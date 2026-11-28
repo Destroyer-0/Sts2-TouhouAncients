@@ -8,11 +8,11 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
-using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Cards;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
+using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.ValueProps;
 using TouhouAncients.Scripts.cards;
 using TouhouAncients.Scripts.powers;
@@ -21,34 +21,39 @@ using Void = MegaCrit.Sts2.Core.Models.Cards.Void;
 namespace TouhouAncients.Scripts.monsters;
 
 /// <summary>
-/// 渡里贝子：先古之民挑战 Boss。
-/// 开局不是满血；三次蜃影阴谋结束后失去「觉醒之贝?」。
-/// 状态机：蜃影阴谋 → 狂热信息流 → 真伪诳语 → 宇宙冷漠 →（还有未选阴谋论则回蜃影阴谋）。
+/// 渡里贝子：先古之民挑战 Boss，开局非满血。
+/// 状态机固定循环：信息湍流 → 真伪诳语 → 宇宙冷漠 → 阴谋蜃影。
 /// </summary>
 public sealed class WatariNinaMonster : TouhouAncientMonsterBase
 {
     protected override bool HasAnimation => false;
 
-    private const int InformationFlowDamage = 4;
-
-    private const int TruthAndLieDamage = 11;
+    private const int InformationFlowHits = 3;
 
     private const int CosmicIndifferenceBlock = 9;
 
-    private const int FictionalCityCount = 3;
+    private const int InitialArtifact = 2;
 
-    private const int ConspiracyUsesUntilPowerLost = 3;
+    private const int InitialCreativeAi = 1;
 
-    private  int InformationFlowHits => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 3, 2);
+    // --- 本地化 ---
+    private static readonly LocString _truthAndLieLine =
+        new LocString("monsters", "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.TRUTH_AND_LIE.banter");
+
+    private static readonly LocString _cosmicIndifferenceLine =
+        new LocString("monsters", "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.COSMIC_INDIFFERENCE.banter");
+
+    private int InformationFlowDamage =>
+        AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 5, 4);
+
+    private int TruthAndLieDamage =>
+        AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 11, 10);
+
+    private int MirageConspiracyDamage =>
+        AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 14, 12);
+
     private int CuriosityStrengthGain =>
         AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 2, 1);
-
-    private const int InitialArtifact = 3;
-
-    private int _conspiracyUses;
-
-    /// <summary>每个玩家各自记录已选过的阴谋论，避免多人下互相挤占选项。</summary>
-    private readonly Dictionary<ulong, HashSet<ModelId>> _chosenConspiracies = new();
 
     protected override int InitialHp =>
         AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 332, 320);
@@ -69,16 +74,22 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
                 StartingHp, combatState.Encounter, combatState.Players.Count, combatState.RunState.CurrentActIndex);
             base.Creature.SetCurrentHpInternal(currentHp);
 
-            int playerCount = combatState.Players.Count;
             var choiceContext = new ThrowingPlayerChoiceContext();
-            // 「觉醒之贝?」显示/回复量按联机人数放大
             await PowerCmd.Apply<AwakenedShellPower>(
                 choiceContext, base.Creature, AwakenedShellHeal, base.Creature, null);
             CuriosityPower? curiosity = await PowerCmd.Apply<CuriosityPower>(
                 choiceContext, base.Creature, CuriosityStrengthGain, base.Creature, null);
-            curiosity?.Configure(playerCount);
+            curiosity?.Configure(combatState.Players.Count);
 
             await PowerCmd.Apply<ArtifactPower>(choiceContext, base.Creature, InitialArtifact, base.Creature, null);
+
+            // 战斗开始时给所有玩家 1 层创造性 AI
+            foreach (Player player in combatState.Players)
+            {
+                if (player.Creature.IsDead) continue;
+                await PowerCmd.Apply<CreativeAiPower>(
+                    choiceContext, player.Creature, InitialCreativeAi, base.Creature, null);
+            }
         }
         else
         {
@@ -88,93 +99,22 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
-        MoveState conspiracy = new("MIRAGE_CONSPIRACY", ConspiracyMove, new UnknownIntent());
         MoveState informationFlow = new("FRENZIED_INFORMATION_FLOW", InformationFlowMove,
             new MultiAttackIntent(InformationFlowDamage, InformationFlowHits));
         MoveState truthAndLie = new("TRUTH_AND_LIE", TruthAndLieMove,
-            new SingleAttackIntent(TruthAndLieDamage), new StatusIntent(FictionalCityCount));
-        MoveState cosmicIndifference = new("COSMIC_INDIFFERENCE", CosmicIndifferenceMove, new DefendIntent(),
-            new StatusIntent(1));
+            new SingleAttackIntent(TruthAndLieDamage), new StatusIntent(2));
+        MoveState cosmicIndifference = new("COSMIC_INDIFFERENCE", CosmicIndifferenceMove,
+            new DefendIntent(), new StatusIntent(1));
+        MoveState mirageConspiracy = new("MIRAGE_CONSPIRACY", MirageConspiracyMove,
+            new SingleAttackIntent(MirageConspiracyDamage), new CardDebuffIntent());
 
-        ConditionalBranchState afterCosmic = new("AFTER_COSMIC_INDIFFERENCE");
-        afterCosmic.AddState(conspiracy, HasRemainingConspiracy);
-        afterCosmic.AddState(informationFlow, () => !HasRemainingConspiracy());
-
-        conspiracy.FollowUpState = informationFlow;
         informationFlow.FollowUpState = truthAndLie;
         truthAndLie.FollowUpState = cosmicIndifference;
-        cosmicIndifference.FollowUpState = afterCosmic;
+        cosmicIndifference.FollowUpState = mirageConspiracy;
+        mirageConspiracy.FollowUpState = informationFlow;
 
         return new MonsterMoveStateMachine(
-            [conspiracy, informationFlow, truthAndLie, cosmicIndifference, afterCosmic], conspiracy);
-    }
-
-    private async Task ConspiracyMove(IReadOnlyList<Creature> targets)
-    {
-        foreach (Creature target in targets.Where(target => !target.IsDead))
-        {
-            Player? player = target.Player;
-            if (player == null) continue;
-
-            List<CardModel> remaining = GetRemainingConspiracies(player);
-            if (remaining.Count == 0) continue;
-
-            List<CardModel> choices = remaining
-                .Select(card => base.CombatState.CreateCard(card, player))
-                .ToList();
-            CardModel? chosen = await CardSelectCmd.FromChooseACardScreen(
-                new BlockingPlayerChoiceContext(), choices, player);
-            if (chosen is not IConspiracyChoice conspiracy) continue;
-
-            await conspiracy.OnChosen(new ThrowingPlayerChoiceContext(), base.Creature);
-            GetChosen(player).Add(chosen.Id);
-        }
-
-        _conspiracyUses++;
-        if (_conspiracyUses >= ConspiracyUsesUntilPowerLost)
-        {
-            await PowerCmd.Remove<AwakenedShellPower>(base.Creature);
-        }
-    }
-
-    private bool HasRemainingConspiracy()
-    {
-        if (base.Creature.CombatState is not { } combatState) return true;
-
-        return combatState.Players
-            .Where(player => !player.Creature.IsDead)
-            .Any(player => GetRemainingConspiracies(player).Count > 0);
-    }
-
-    private List<CardModel> GetRemainingConspiracies(Player player)
-    {
-        HashSet<ModelId> chosen = GetChosen(player);
-        List<CardModel> remaining = [];
-
-        AddIfNotChosen(ModelDb.Card<ConspiracyMazares>(), chosen, remaining);
-        AddIfNotChosen(ModelDb.Card<ConspiracySerpent>(), chosen, remaining);
-        AddIfNotChosen(ModelDb.Card<ConspiracyHeavenlyEye>(), chosen, remaining);
-
-        return remaining;
-    }
-
-    private static void AddIfNotChosen(CardModel card, HashSet<ModelId> chosen, List<CardModel> remaining)
-    {
-        if (!chosen.Contains(card.Id))
-        {
-            remaining.Add(card);
-        }
-    }
-
-    private HashSet<ModelId> GetChosen(Player player)
-    {
-        if (!_chosenConspiracies.TryGetValue(player.NetId, out HashSet<ModelId>? chosen))
-        {
-            chosen = [];
-            _chosenConspiracies[player.NetId] = chosen;
-        }
-
-        return chosen;
+            [informationFlow, truthAndLie, cosmicIndifference, mirageConspiracy], informationFlow);
     }
 
     private async Task InformationFlowMove(IReadOnlyList<Creature> targets)
@@ -189,6 +129,8 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
 
     private async Task TruthAndLieMove(IReadOnlyList<Creature> targets)
     {
+        TalkCmd.Play(_truthAndLieLine, base.Creature, VfxColor.Purple, VfxDuration.VeryLong);
+
         await DamageCmd.Attack(TruthAndLieDamage)
             .FromMonster(this)
             .WithAttackerFx(null, AttackSfx)
@@ -201,12 +143,16 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
             if (player == null) continue;
 
             await CardPileCmd.AddToCombatAndPreview<FictionalCity>(
-                player.Creature, PileType.Draw, FictionalCityCount, null, CardPilePosition.Random);
+                player.Creature, PileType.Draw, 1, null, CardPilePosition.Random);
+            await CardPileCmd.AddToCombatAndPreview<FictionalCity>(
+                player.Creature, PileType.Discard, 1, null, CardPilePosition.Random);
         }
     }
 
     private async Task CosmicIndifferenceMove(IReadOnlyList<Creature> targets)
     {
+        TalkCmd.Play(_cosmicIndifferenceLine, base.Creature, VfxColor.Purple, VfxDuration.VeryLong);
+
         await CreatureCmd.GainBlock(base.Creature, CosmicIndifferenceBlock, ValueProp.Move, null);
 
         foreach (Creature target in targets.Where(target => !target.IsDead))
@@ -216,6 +162,24 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
 
             await CardPileCmd.AddToCombatAndPreview<Void>(
                 player.Creature, PileType.Draw, 1, null, CardPilePosition.Random);
+        }
+    }
+
+    /// <summary>造成伤害，并让玩家下回合把所有攻击/技能牌侵蚀为「阴谋」。</summary>
+    private async Task MirageConspiracyMove(IReadOnlyList<Creature> targets)
+    {
+        await DamageCmd.Attack(MirageConspiracyDamage)
+            .FromMonster(this)
+            .WithAttackerFx(null, AttackSfx)
+            .WithHitFx("vfx/vfx_attack_slash")
+            .Execute(null);
+
+        var choiceContext = new ThrowingPlayerChoiceContext();
+        foreach (Creature target in targets.Where(target => !target.IsDead))
+        {
+            if (target.Player == null) continue;
+            await PowerCmd.Apply<ConspiracyMiragePower>(
+                choiceContext, target, 1m, base.Creature, null);
         }
     }
 }
