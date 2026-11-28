@@ -835,7 +835,7 @@
   "TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.flavor": "",
 
   "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.title": "神诏之梦",
-  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.description": "拾起时，失去[blue]{HpLoss}[/blue]点[gold]最大生命[/gold]。每场战斗的前[blue]{Turns}[/blue]回合，你可以依次从[blue]{Cards}[/blue]张随机[gold]普通[/gold]、[gold]罕见[/gold]、[gold]稀有[/gold]牌中选择[blue]1[/blue]张，将其洗入你的[gold]抽牌堆[/gold]。",
+  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.description": "拾起时，失去[blue]{HpLoss}[/blue]点[gold]最大生命[/gold]。将一张随机[gold]形态[/gold]牌加入你的牌组。",
   "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.eventDescription": "失去[blue]{HpLoss}[/blue]点[gold]最大生命[/gold]。每场战斗的前[blue]{Turns}[/blue]回合，你可以依次从[blue]{Cards}[/blue]张随机[gold]普通[/gold]、[gold]罕见[/gold]、[gold]稀有[/gold]牌中选择[blue]1[/blue]张，将其洗入你的[gold]抽牌堆[/gold]。",
   "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.flavor": "",
 
