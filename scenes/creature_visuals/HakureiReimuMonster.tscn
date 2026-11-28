@@ -558,6 +558,7 @@ position = Vector2(0, -366)
 position = Vector2(0, -20)
 
 [node name="Amulet1" type="AnimatedSprite2D" parent="Amulet"]
+z_index = -1
 texture_filter = 1
 position = Vector2(-220, -105)
 rotation = -1.5707964
@@ -567,6 +568,7 @@ autoplay = "default"
 frame_progress = 0.15621623
 
 [node name="Amulet2" type="AnimatedSprite2D" parent="Amulet"]
+z_index = -1
 texture_filter = 1
 position = Vector2(-170, -180)
 rotation = -1.5707964
@@ -576,6 +578,7 @@ autoplay = "default"
 frame_progress = 0.35114613
 
 [node name="Amulet3" type="AnimatedSprite2D" parent="Amulet"]
+z_index = -1
 texture_filter = 1
 position = Vector2(-90, -240)
 rotation = -1.5707964
@@ -585,6 +588,7 @@ autoplay = "default"
 frame_progress = 0.5132529
 
 [node name="Amulet4" type="AnimatedSprite2D" parent="Amulet"]
+z_index = -1
 texture_filter = 1
 position = Vector2(0, -265)
 rotation = -1.5707964
@@ -594,6 +598,7 @@ autoplay = "default"
 frame_progress = 0.10033849
 
 [node name="Amulet5" type="AnimatedSprite2D" parent="Amulet"]
+z_index = -1
 texture_filter = 1
 position = Vector2(90, -240)
 rotation = -1.5707964
@@ -603,6 +608,7 @@ autoplay = "default"
 frame_progress = 0.438009
 
 [node name="Amulet6" type="AnimatedSprite2D" parent="Amulet"]
+z_index = -1
 texture_filter = 1
 position = Vector2(170, -180)
 rotation = -1.5707964
@@ -612,6 +618,7 @@ autoplay = "default"
 frame_progress = 0.019782452
 
 [node name="Amulet7" type="AnimatedSprite2D" parent="Amulet"]
+z_index = -1
 texture_filter = 1
 position = Vector2(220, -105)
 rotation = -1.5707964
