@@ -19,7 +19,7 @@
   "TOUHOUANCIENTS-HAKUREI_REIMU_ENCOUNTER.bgm": "Maiden's Capriccio",
 
   "TOUHOUANCIENTS-REMILIA_SCARLET_ENCOUNTER.title": "Remilia Scarlet",
-  "TOUHOUANCIENTS-REMILIA_SCARLET_ENCOUNTER.loss": "{character}'s fate came to an end beneath the majesty of [gold]{encounter}[/gold].",
+  "TOUHOUANCIENTS-REMILIA_SCARLET_ENCOUNTER.loss": "{character}'s fate was conquered by the majesty of [red]{encounter}[/red].",
 
   "TOUHOUANCIENTS-KOMEJI_SATORI_ENCOUNTER.title": "Satori Komeji",
   "TOUHOUANCIENTS-KOMEJI_SATORI_ENCOUNTER.loss": "[gold]{encounter}[/gold] saw through every intention of {character}.",
@@ -40,7 +40,7 @@
   "TOUHOUANCIENTS-MEDICINE_MELANCHOLY_ENCOUNTER.bgm": "Poison Body ~ Forsaken Doll",
 
   "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.title": "Kaguya Houraisan",
-  "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.loss": "{character}'s journey came to an end beneath the allure of [gold]{encounter}[/gold].",
+  "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.loss": "{character} fell to their knees before the allure and riddles of [gold]{encounter}[/gold].",
   "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.loss.mokou": "Just a single grain in the [gold]endless fate of deadly duels[/gold].",
   "TOUHOUANCIENTS-HOURAISAN_KAGUYA_ENCOUNTER.bgm": "Flight of the Bamboo Cutter ~ Lunatic Princess",
 

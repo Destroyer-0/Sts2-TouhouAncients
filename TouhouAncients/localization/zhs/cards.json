@@ -148,16 +148,7 @@
     "TOUHOUANCIENTS-LUCKY_TRICK.descriptionCursed": "如果这张牌在你的手牌中，你受到的攻击伤害增加[blue]{ExtraDamage}[/blue]。\n[red][jitter]Bingo![/jitter][/red]",
 
     "TOUHOUANCIENTS-FICTIONAL_CITY.title": "虚构都市",
-    "TOUHOUANCIENTS-FICTIONAL_CITY.description": "每累计抽到“虚构都市”[blue]5[/blue]次，失去[blue]1[/blue]点[gold]力量[/gold]与[blue]1[/blue]点[gold]敏捷[/gold]，并立即结束你的回合。",
-
-    "TOUHOUANCIENTS-CONSPIRACY_MAZARES.title": "真相「羽化仪式」",
-    "TOUHOUANCIENTS-CONSPIRACY_MAZARES.description": "在你的回合开始时，将一张随机[gold]能力牌[/gold]加入你的[gold]手牌[/gold]。",
-
-    "TOUHOUANCIENTS-CONSPIRACY_SERPENT.title": "真相「异蛇崇拜」",
-    "TOUHOUANCIENTS-CONSPIRACY_SERPENT.description": "在你的回合开始时，将[blue]1[/blue]张带有[gold]消耗[/gold]的[gold]蛇咬[/gold]加入你的[gold]手牌[/gold]。",
-
-    "TOUHOUANCIENTS-CONSPIRACY_HEAVENLY_EYE.title": "真相「高维观测」",
-    "TOUHOUANCIENTS-CONSPIRACY_HEAVENLY_EYE.description": "在你的回合开始时，[gold]预见[/gold][blue]3[/blue]。",
+    "TOUHOUANCIENTS-FICTIONAL_CITY.description": "每当你抽到这张牌时，抽[blue]{Cards}[/blue]张牌。\n每累计抽到[gold]“虚构都市”[/gold][blue]{NeedCount}[/blue]次，[yellow]「%#?/@」[/yellow]将接管你的回合。",
 
     "TOUHOUANCIENTS-STACCATO_CHOICE.title": "断奏",
     "TOUHOUANCIENTS-STACCATO_CHOICE.description": "你每造成[blue]{DamagePerAtmosphere}[/blue]点伤害就获得[blue]{AtmosphereGain}[/blue][gold]气氛[/gold]。\n有敌人死亡时，获得[blue]{DeathAtmosphere}[/blue][gold]气氛[/gold]。",

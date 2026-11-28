@@ -184,12 +184,16 @@ public class PhotoFilm() : TouhouAncientCards(0, CardType.Skill, CardRarity.Even
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (PhotoFilm_RemainingCount <= 0 || cardPlay.Target is not { } target) return;
+        if (cardPlay.Target is not { } target) return;
 
         var original = DeckVersion as PhotoFilm;
-        PhotoFilm_RemainingCount = Math.Max(0, (original?.PhotoFilm_RemainingCount ?? PhotoFilm_RemainingCount) - 1);
-        if (original?.Pile?.Type == PileType.Deck)
-            original.PhotoFilm_RemainingCount = PhotoFilm_RemainingCount;
+        // 从消耗堆取回的底片次数已是 0，仍要结算效果，只跳过递减
+        if (PhotoFilm_RemainingCount > 0)
+        {
+            PhotoFilm_RemainingCount = Math.Max(0, (original?.PhotoFilm_RemainingCount ?? PhotoFilm_RemainingCount) - 1);
+            if (original?.Pile?.Type == PileType.Deck)
+                original.PhotoFilm_RemainingCount = PhotoFilm_RemainingCount;
+        }
 
         await CreatureCmd.Damage(choiceContext, cardPlay.Target, DynamicVars.Damage, (CardModel)this, cardPlay);
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
