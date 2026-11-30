@@ -653,3 +653,61 @@ jpn 与 eng 保持一致（旧工作流下以英文填充，现改为独立日�
 - zhs 已从旧的「攻击牌伤害减半」改为「任意牌耗能不符 → 受伤 + 伤害降低」，eng/jpn 同步重译；不再硬编码 `50%`，改用 `TricksterPower` 的 `{Damage}` / `{DamageReduction}` 两个 `DynamicVar`。
 - 「造成的伤害降低 X%」沿用原版 `WEAK_POWER` 句式 `deal X% less damage` / 「与えるダメージがX%減少する」。
 - 尾句 `[pink][i]…[/i][/pink]` 说话内容不变，仅正文重译。
+
+---
+
+## 增量更新（2026-11-30）：渡里贝子怪物
+
+> 部分台词取自《东方锦上京》Extra 游戏对话。
+
+### `WATARI_NINA_MONSTER`（monsters.json）
+
+| 键名 | 中文 | English | 日本語 |
+|------|------|---------|--------|
+| `.name` | 渡里贝子 | `Nina Watari` | 渡里ニナ |
+| `.moves.START.banter` | 就让我来和你分享直面真相的世界观吧! | `Allow me to share my worldview with you—one that faces the truth head-on!` | 真実を直視する世界観を、私が君に教えてあげるよ！ |
+| `.moves.FRENZIED_INFORMATION_FLOW.title` | 信息湍流 | `Information Turbulence` | 情報乱流 |
+| `.moves.COSMIC_INDIFFERENCE.title` | 宇宙冷漠 | `Cosmic Indifference` | 宇宙の無関心 |
+| `.moves.COSMIC_INDIFFERENCE.banter` | ♪ 宇宙冷漠，是最大的恐惧~ 我对这个有所了解~ ♪ | `Cosmic indifference is humanity's greatest fear. I happen to know a thing or two about it.` | 宇宙の無関心こそ、人類最大の恐怖。それについては私も少し詳しいのさ。 |
+| `.moves.TRUTH_AND_LIE.title` | 真伪诳语 | `Fake Truth` | 偽りの真実 |
+| `.moves.TRUTH_AND_LIE.banter` | 你相信涅奥的话吗？她隐瞒了多少真相？ | `Do you believe what Neow says? How much truth is she hiding?` | ネオーの言葉を信じるかい？ 彼女はどれだけの真実を隠しているんだろうね？ |
+| `.moves.MIRAGE_CONSPIRACY.title` | 阴谋蜃影 | `Conspiracy Mirage` | 陰謀の蜃気楼 |
+| `.moves.MIRAGE_CONSPIRACY.banter` | 对真相一无所知，才是最大的危险哦！ | `Knowing nothing about the truth—that's the greatest danger of all!` | 真実を何も知らないことこそ、最大の危険なんだよ！ |
+| `.TAKEOVER_START.banter` | 其实{character}已经死了，操控{pronounObject}的是贝子！ | `Actually, {character} has been dead all along—it's Nina who's controlling {pronounObject}!` | 実は{character}はもう死んでいるのさ。{pronounObject}を操っているのはニナなんだよ！ |
+| `.TAKEOVER_END.banter` | 你果然是[u]我这边[/u]的人呢！ | `Just as I thought, you really are [u]on my side[/u]!` | やっぱり君は[u]私の側[/u]の人間なんだね！ |
+| `.TAKEOVER_OVERFLOW.banter` | 呜哇！再玩辣个找人弄你哦！ | `Whoa! Play that "infinite" thing again and I'll have someone mess you up!` | うわっ！ またその“無限”なんてやってたら、誰か呼んでやっつけてもらうからね！ |
+
+### Neta / 处理说明
+- `name`：英文沿用 `ancients.json` / `encounters.json` 的 `Nina Watari`；日文取 `encounters.json` 的无空格形 `渡里ニナ`（`ancients.json` 为带空格的 `渡里 ニナ`）。
+- `COSMIC_INDIFFERENCE.banter`：中文原为可唱的玩梗歌词，固定为直译「宇宙冷漠是人类最大的恐惧」，舍弃歌唱形式以免非中文玩家无感。
+- `TRUTH_AND_LIE`：「诳语」为佛家语，不逐字译出，英文取 `Fake Truth`、日文取「偽りの真実」。
+- `TAKEOVER_START.banter`：neta 自宝可梦「派拉斯特」（蘑菇操控宿主）梗，译文照字面表达即可。
+- `TAKEOVER_OVERFLOW.banter`：「辣个」按用户指示译作「无限」（指卡牌可无限自循环）；「找人弄你」句式沿用 `ancients.json` 的「再玩小卡组找人弄你」既有译法（eng `…and I'll have someone come deal with you`、jpn「…誰か送り込むからね」）。
+- 「涅奥」沿用既有 `Neow` / 「ネオー」。
+
+---
+
+## 勘误（2026-11-30）：渡里贝子台词回归《东方锦上京》原作
+
+> 源：THBWiki `游戏对话:东方锦上京/{角色}_ExStory/中日对照`（8 个差分：灵梦/魔理沙 × 红蓝黄绿）。
+
+### 原作台词出处
+
+| 模组文案 | 出处 | 原作日文 |
+|---|---|---|
+| `moves.START.banter` 就让我来和你分享直面真相的世界观吧! | 灵梦（蓝）·Snow Blossom | `真実の世界観を共有しましょ？ 闇の勢力と戦う為に！` |
+| `moves.MIRAGE_CONSPIRACY.banter` 对真相一无所知，才是最大的危险哦！ | 灵梦（蓝）·Blue Season | `危険なのは真実を知らないことですよ` |
+| `moves.COSMIC_INDIFFERENCE.banter` | 非原作（中文网络梗） | — |
+| `moves.TRUTH_AND_LIE.banter` | 非原作（模组自创，涅奥） | — |
+| `TAKEOVER_START` / `TAKEOVER_OVERFLOW` / `TAKEOVER_END` | 非原作（宝可梦派拉斯特梗 / 模组自创） | — |
+
+### 修正（仅 jpn）
+
+| 键名 | 旧（自译） | 新（照搬原作） |
+|---|---|---|
+| `.moves.START.banter` | 真実を直視する世界観を、私が君に教えてあげるよ！ | `真実の世界観を共有しましょ？ 闇の勢力と戦う為に！` |
+| `.moves.MIRAGE_CONSPIRACY.banter` | 真実を何も知らないことこそ、最大の危険なんだよ！ | `危険なのは真実を知らないことですよ！` |
+| `WATARI_NINA_ANCIENT.talk.ANY.5-0r.ancient`（ancients.json） | [gold]覚醒[/gold]が必要なの！ | [gold]目覚め[/gold]が必要なの！（原作 `その為には目覚める必要があるわ`） |
+
+- 贝子的「觉醒」在日文统一作「目覚め」，与原作一致；先前的「覚醒」是自造用词。与贝子无关的 `HIEDA_NO_AKYUU` 的「ご覚醒」（阿求转生）、`BITTER_COFFEE` 的「覚醒コーヒー」保持不变。
+- `START.banter` 的 zhs 略去了后半句「闇の勢力と戦う為に」，日语保留完整原作。

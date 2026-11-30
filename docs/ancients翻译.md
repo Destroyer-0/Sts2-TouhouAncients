@@ -1690,3 +1690,22 @@ zhs 侧新增 7 条键，eng / jpn 同步补齐，插入位置与 zhs 键序一�
 - 自称「老朽」→ `this old one` / 「儂」，与角色既有台词一致；「俺」的方言口吻并入同一自称，不另作区分。
 - 中文「哈哈哈哈」按角色笑声统一处理为 `Ho ho ho` / 「ほっほっほっ」，避免同一角色出现两种笑声。
 - 「不甘」→ `frustration` / 「無念」，贴合秦心「感情」主题；「静静心」→ `settle your heart` / 「心を鎮める」。
+
+---
+
+## 增量更新（2026-11-30，渡里贝子补充对话）
+
+**键名**: `TOUHOUANCIENTS-WATARI_NINA_ANCIENT`
+
+zhs 侧新增 2 条键，eng / jpn 同步补齐，插入位置在 `talk.ANY.4-0r.ancient` 之后，与 zhs 键序一致。
+
+| 对话键 | 中文 | English | 日本語 |
+|--------|------|---------|--------|
+| `talk.ANY.5-0r.ancient` | 我们早已触及了世界的意志，为了解放自己就必须[gold]觉醒[/gold]！让我的海市蜃楼[b]「Mirage」[/b]来助你一臂之力吧！ | We long ago touched the will of the world. To free ourselves, we must [gold]AWAKEN[/gold]! Let my Mirage lend you a hand! | 私たちはとうに世界の意思に触れたわ。私たちを解放するためには、[gold]覚醒[/gold]が必要なの！私の蜃気楼[b]「ミラージュ」[/b]で、貴方を助けてあげるわ！ |
+| `talk.ANY.6-0r.ancient` | 在高进阶难度的巢穴地图，如果格挡达不到[jitter][gold]16[/gold][/jitter]就无法防住盛碗虫（石），切记前人教训！ | In the Hive at high Ascension, if your Block doesn't reach [jitter][gold]16[/gold][/jitter], you can't guard against the Bowlbug (Rock). Heed the lessons of those who came before! | 高アセンションの魔窟では、ブロックが[jitter][gold]16[/gold][/jitter]に届かないとボウルバグ（岩）を防ぎきれない。先人の教訓を忘れるな！ |
+
+- `5-0r` 的中文是日语原文的改写版，日译按 zhs 重新组句，仅在与原文重合处沿用原措辞（「世界の意思に触れた」「解放するために」「目覚める必要がある」「私の蜃気楼「ミラージュ」で」），**不整段搬原文**。
+- zhs 独有的改写部分单独处理：「早已」→「とうに」、「我们」→「私たち」、「助你一臂之力」→「貴方を助けてあげるわ」。
+- 「海市蜃楼」写作「蜃気楼」，读法「ミラージュ」按约定用 `[b][/b]` 包住。
+- `6-0r` 句式为《魔法の塔》内老人提示的改编（攻击力→格挡、石头人→盛碗虫），非原句复刻。
+- 原版术语沿用：进阶 `Ascension` / 「アセンション」；巢穴（Act）`Hive` / 「魔窟」；盛碗虫 `Bowlbug` / 「ボウルバグ」；格挡 `Block` / 「ブロック」。
