@@ -358,6 +358,7 @@ public sealed class SilentObjectMonster : TouhouAncientMonsterBase
         if (owner.Creature.CombatState == null) return;
 
         card.HasBeenRemovedFromState = false;
-        await CardPileCmd.Add(card, toExhaust ? PileType.Exhaust : PileType.Discard);
+        // 牌已被移出过（移除事件先让计数 -1），归还时无节点就不会 InvokeCardAddFinished，计数会永久少 1
+        CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(card, toExhaust ? PileType.Exhaust : PileType.Discard));
     }
 }
