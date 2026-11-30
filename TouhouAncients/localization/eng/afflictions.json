@@ -18,5 +18,9 @@
 
   "TOUHOUANCIENTS-REBELLION_TIDE.title": "Rebellion Tide",
   "TOUHOUANCIENTS-REBELLION_TIDE.description": "Becomes a recruitment target for Seija Kijin; after being played, resets to [purple]Mana Restlessness[/purple].",
-  "TOUHOUANCIENTS-REBELLION_TIDE.extraCardText": "Rebel Fanatic"
+  "TOUHOUANCIENTS-REBELLION_TIDE.extraCardText": "Rebel Fanatic",
+
+  "TOUHOUANCIENTS-CONSPIRACY.title": "Conspiracy",
+  "TOUHOUANCIENTS-CONSPIRACY.description": "When this card is played, add a [gold]Fictional City[/gold] to the top of your [gold]Draw Pile[/gold].",
+  "TOUHOUANCIENTS-CONSPIRACY.extraCardText": "Is this the truth?!"
 }

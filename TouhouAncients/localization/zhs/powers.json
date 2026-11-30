@@ -139,20 +139,20 @@
   "TOUHOUANCIENTS-LUCKY_TRICK_COUNT_POWER.smartDescription": "[pink][i]呼呼……没错，只要一点点我的能力，就能变得如此幸运呢~[/i][/pink]",
 
   "TOUHOUANCIENTS-AWAKENED_SHELL_POWER.title": "觉醒之贝?",
-  "TOUHOUANCIENTS-AWAKENED_SHELL_POWER.description": "在你的回合结束时，恢复[blue]12[/blue]点生命。",
-  "TOUHOUANCIENTS-AWAKENED_SHELL_POWER.smartDescription": "在你的回合结束时，恢复[blue]{Amount}[/blue]点生命。",
+  "TOUHOUANCIENTS-AWAKENED_SHELL_POWER.description": "在你的回合结束时，恢复[blue]12[/blue]点生命。\n[i][yellow]觉醒吧！\n全新的尖塔将由我们构筑！\n此时此地我们即将迎来黎明！[/yellow][/i]",
+  "TOUHOUANCIENTS-AWAKENED_SHELL_POWER.smartDescription": "在你的回合结束时，恢复[blue]{Amount}[/blue]点生命。\n[i][yellow]觉醒吧！\n全新的尖塔将由我们构筑！\n此时此地我们即将迎来黎明！[/yellow][/i]",
 
   "TOUHOUANCIENTS-CURIOSITY_POWER.title": "好奇",
-  "TOUHOUANCIENTS-CURIOSITY_POWER.description": "每当玩家打出[blue]{CardsNeeded}[/blue]张[gold]能力牌[/gold]，获得[blue]2[/blue]点[gold]力量[/gold]。",
-  "TOUHOUANCIENTS-CURIOSITY_POWER.smartDescription": "每当玩家打出[blue]{CardsNeeded}[/blue]张[gold]能力牌[/gold]，获得[blue]2[/blue]点[gold]力量[/gold]。\n距离下一次触发还需[blue]{Remaining}[/blue]张。",
+  "TOUHOUANCIENTS-CURIOSITY_POWER.description": "每当玩家打出[blue]{CardsNeeded}[/blue]张[gold]能力牌[/gold]，获得[blue]2[/blue]点[gold]力量[/gold]。\n[jitter][i][blue]咔、咔咔？！[/blue][/i][/jitter]",
+  "TOUHOUANCIENTS-CURIOSITY_POWER.smartDescription": "每当玩家打出[blue]{CardsNeeded}[/blue]张[gold]能力牌[/gold]，获得[blue]2[/blue]点[gold]力量[/gold]。\n距离下一次触发还需[blue]{Remaining}[/blue]张。\n[jitter][i][blue]咔、咔咔？！[/blue][/i][/jitter]",
 
   "TOUHOUANCIENTS-FICTIONAL_CITY_COUNT_POWER.title": "蜃楼",
-  "TOUHOUANCIENTS-FICTIONAL_CITY_COUNT_POWER.description": "{Amount:cond:>6?Ciallo~[yellow]「%#?/@」[/yellow]正操控着你的大脑！|你再抽到[blue]{Remaining}[/blue]张[gold]虚构都市[/gold]，[yellow]「%#?/@」[/yellow]将接管你的回合。\n[i][yellow][sine]老大哥在看着你！[/sine][/yellow][/i]}",
-  "TOUHOUANCIENTS-FICTIONAL_CITY_COUNT_POWER.smartDescription": "{Amount:cond:>6?Ciallo~[yellow]「%#?/@」[/yellow]正操控着你的大脑！|你再抽到[blue]{Remaining}[/blue]张[gold]虚构都市[/gold]，[yellow]「%#?/@」[/yellow]将接管你的回合。\n[i][yellow][sine]老大哥在看着你！[/sine][/yellow][/i]}",
+  "TOUHOUANCIENTS-FICTIONAL_CITY_COUNT_POWER.description": "{Amount:cond:>5?Ciallo~[yellow]贝子[/yellow]真相的洗礼正助你[gold]觉醒[/gold]！|你再抽到[blue]{Remaining}[/blue]张[gold]虚构都市[/gold]，[yellow]贝子[/yellow]将接管你的回合。\n[i][yellow][sine]老大哥在看着你！[/sine][/yellow][/i]}",
+  "TOUHOUANCIENTS-FICTIONAL_CITY_COUNT_POWER.smartDescription": "{Amount:cond:>5?Ciallo~[yellow]贝子[/yellow]真相的洗礼正助你[gold]觉醒[/gold]！|你再抽到[blue]{Remaining}[/blue]张[gold]虚构都市[/gold]，[yellow]贝子[/yellow]将接管你的回合。\n[i][yellow][sine]老大哥在看着你！[/sine][/yellow][/i]}",
 
   "TOUHOUANCIENTS-CONSPIRACY_MIRAGE_POWER.title": "秘匿真相",
-  "TOUHOUANCIENTS-CONSPIRACY_MIRAGE_POWER.description": "你所有的[gold]攻击牌[/gold]与[gold]技能牌[/gold]被侵蚀为[purple]阴谋[/purple]。",
-  "TOUHOUANCIENTS-CONSPIRACY_MIRAGE_POWER.smartDescription": "你所有的[gold]攻击牌[/gold]与[gold]技能牌[/gold]被侵蚀为[purple]阴谋[/purple]。",
+  "TOUHOUANCIENTS-CONSPIRACY_MIRAGE_POWER.description": "你所有的[gold]攻击牌[/gold]与[gold]技能牌[/gold]被侵蚀为[purple]阴谋[/purple]。\n[i][yellow]这世界的真相，早已被那些先古之民所隐匿了！[/yellow][/i]",
+  "TOUHOUANCIENTS-CONSPIRACY_MIRAGE_POWER.smartDescription": "你所有的[gold]攻击牌[/gold]与[gold]技能牌[/gold]被侵蚀为[purple]阴谋[/purple]。\n[i][yellow]这世界的真相，早已被那些先古之民所隐匿了！[/yellow][/i]",
 
   "TOUHOUANCIENTS-ATMOSPHERE_POWER.title": "气氛",
   "TOUHOUANCIENTS-ATMOSPHERE_POWER.description": "以特定方式演奏可获得[gold]气氛[/gold]。当你的[gold]气氛[/gold]达到[blue]{Threshold}[/blue]时，在当回合进入[green][jitter]嗨到爆[/jitter][/green]状态。",

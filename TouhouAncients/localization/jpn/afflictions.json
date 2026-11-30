@@ -18,5 +18,9 @@
 
   "TOUHOUANCIENTS-REBELLION_TIDE.title": "反乱の潮",
   "TOUHOUANCIENTS-REBELLION_TIDE.description": "鬼人正邪の徴発対象になる。プレイ後、[purple]魔力の躁動[/purple]に戻る。",
-  "TOUHOUANCIENTS-REBELLION_TIDE.extraCardText": "反乱の狂徒"
+  "TOUHOUANCIENTS-REBELLION_TIDE.extraCardText": "反乱の狂徒",
+
+  "TOUHOUANCIENTS-CONSPIRACY.title": "陰謀",
+  "TOUHOUANCIENTS-CONSPIRACY.description": "このカードをプレイした時、[gold]山札[/gold]の一番上に[gold]虚構都市[/gold]を1枚加える。",
+  "TOUHOUANCIENTS-CONSPIRACY.extraCardText": "これこそ真実？！"
 }

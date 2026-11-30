@@ -109,13 +109,15 @@
   "TOUHOUANCIENTS-INABA_TEWI_MONSTER.moves.INTO_THE_TRAP.banter": "呵呵！现在就是“回收”的时刻了！",
 
   "TOUHOUANCIENTS-WATARI_NINA_MONSTER.name": "渡里贝子",
+  "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.START.banter": "就让我来和你分享直面真相的世界观吧!",
   "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.FRENZIED_INFORMATION_FLOW.title": "信息湍流",
   "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.COSMIC_INDIFFERENCE.title": "宇宙冷漠",
-  "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.COSMIC_INDIFFERENCE.banter": "♪ 宇宙冷漠，是最大的恐惧~我对这个有所了解~ ♪",
+  "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.COSMIC_INDIFFERENCE.banter": "♪ 宇宙冷漠，是最大的恐惧~ 我对这个有所了解~ ♪",
   "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.TRUTH_AND_LIE.title": "真伪诳语",
-  "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.TRUTH_AND_LIE.banter": "你相信媒体的话吗？它们隐瞒了多少真相？",
+  "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.TRUTH_AND_LIE.banter": "你相信涅奥的话吗？她隐瞒了多少真相？",
   "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.MIRAGE_CONSPIRACY.title": "阴谋蜃影",
-  "TOUHOUANCIENTS-WATARI_NINA_MONSTER.TAKEOVER_START.banter": "其实{character}已经死了，操控{pronounObject}的是幕后的神秘组织！",
+  "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.MIRAGE_CONSPIRACY.banter": "对真相一无所知，才是最大的危险哦！",
+  "TOUHOUANCIENTS-WATARI_NINA_MONSTER.TAKEOVER_START.banter": "其实{character}已经死了，操控{pronounObject}的是贝子！",
   "TOUHOUANCIENTS-WATARI_NINA_MONSTER.TAKEOVER_END.banter": "你果然是[u]我这边[/u]的人呢！",
   "TOUHOUANCIENTS-WATARI_NINA_MONSTER.TAKEOVER_OVERFLOW.banter": "呜哇！再玩辣个找人弄你哦！",
 
