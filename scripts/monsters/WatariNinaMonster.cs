@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -9,6 +10,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Models.Monsters;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
@@ -37,20 +39,26 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
     private const int InitialCreativeAi = 1;
 
     // --- 本地化 ---
+    private static readonly LocString _startLine =
+        new LocString("monsters", "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.START.banter");
+    
     private static readonly LocString _truthAndLieLine =
         new LocString("monsters", "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.TRUTH_AND_LIE.banter");
 
     private static readonly LocString _cosmicIndifferenceLine =
         new LocString("monsters", "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.COSMIC_INDIFFERENCE.banter");
 
+    private static readonly LocString _mirageLine =
+        new LocString("monsters", "TOUHOUANCIENTS-WATARI_NINA_MONSTER.moves.MIRAGE_CONSPIRACY.banter");
+
     private int InformationFlowDamage =>
-        AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 5, 4);
+        AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 4, 3);
 
     private int TruthAndLieDamage =>
-        AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 11, 10);
+        AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 8, 7);
 
     private int MirageConspiracyDamage =>
-        AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 14, 12);
+        AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 11, 10);
 
     private int CuriosityStrengthGain =>
         AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 2, 1);
@@ -83,6 +91,9 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
 
             await PowerCmd.Apply<ArtifactPower>(choiceContext, base.Creature, InitialArtifact, base.Creature, null);
 
+            await Cmd.Wait(0.75f);
+            TalkCmd.Play(_startLine, base.Creature, VfxColor.White, VfxDuration.VeryLong);
+            await Cmd.Wait(0.75f);
             // 战斗开始时给所有玩家 1 层创造性 AI
             foreach (Player player in combatState.Players)
             {
@@ -142,16 +153,25 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
             Player? player = target.Player;
             if (player == null) continue;
 
-            await CardPileCmd.AddToCombatAndPreview<FictionalCity>(
-                player.Creature, PileType.Draw, 1, null, CardPilePosition.Random);
-            await CardPileCmd.AddToCombatAndPreview<FictionalCity>(
-                player.Creature, PileType.Discard, 1, null, CardPilePosition.Random);
+            CardPileAddResult[] statusCards = new CardPileAddResult[2];
+            statusCards[0] = await CardPileCmd.AddGeneratedCardToCombat(
+                base.CombatState.CreateCard<FictionalCity>(player),
+                PileType.Draw, null, CardPilePosition.Random);
+            statusCards[1] = await CardPileCmd.AddGeneratedCardToCombat(
+                base.CombatState.CreateCard<FictionalCity>(player),
+                PileType.Discard, null);
+
+            if (LocalContext.IsMe(player))
+            {
+                CardCmd.PreviewCardPileAdd(statusCards);
+                await Cmd.Wait(1f);
+            }
         }
     }
 
     private async Task CosmicIndifferenceMove(IReadOnlyList<Creature> targets)
     {
-        TalkCmd.Play(_cosmicIndifferenceLine, base.Creature, VfxColor.Purple, VfxDuration.VeryLong);
+        TalkCmd.Play(_cosmicIndifferenceLine, base.Creature, VfxColor.Blue, VfxDuration.VeryLong);
 
         await CreatureCmd.GainBlock(base.Creature, CosmicIndifferenceBlock, ValueProp.Move, null);
 
@@ -168,6 +188,7 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
     /// <summary>造成伤害，并让玩家下回合把所有攻击/技能牌侵蚀为「阴谋」。</summary>
     private async Task MirageConspiracyMove(IReadOnlyList<Creature> targets)
     {
+        TalkCmd.Play(_mirageLine, base.Creature, VfxColor.White, VfxDuration.VeryLong);
         await DamageCmd.Attack(MirageConspiracyDamage)
             .FromMonster(this)
             .WithAttackerFx(null, AttackSfx)
