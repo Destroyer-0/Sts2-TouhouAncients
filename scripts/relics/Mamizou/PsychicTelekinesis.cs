@@ -69,11 +69,12 @@ public class PsychicTelekinesis : TouhouAncientRelics
 
         Flash();
 
-        var copyCount = base.DynamicVars["Copies"].IntValue;
-        for (int i = 0; i < copyCount; i++)
+ 
+        var copies = new List<CardModel>();
+        for (int i = 0; i < base.DynamicVars["Copies"].IntValue; i++)
         {
-            CardModel card = cardPlay.Card.CreateClone();
-            await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Discard, base.Owner);
+            copies.Add(cardPlay.Card.CreateClone());
         }
+        CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardsToCombat(copies, PileType.Discard, base.Owner));
     }
 }

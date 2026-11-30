@@ -39,7 +39,7 @@ public class MiniShrine : TouhouAncientRelics
 
         // 将一张供奉加入牌组
         var tribute = player.RunState.CreateCard(ModelDb.Card<Tribute>(), player);
-        await CardPileCmd.Add(tribute, PileType.Deck);
+        CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(tribute, PileType.Deck), 2f);
 
         // 立即将当前金币转化为供奉进度
         await TryDonate(player);

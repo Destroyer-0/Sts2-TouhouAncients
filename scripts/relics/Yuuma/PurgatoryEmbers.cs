@@ -68,6 +68,9 @@ public class PurgatoryEmbers : TouhouAncientRelics
             burns.Add(combatState.CreateCard<Burn>(Owner));
         }
 
-        await CardPileCmd.AddGeneratedCardsToCombat(burns, PileType.Draw, creator: base.Owner, CardPilePosition.Random);
+
+        CardCmd.PreviewCardPileAdd(
+            await CardPileCmd.AddGeneratedCardsToCombat(burns, PileType.Draw, creator: base.Owner,
+                CardPilePosition.Random), 2f);
     }
 }
