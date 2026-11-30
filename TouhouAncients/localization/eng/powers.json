@@ -139,6 +139,22 @@
   "TOUHOUANCIENTS-LUCKY_TRICK_COUNT_POWER.description": "[pink][i]Heheh... That's right, just a tiny bit of my power, and you can be this lucky~[/i][/pink]",
   "TOUHOUANCIENTS-LUCKY_TRICK_COUNT_POWER.smartDescription": "[pink][i]Heheh... That's right, just a tiny bit of my power, and you can be this lucky~[/i][/pink]",
 
+  "TOUHOUANCIENTS-AWAKENED_SHELL_POWER.title": "Awakened Shell?",
+  "TOUHOUANCIENTS-AWAKENED_SHELL_POWER.description": "At the end of your turn, heal [blue]12[/blue] HP.\n[i][yellow]Awaken!\nTogether we shall build a brand-new Spire!\nHere and now, our dawn breaks![/yellow][/i]",
+  "TOUHOUANCIENTS-AWAKENED_SHELL_POWER.smartDescription": "At the end of your turn, heal [blue]{Amount}[/blue] HP.\n[i][yellow]Awaken!\nTogether we shall build a brand-new Spire!\nHere and now, our dawn breaks![/yellow][/i]",
+
+  "TOUHOUANCIENTS-CURIOSITY_POWER.title": "Curiosity",
+  "TOUHOUANCIENTS-CURIOSITY_POWER.description": "Whenever a player plays [blue]{CardsNeeded}[/blue] [gold]Power[/gold] cards, they gain [blue]2[/blue] [gold]Strength[/gold].\n[jitter][i][blue]Caw... Caw caw?![/blue][/i][/jitter]",
+  "TOUHOUANCIENTS-CURIOSITY_POWER.smartDescription": "Whenever a player plays [blue]{CardsNeeded}[/blue] [gold]Power[/gold] cards, they gain [blue]2[/blue] [gold]Strength[/gold].\nStill [blue]{Remaining}[/blue] more until the next trigger.\n[jitter][i][blue]Caw... Caw caw?![/blue][/i][/jitter]",
+
+  "TOUHOUANCIENTS-FICTIONAL_CITY_COUNT_POWER.title": "Mirage",
+  "TOUHOUANCIENTS-FICTIONAL_CITY_COUNT_POWER.description": "{Amount:cond:>5?Ciallo~ The baptism of [yellow]Nina[/yellow]'s truth is helping you [gold]AWAKEN[/gold]!|Draw [blue]{Remaining}[/blue] more [gold]Fictional City[/gold], and [yellow]Nina[/yellow] will take over your turn.\n[i][yellow][sine]Big Brother is watching you![/sine][/yellow][/i]}",
+  "TOUHOUANCIENTS-FICTIONAL_CITY_COUNT_POWER.smartDescription": "{Amount:cond:>5?Ciallo~ The baptism of [yellow]Nina[/yellow]'s truth is helping you [gold]AWAKEN[/gold]!|Draw [blue]{Remaining}[/blue] more [gold]Fictional City[/gold], and [yellow]Nina[/yellow] will take over your turn.\n[i][yellow][sine]Big Brother is watching you![/sine][/yellow][/i]}",
+
+  "TOUHOUANCIENTS-CONSPIRACY_MIRAGE_POWER.title": "Concealed Truth",
+  "TOUHOUANCIENTS-CONSPIRACY_MIRAGE_POWER.description": "All your [gold]Attack[/gold] and [gold]Skill[/gold] cards are [gold]Afflicted with[/gold] [purple]Conspiracy[/purple].\n[i][yellow]The truth of this world was long ago concealed by those Ancients![/yellow][/i]",
+  "TOUHOUANCIENTS-CONSPIRACY_MIRAGE_POWER.smartDescription": "All your [gold]Attack[/gold] and [gold]Skill[/gold] cards are [gold]Afflicted with[/gold] [purple]Conspiracy[/purple].\n[i][yellow]The truth of this world was long ago concealed by those Ancients![/yellow][/i]",
+
   "TOUHOUANCIENTS-HEARTLESS_BLAZE_POWER.title": "Heartless Blaze",
   "TOUHOUANCIENTS-HEARTLESS_BLAZE_POWER.description": "When this creature's HP drops to [blue]200[/blue] or below, remove this effect and all [gold]Strength[/gold].\nWhenever this creature deals unblocked attack damage, the threshold increases by [blue]40[/blue].\n[purple][i]The Trump Card is Always a Bad Move.[/i][/purple]",
   "TOUHOUANCIENTS-HEARTLESS_BLAZE_POWER.smartDescription": "When [gold]{OwnerName}'s[/gold] HP drops to [blue]{Amount}[/blue] or below, remove this effect and all [gold]Strength[/gold].\nWhenever [gold]{OwnerName}[/gold] deals unblocked attack damage, the threshold increases by [blue]{Increase}[/blue].\n[purple][i]The Trump Card is Always a Bad Move.[/i][/purple]",

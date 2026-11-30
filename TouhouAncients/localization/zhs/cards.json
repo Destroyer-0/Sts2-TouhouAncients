@@ -148,7 +148,7 @@
     "TOUHOUANCIENTS-LUCKY_TRICK.descriptionCursed": "如果这张牌在你的手牌中，你受到的攻击伤害增加[blue]{ExtraDamage}[/blue]。\n[red][jitter]Bingo![/jitter][/red]",
 
     "TOUHOUANCIENTS-FICTIONAL_CITY.title": "虚构都市",
-    "TOUHOUANCIENTS-FICTIONAL_CITY.description": "每当你抽到这张牌时，抽[blue]{Cards}[/blue]张牌。\n每累计抽到[gold]“虚构都市”[/gold][blue]{NeedCount}[/blue]次，[yellow]「%#?/@」[/yellow]将接管你的回合。",
+    "TOUHOUANCIENTS-FICTIONAL_CITY.description": "每当你抽到这张牌时，抽[blue]{Cards}[/blue]张牌。\n每累计抽到[gold]“虚构都市”[/gold][blue]{NeedCount}[/blue]次，[yellow]贝子[/yellow]将接管你的回合。",
 
     "TOUHOUANCIENTS-STACCATO_CHOICE.title": "断奏",
     "TOUHOUANCIENTS-STACCATO_CHOICE.description": "你每造成[blue]{DamagePerAtmosphere}[/blue]点伤害就获得[blue]{AtmosphereGain}[/blue][gold]气氛[/gold]。\n有敌人死亡时，获得[blue]{DeathAtmosphere}[/blue][gold]气氛[/gold]。",

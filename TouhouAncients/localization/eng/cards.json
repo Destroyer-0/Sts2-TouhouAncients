@@ -147,6 +147,9 @@
     "TOUHOUANCIENTS-LUCKY_TRICK.descriptionNormal": "Randomize the cost of cards in your [gold]Hand[/gold] this turn, except for [gold]\"Lucky\" Trick[/gold].\n[i][red]All it takes is... a small price.[/red][/i]",
     "TOUHOUANCIENTS-LUCKY_TRICK.descriptionCursed": "If this card is in your hand, you take [blue]{ExtraDamage}[/blue] additional Attack damage.\n[red][jitter]Bingo![/jitter][/red]",
 
+    "TOUHOUANCIENTS-FICTIONAL_CITY.title": "Fictional City",
+    "TOUHOUANCIENTS-FICTIONAL_CITY.description": "Whenever you draw this card, draw [blue]{Cards}[/blue] cards.\nEvery [blue]{NeedCount}[/blue] times you draw [gold]\"Fictional City\"[/gold], [yellow]Nina[/yellow] takes over your turn.",
+
     "TOUHOUANCIENTS-FANTASY_CHRONICLE_CARD.title": "Fantasy Chronicle",
     "TOUHOUANCIENTS-FANTASY_CHRONICLE_CARD.description": "After you enter the next act, you may [gold]Transform[/gold] this card into one of the following: {CardList:list:{}|, }.\n[pink]I will probably continue collecting material for it until I must begin the preparations for my reincarnation.[/pink]",
     "TOUHOUANCIENTS-FANTASY_CHRONICLE_CARD.selectionScreenPrompt": "Choose a card to [gold]Transform[/gold] this card into.",

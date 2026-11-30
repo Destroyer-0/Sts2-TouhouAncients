@@ -138,6 +138,22 @@
   "TOUHOUANCIENTS-LUCKY_TRICK_COUNT_POWER.description": "[pink][i]ふふ……そう、私の力ほんの少しだけで、こんなに幸運になれるんだよ～[/i][/pink]",
   "TOUHOUANCIENTS-LUCKY_TRICK_COUNT_POWER.smartDescription": "[pink][i]ふふ……そう、私の力ほんの少しだけで、こんなに幸運になれるんだよ～[/i][/pink]",
 
+  "TOUHOUANCIENTS-AWAKENED_SHELL_POWER.title": "目覚めの貝？",
+  "TOUHOUANCIENTS-AWAKENED_SHELL_POWER.description": "自分のターン終了時、[blue]12[/blue]HP回復する。\n[i][yellow]目覚めよ！\n新たな尖塔を築こう！\n私たちの夜明けはいまここにある！[/yellow][/i]",
+  "TOUHOUANCIENTS-AWAKENED_SHELL_POWER.smartDescription": "自分のターン終了時、[blue]{Amount}[/blue]HP回復する。\n[i][yellow]目覚めよ！\n新たな尖塔を築こう！\n私たちの夜明けはいまここにある！[/yellow][/i]",
+
+  "TOUHOUANCIENTS-CURIOSITY_POWER.title": "好奇心",
+  "TOUHOUANCIENTS-CURIOSITY_POWER.description": "プレイヤーが[gold]パワー[/gold]カードを[blue]{CardsNeeded}[/blue]枚プレイするたび、[blue]2[/blue][gold]筋力[/gold]を得る。\n[jitter][i][blue]カァー……クワァーッ？！[/blue][/i][/jitter]",
+  "TOUHOUANCIENTS-CURIOSITY_POWER.smartDescription": "プレイヤーが[gold]パワー[/gold]カードを[blue]{CardsNeeded}[/blue]枚プレイするたび、[blue]2[/blue][gold]筋力[/gold]を得る。\n次の発動まであと[blue]{Remaining}[/blue]枚。\n[jitter][i][blue]カァー……クワァーッ？！[/blue][/i][/jitter]",
+
+  "TOUHOUANCIENTS-FICTIONAL_CITY_COUNT_POWER.title": "蜃気楼",
+  "TOUHOUANCIENTS-FICTIONAL_CITY_COUNT_POWER.description": "{Amount:cond:>5?Ciallo～[yellow]ニナ[/yellow]の真実を浴びて[gold]目覚め[/gold]よ！|[gold]虚構都市[/gold]をあと[blue]{Remaining}[/blue]枚引くと、[yellow]ニナ[/yellow]があなたのターンを乗っ取る。\n[i][yellow][sine]ビッグ・ブラザーがあなたを見ている！[/sine][/yellow][/i]}",
+  "TOUHOUANCIENTS-FICTIONAL_CITY_COUNT_POWER.smartDescription": "{Amount:cond:>5?Ciallo～[yellow]ニナ[/yellow]の真実を浴びて[gold]目覚め[/gold]よ！|[gold]虚構都市[/gold]をあと[blue]{Remaining}[/blue]枚引くと、[yellow]ニナ[/yellow]があなたのターンを乗っ取る。\n[i][yellow][sine]ビッグ・ブラザーがあなたを見ている！[/sine][/yellow][/i]}",
+
+  "TOUHOUANCIENTS-CONSPIRACY_MIRAGE_POWER.title": "秘匿された真実",
+  "TOUHOUANCIENTS-CONSPIRACY_MIRAGE_POWER.description": "あなたの[gold]アタック[/gold]と[gold]スキル[/gold]のカードはすべて、[purple]陰謀[/purple]を[gold]災禍[/gold]として付与される。\n[i][yellow]世界の真実は、とうに先古の民たちによって隠されているのだ！[/yellow][/i]",
+  "TOUHOUANCIENTS-CONSPIRACY_MIRAGE_POWER.smartDescription": "あなたの[gold]アタック[/gold]と[gold]スキル[/gold]のカードはすべて、[purple]陰謀[/purple]を[gold]災禍[/gold]として付与される。\n[i][yellow]世界の真実は、とうに先古の民たちによって隠されているのだ！[/yellow][/i]",
+
   "TOUHOUANCIENTS-HEARTLESS_BLAZE_POWER.title": "無心燦炎",
   "TOUHOUANCIENTS-HEARTLESS_BLAZE_POWER.description": "このモンスターはHPが[blue]200[/blue]以下になると、この効果を取り除き、[gold]筋力[/gold]をすべて失う。\nこのモンスターがブロックを上回るアタックダメージを与えるたび、しきい値が[blue]40[/blue]上昇する。\n[purple][i]切り札はいつだって悪手。[/i][/purple]",
   "TOUHOUANCIENTS-HEARTLESS_BLAZE_POWER.smartDescription": "[gold]{OwnerName}[/gold]のHPが[blue]{Amount}[/blue]以下になると、この効果を取り除き、[gold]筋力[/gold]をすべて失う。\n[gold]{OwnerName}[/gold]がブロックを上回るアタックダメージを与えるたび、しきい値が[blue]{Increase}[/blue]上昇する。\n[purple][i]切り札はいつだって悪手。[/i][/purple]",
