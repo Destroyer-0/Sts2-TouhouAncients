@@ -472,3 +472,71 @@ zhs 新增 9 组推荐键（`HoverTipTextureButton` 候选池，键序排在 `KE
 - 「正负魔导」→ `plus and minus magic` / 「正負の魔導」。
 - 「三途川摆渡人」→ `Sanzu River ferryman` / 「三途の川の渡し守」。
 - 描述句式沿用本文件既有约定：`Try out the [color]XXX[/color] mod as a playable character, <分句>!`。
+
+---
+
+## 增量更新（2026-11-30）：渡里贝子卡牌 / 能力 / 侵蚀
+
+### 「虚构都市」`FICTIONAL_CITY`（cards.json，eng/jpn 新增）
+
+| 键名 | 中文 | English | 日本語 |
+|------|------|---------|--------|
+| `.title` | 虚构都市 | `Fictional City` | 虚構都市 |
+| `.description` | 每当你抽到这张牌时，抽[blue]{Cards}[/blue]张牌。\n每累计抽到[gold]“虚构都市”[/gold][blue]{NeedCount}[/blue]次，[yellow]贝子[/yellow]将接管你的回合。 | `Whenever you draw this card, draw [blue]{Cards}[/blue] cards.\nEvery [blue]{NeedCount}[/blue] times you draw [gold]"Fictional City"[/gold], [yellow]Nina[/yellow] takes over your turn.` | このカードを引くたび、カードを[blue]{Cards}[/blue]枚引く。\n[gold]“虚構都市”[/gold]を累計[blue]{NeedCount}[/blue]回引くたび、[yellow]ニナ[/yellow]があなたのターンを乗っ取る。 |
+
+- 「接管你的回合」沿用 `POSSESSED_BY_SEIGA_POWER` 既有译法：eng `takes over your turn`、jpn「ターンを乗っ取る」。
+- 「贝子」在描述内用简称 `Nina` / 「ニナ」（术语表：渡里贝子 = `渡里 ニナ`）。
+
+### 四项能力（powers.json，eng/jpn 新增）
+
+| 键名 | 中文 | English | 日本語 |
+|------|------|---------|--------|
+| `AWAKENED_SHELL_POWER.title` | 觉醒之贝? | `Awakened Shell?` | 覚醒の貝？ |
+| `.description` | 在你的回合结束时，恢复[blue]12[/blue]点生命。\n[i][yellow]觉醒吧！\n全新的尖塔将由我们构筑！\n此时此地我们即将迎来黎明！[/yellow][/i] | `At the end of your turn, heal [blue]12[/blue] HP.\n[i][yellow]Awaken!\nTogether we shall build a brand-new Spire!\nHere and now, our dawn breaks![/yellow][/i] | 自分のターン終了時、[blue]12[/blue]HP回復する。\n[i][yellow]覚醒せよ！\n新たな尖塔は我らが築く！\n今ここで、我らは夜明けを迎える！[/yellow][/i] |
+| `.smartDescription` | 同上（12 → {Amount}） | 同上 | 同上 |
+| `CURIOSITY_POWER.title` | 好奇 | `Curiosity` | 好奇心 |
+| `.description` | 每当玩家打出[blue]{CardsNeeded}[/blue]张[gold]能力牌[/gold]，获得[blue]2[/blue]点[gold]力量[/gold]。\n[jitter][i][blue]咔、咔咔？！[/blue][/i][/jitter] | `Whenever a player plays [blue]{CardsNeeded}[/blue] [gold]Power[/gold] cards, they gain [blue]2[/blue] [gold]Strength[/gold].\n[jitter][i][blue]Caw... Caw caw?![/blue][/i][/jitter]` | プレイヤーが[gold]パワー[/gold]カードを[blue]{CardsNeeded}[/blue]枚プレイするたび、[blue]2[/blue][gold]筋力[/gold]を得る。\n[jitter][i][blue]カァー……クワァーッ？！[/blue][/i][/jitter] |
+| `.smartDescription` | 附「距离下一次触发还需[blue]{Remaining}[/blue]张。」 | `...\nStill [blue]{Remaining}[/blue] more until the next trigger.\n[jitter][i][blue]Caw... Caw caw?![/blue][/i][/jitter]` | `...\n次の発動まであと[blue]{Remaining}[/blue]枚。\n[jitter][i][blue]カァー……クワァーッ？！[/blue][/i][/jitter]` |
+| `FICTIONAL_CITY_COUNT_POWER.title` | 蜃楼 | `Mirage` | 蜃気楼 |
+| `.description` / `.smartDescription` | Ciallo~[yellow]贝子[/yellow]真相的洗礼正助你[gold]觉醒[/gold]！ / 你再抽到[blue]{Remaining}[/blue]张…\n[i][yellow][sine]老大哥在看着你！[/sine][/yellow][/i] | `{Amount:cond:>5?Ciallo~ The baptism of [yellow]Nina[/yellow]'s truth is helping you [gold]AWAKEN[/gold]!\|Draw [blue]{Remaining}[/blue] more [gold]Fictional City[/gold], and [yellow]Nina[/yellow] will take over your turn.\n[i][yellow][sine]Big Brother is watching you![/sine][/yellow][/i]}` | `{Amount:cond:>5?Ciallo～[yellow]ニナ[/yellow]の真実の洗礼があなたの[gold]覚醒[/gold]を後押ししている！\|[gold]虚構都市[/gold]をあと[blue]{Remaining}[/blue]枚引くと、[yellow]ニナ[/yellow]があなたのターンを乗っ取る。\n[i][yellow][sine]ビッグ・ブラザーがあなたを見ている！[/sine][/yellow][/i]}` |
+| `CONSPIRACY_MIRAGE_POWER.title` | 秘匿真相 | `Concealed Truth` | 秘匿された真実 |
+| `.description` / `.smartDescription` | 你所有的[gold]攻击牌[/gold]与[gold]技能牌[/gold]被侵蚀为[purple]阴谋[/purple]。\n[i][yellow]这世界的真相，早已被那些先古之民所隐匿了！[/yellow][/i] | `All your [gold]Attack[/gold] and [gold]Skill[/gold] cards are [gold]Afflicted with[/gold] [purple]Conspiracy[/purple].\n[i][yellow]The truth of this world was long ago concealed by those Ancients![/yellow][/i]` | あなたの[gold]アタック[/gold]と[gold]スキル[/gold]のカードはすべて、[purple]陰謀[/purple]を[gold]災禍[/gold]として付与される。\n[i][yellow]この世界の真実は、とうにあの先古の民たちによって隠されていたのだ！[/yellow][/i] |
+
+### 侵蚀「阴谋」`CONSPIRACY`（afflictions.json，eng/jpn 新增）
+
+| 键名 | 中文 | English | 日本語 |
+|------|------|---------|--------|
+| `.title` | 阴谋 | `Conspiracy` | 陰謀 |
+| `.description` | 打出此牌时，向你的[gold]抽牌堆[/gold]顶加入一张[gold]虚构都市[/gold]。 | `When this card is played, add a [gold]Fictional City[/gold] to the top of your [gold]Draw Pile[/gold].` | このカードをプレイした時、[gold]山札[/gold]の一番上に[gold]虚構都市[/gold]を1枚加える。 |
+| `.extraCardText` | 此乃真实？！ | `Is this the truth?!` | これこそ真実？！ |
+
+### 说明
+- 「咔、咔咔？！」指尖塔狂信者的 `Caw caw` 叫声，英日直接照搬原版：`DAMP_CULTIST.moves.INCANTATION.banter` = `CAW!\nCAAAW` / 「カァー！\nクワァーーーッ！」、`EVENT1_EPOCH.description` = `"Caw... Caw caw!!"` / 「カァー……クワァーッ！！」。本处保留中文的疑问语气，故把句尾换成 `?!` / 「？！」。
+- 「被侵蚀为」沿用 `afflictions.json` 既有句式：eng `are [gold]Afflicted with[/gold]`、jpn「を[gold]災禍[/gold]として付与される」。
+- `AWAKENED_SHELL_POWER.title` 的中文以半角 `?` 结尾，译文分别用半角 `?` / 全角「？」。
+- `FICTIONAL_CITY_COUNT_POWER` 的 `{Amount:cond:>5?...|...}` 分隔符 `|` 原样保留；`Ciallo~`（中文原样）英语接 `~`、日语按全角惯例写「Ciallo～」。
+- 「老大哥在看着你」出自《1984》，英日各取通行译法 `Big Brother is watching you!` / 「ビッグ・ブラザーがあなたを見ている！」。
+- `CONSPIRACY_MIRAGE_POWER` 的 zhs 原文有「早已被被那些先古之民」的叠字，译文按正常语义处理，zhs 未改。
+
+### 勘误（2026-11-30）：能力文案回归《东方锦上京》原作
+
+> 源：THBWiki `游戏对话:东方锦上京/{角色}_ExStory/中日对照`。
+
+| 模组文案 | 出处 | 原作日文 |
+|---|---|---|
+| `AWAKENED_SHELL_POWER` 「觉醒吧！全新的尖塔将由我们构筑！」 | 灵梦（蓝）·Blue Season | `目覚めよ！ そして新しい都市を築こう！`（模组把「都市」换成「尖塔」） |
+| `AWAKENED_SHELL_POWER` 「此时此地我们即将迎来黎明！」 | 灵梦（绿）·Beast Hardness | `目覚めよ、旧人類よ！ 私たちの夜明けはいまここにある！` |
+| `FICTIONAL_CITY_COUNT_POWER` 「真相的洗礼正助你觉醒！」 | 灵梦（黄）·Yellow Subterranean | `真実を浴びて目覚めよ！ 私の蜃気楼で！` |
+| `CONSPIRACY_MIRAGE_POWER` 「真相被先古之民所隐匿」 | 灵梦（绿）·Beast Hardness | `世界の真実は一握りの存在によって 隠されている`（「一握りの存在」→先古の民） |
+
+修正后日文：
+
+| 键名 | 日文 |
+|---|---|
+| `AWAKENED_SHELL_POWER.title` | `目覚めの貝？` |
+| `AWAKENED_SHELL_POWER.description` / `.smartDescription` | `…HP回復する。\n[i][yellow]目覚めよ！\n新たな尖塔を築こう！\n私たちの夜明けはいまここにある！[/yellow][/i]` |
+| `FICTIONAL_CITY_COUNT_POWER.description` / `.smartDescription` | `{Amount:cond:>5?Ciallo～[yellow]ニナ[/yellow]の真実を浴びて[gold]目覚め[/gold]よ！\|…}` |
+| `CONSPIRACY_MIRAGE_POWER.description` / `.smartDescription` | `…\n[i][yellow]世界の真実は、とうに先古の民たちによって隠されているのだ！[/yellow][/i]` |
+
+- 「觉醒」关键字日语统一作「目覚め」；eng 仍按 zhs 自译，不作原作对齐（TH20 无官英）。
+- `{Amount:cond:>5?...}` 的分隔符 `|` 原样保留。
