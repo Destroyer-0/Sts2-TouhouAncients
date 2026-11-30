@@ -76,7 +76,7 @@
   "TOUHOUANCIENTS-FROG_AMULET.flavor": "They say carrying this charm ensures you return home safely.",
 
   "TOUHOUANCIENTS-SAILOR_SUIT.title": "Sailor Suit",
-  "TOUHOUANCIENTS-SAILOR_SUIT.description": "At the start of each combat, gain [blue]1[/blue] [gold]Artifact[/gold]. When you would gain [gold]Frail[/gold], [gold]Weak[/gold], or [gold]Vulnerable[/gold], instead become immune and apply the same amount to ALL enemies.",
+  "TOUHOUANCIENTS-SAILOR_SUIT.description": "At the start of each combat, gain [blue]1[/blue] [gold]Artifact[/gold]. When you would gain [gold]Frail[/gold], [gold]Weak[/gold], or [gold]Vulnerable[/gold], instead become immune and reflect it to the applier.",
   "TOUHOUANCIENTS-SAILOR_SUIT.flavor": "No one can resist the charm of a girl in a sailor suit!",
 
   "TOUHOUANCIENTS-GIFT_FROM_MOUNTAIN.title": "Gift from God's Mountain",
@@ -827,6 +827,16 @@
   "TOUHOUANCIENTS-BOUNDARY_DREAM.description": "Upon pickup, lose [blue]{HpLoss}[/blue] [red]HP[/red]. You may ignore the path to choose the next floor's [gold]?[/gold] or [gold]Shop[/gold] room.",
   "TOUHOUANCIENTS-BOUNDARY_DREAM.eventDescription": "Lose [blue]{HpLoss}[/blue] [red]HP[/red]. You may ignore the path to choose the next floor's [gold]?[/gold] or [gold]Shop[/gold] room.",
   "TOUHOUANCIENTS-BOUNDARY_DREAM.flavor": "\"Heheh, Dream Manager... I'll leave the future of Gensokyo and Preon to your [sine]intervention[/sine] this time...\"",
+
+  "TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.title": "Mountains and Seas Dream",
+  "TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.description": "Upon pickup, connect all vertically adjacent nodes in Act 1.",
+  "TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.eventDescription": "Connect all vertically adjacent nodes in Act 1.",
+  "TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.flavor": "\"My, connecting the mountains and seas reaches even a place like this.\"",
+
+  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.title": "Divine Edict Dream",
+  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.description": "Upon pickup, lose [blue]{HpLoss}[/blue] [gold]Max HP[/gold]. Add a random [gold]Form[/gold] card to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.eventDescription": "Lose [blue]{HpLoss}[/blue] [gold]Max HP[/gold]. Add a random [gold]Form[/gold] card to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.flavor": "\"Sister, stop slacking off! Hurry back with me! Those lunar envoys are all making a fuss about coming to find you!\"",
 
   "TOUHOUANCIENTS-SUPREME_DREAM.title": "Supreme Dream",
   "TOUHOUANCIENTS-SUPREME_DREAM.description": "Whenever you enter a new [gold]Act[/gold]:\nGain [blue]{Potions}[/blue] [gold]{Potions:plural:Potion|Potions}[/gold].\nGain [blue]{Gold}[/blue] [gold]Gold[/gold].\nIncrease your [gold]Max HP[/gold] by [blue]{MaxHpGain}[/blue].\nGain [blue]{Cards}[/blue] {Cards:plural:card reward|card rewards}.\nRandomly [green]Upgrade[/green] [blue]{Upgrades}[/blue] {Upgrades:plural:card|cards}.",

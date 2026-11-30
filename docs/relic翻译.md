@@ -3760,5 +3760,43 @@ zhs 改为：拾起时获得最大生命；受到未被格挡伤害时失去最�
 - **`.flavor` 是开发占位**（`射命丸文遗物测试。`），按用户要求照字面直译，两侧均保留「遗物测试」字样，正式文案定稿后需重译。
 - 「休息处」eng `Rest Site`、jpn「休憩所」，与既有全部遗物一致。
 
+---
+
+## 山海之梦 / 神诏之梦（新增，2026-11-30）
+
+**键名**: `TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM`（类 `scripts/relics/DoremySweet/MountainSeaDream.cs`）、`TOUHOUANCIENTS-DIVINE_EDICT_DREAM`（类 `scripts/relics/DoremySweet/DivineEdictDream.cs`）
+
+### 中文原文
+```json
+"TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.title": "山海之梦",
+"TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.description": "拾起时，连接第一幕所有上下相邻的节点。",
+"TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.eventDescription": "连接第一幕所有上下相邻的节点。",
+"TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.flavor": "“哎呀，连接山海居然还能连通到这种地方的啊。”",
+"TOUHOUANCIENTS-DIVINE_EDICT_DREAM.title": "神诏之梦",
+"TOUHOUANCIENTS-DIVINE_EDICT_DREAM.description": "拾起时，失去[blue]{HpLoss}[/blue]点[gold]最大生命[/gold]，将一张随机[gold]形态牌[/gold]加入你的[gold]牌组[/gold]。",
+"TOUHOUANCIENTS-DIVINE_EDICT_DREAM.eventDescription": "失去[blue]{HpLoss}[/blue]点[gold]最大生命[/gold]，将一张随机[gold]形态牌[/gold]加入你的[gold]牌组[/gold]。",
+"TOUHOUANCIENTS-DIVINE_EDICT_DREAM.flavor": "“姐姐，别摸鱼了！快跟我回去！那些月之使者都吵着要来找你了！”"
+```
+
+### 翻译
+| 键 | 字段 | English | 日本語 |
+|----|------|---------|--------|
+| `MOUNTAIN_SEA_DREAM` | `.title` | `Mountains and Seas Dream` | `山海の夢` |
+| | `.description` | `Upon pickup, connect all vertically adjacent nodes in Act 1.` | `入手時、第1幕の上下に隣接する全ノードを接続する。` |
+| | `.eventDescription` | `Connect all vertically adjacent nodes in Act 1.` | `第1幕の上下に隣接する全ノードを接続する。` |
+| | `.flavor` | `"My, connecting the mountains and seas reaches even a place like this."` | `「あら、山海を繋げるとこんな所まで繋がるのね。」` |
+| `DIVINE_EDICT_DREAM` | `.title` | `Divine Edict Dream` | `神詔の夢` |
+| | `.description` | `Upon pickup, lose [blue]{HpLoss}[/blue] [gold]Max HP[/gold]. Add a random [gold]Form[/gold] card to your [gold]Deck[/gold].` | `入手時、[blue]{HpLoss}[/blue][gold]最大HP[/gold]を失い、ランダムな[gold]～化[/gold]カードを[gold]デッキ[/gold]に加える。` |
+| | `.eventDescription` | `Lose [blue]{HpLoss}[/blue] [gold]Max HP[/gold]. Add a random [gold]Form[/gold] card to your [gold]Deck[/gold].` | `[blue]{HpLoss}[/blue][gold]最大HP[/gold]を失い、ランダムな[gold]～化[/gold]カードを[gold]デッキ[/gold]に加える。` |
+| | `.flavor` | `"Sister, stop slacking off! Hurry back with me! Those lunar envoys are all making a fuss about coming to find you!"` | `「お姉ちゃん、サボってないで！早く一緒に帰るのよ！月の使者たちが、あなたを迎えに来るって騒いでるんだから！」` |
+
+### 说明
+- 标题沿用梦境系列「X Dream / X の夢」命名（`Boundary Dream`、`Supreme Dream`、`Deep Secret Dream` 等）；`山海` 保留汉字，日文即「山海」。
+- 台词人物：`山海之梦` 为**绵月丰姬**（优雅、慢悠悠的口气），`神诏之梦` 为**绵月依姬**（对姐姐强硬、督促的语气）。
+- 「形态牌」日文写法经查证：STS2 官方日文卡名为「悪魔化 / 反響化 / 死神化 / 大蛇化 / 虚無化 / 死霊化」，STS1 官方自定义选项「我が真なる姿を見よ」效果文本直接列举「悪魔化、死霊化、反響化、神人化」，**日文侧不存在「形態」这一统称**。经用户指定，日文类别词取「～化」（`～化カード`，U+FF5E，与本模组 flavor 的「～」用法一致），英文仍用「Form」（`Form card`），与本模组已有卡名 `Opulence Form` / `豪奢化` 一致。
+- 「第一幕」日文用「第1幕」（与 `settings_ui.json` 的 `ACT1_ANCIENT_BAN_WARNING` 一致）、英文用 `Act 1`。
+- 「拾起时」eng `Upon pickup` / jpn「入手時」，`最大生命`→`Max HP` / 「最大HP」，「牌组」→`Deck` / 「デッキ」，均沿用既有遗物写法。
+- `{HpLoss}` 为 `HpLossVar` 动态变量，三语原样保留。
+
 
 

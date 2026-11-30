@@ -1,4 +1,3 @@
-using System.Linq;
 using System.Threading.Tasks;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
@@ -32,33 +31,26 @@ public class SailorSuit : TouhouAncientRelics
         if (target != base.Owner.Creature) return;
         if (Owner.Creature.CombatState == null) return;
         if (amount <= 0) return;
+        // 无有效施加者时仅免疫，不反弹
+        if (applier == null || applier == base.Owner.Creature || !applier.IsAlive) return;
 
         if (power is FrailPower)
         {
-            await ApplyReflected<FrailPower>(amount);
+            await ApplyReflected<FrailPower>(amount, applier);
         }
         else if (power is VulnerablePower)
         {
-            await ApplyReflected<VulnerablePower>(amount);
+            await ApplyReflected<VulnerablePower>(amount, applier);
         }
         else if (power is WeakPower)
         {
-            await ApplyReflected<WeakPower>(amount);
+            await ApplyReflected<WeakPower>(amount, applier);
         }
     }
 
-    private async Task ApplyReflected<T>(decimal amount) where T : PowerModel
+    private async Task ApplyReflected<T>(decimal amount, Creature applier) where T : PowerModel
     {
-        if (Owner.Creature.CombatState == null) return;
-        
-        var enemies = base.Owner.Creature.CombatState
-            .GetOpponentsOf(base.Owner.Creature)
-            .Where(c => c.IsAlive);
-
-        foreach (var enemy in enemies)
-        {
-            await PowerCmd.Apply<T>(new ThrowingPlayerChoiceContext(), enemy, amount, base.Owner.Creature, null);
-        }
+        await PowerCmd.Apply<T>(new ThrowingPlayerChoiceContext(), applier, amount, base.Owner.Creature, null);
     }
 
     private bool _preventArtifactDecrement;
