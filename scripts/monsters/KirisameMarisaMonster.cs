@@ -130,7 +130,7 @@ public sealed class KirisameMarisaMonster : TouhouAncientMonsterBase
     public override async Task AfterAddedToRoom()
     {
         await base.AfterAddedToRoom();
-        if (CurrentActNumber == 3 )
+        if (CurrentActNumber >= 3 )
         {
             SetActInitialHp(InitialHpAct3);
         }
