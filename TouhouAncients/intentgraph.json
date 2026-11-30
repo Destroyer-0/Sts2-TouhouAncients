@@ -108,5 +108,24 @@
         "x": 0.7
       }
     }
+  ],
+  "TouhouAncients.Scripts.monsters.WatariNinaMonster": [
+    {
+      "moveReplacements": {
+        "TRUTH_AND_LIE": {
+          "intentOverrides": [
+            null,
+            {
+              "details": [
+                {
+                  "type": "card",
+                  "id": "TOUHOUANCIENTS-FICTIONAL_CITY"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   ]
 }

@@ -23,12 +23,12 @@ namespace TouhouAncients.Scripts.powers;
 
 /// <summary>
 /// 虚构都市的抽到计数。抽到叠一层并额外抽一张；层数达到 <see cref="Threshold"/> 起进入「被接管」状态，
-/// 回合结束时按整组扣除 7 层（接管期间可能继续叠层），扣到不足 7 层就恢复正常。
+/// 回合结束时按整组扣除 6 层（接管期间可能继续叠层），扣到不足 6 层就恢复正常。
 /// 取 PowerType.None：Debuff 会被人工制品挡下、Buff 会被增益类效果放大，都会让计数失真（同 LuckyTrickCountPower）。
 /// </summary>
 public sealed class FictionalCityCountPower : TouhouAncientPowerModel
 {
-    internal const int Threshold = 7;
+    internal const int Threshold = 6;
 
     private const string RemainingKey = "Remaining";
 
@@ -127,7 +127,7 @@ public sealed class FictionalCityCountPower : TouhouAncientPowerModel
 
         Creature? speaker = GetSpeaker(player);
         PlayLine(player, TakeoverStartKey, speaker);
-
+        await Cmd.Wait(1.25f);
         int played = 0;
         _isTakingOver = true;
         try
