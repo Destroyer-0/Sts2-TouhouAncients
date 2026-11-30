@@ -76,7 +76,7 @@
   "TOUHOUANCIENTS-FROG_AMULET.flavor": "このお守りを持てば無事に家へ帰れるという。",
 
   "TOUHOUANCIENTS-SAILOR_SUIT.title": "セーラー服",
-  "TOUHOUANCIENTS-SAILOR_SUIT.description": "各戦闘開始時、[blue]1[/blue][gold]アーティファクト[/gold]を得る。[gold]脆弱[/gold]、[gold]脱力[/gold]、[gold]弱体[/gold]を得る際、代わりにそれを無効化し、敵全体に同じ数値を付与する。",
+  "TOUHOUANCIENTS-SAILOR_SUIT.description": "各戦闘開始時、[blue]1[/blue][gold]アーティファクト[/gold]を得る。[gold]脆弱[/gold]、[gold]脱力[/gold]、[gold]弱体[/gold]を得る際、代わりにそれを無効化し、付与した相手に跳ね返す。",
   "TOUHOUANCIENTS-SAILOR_SUIT.flavor": "セーラー服の少女の魅力に抗える者はいない！",
 
   "TOUHOUANCIENTS-GIFT_FROM_MOUNTAIN.title": "神山からの贈り物",
@@ -827,6 +827,16 @@
   "TOUHOUANCIENTS-BOUNDARY_DREAM.description": "入手時、[blue]{HpLoss}[/blue][red]HP[/red]を失う。経路を無視して、次の階の[gold]?[/gold]の部屋か[gold]商店[/gold]の部屋を選べる。",
   "TOUHOUANCIENTS-BOUNDARY_DREAM.eventDescription": "[blue]{HpLoss}[/blue][red]HP[/red]を失う。経路を無視して、次の階の[gold]?[/gold]の部屋か[gold]商店[/gold]の部屋を選べる。",
   "TOUHOUANCIENTS-BOUNDARY_DREAM.flavor": "「ふふ、夢の支配者……幻想郷とプレオンの未来は、今回だけはあなたの[sine]干渉[/sine]に任せるわ……」",
+
+  "TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.title": "山海の夢",
+  "TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.description": "入手時、第1幕の上下に隣接する全ノードを接続する。",
+  "TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.eventDescription": "第1幕の上下に隣接する全ノードを接続する。",
+  "TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.flavor": "「あら、山海を繋げるとこんな所まで繋がるのね。」",
+
+  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.title": "神詔の夢",
+  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.description": "入手時、[blue]{HpLoss}[/blue][gold]最大HP[/gold]を失い、ランダムな[gold]～化[/gold]カードを[gold]デッキ[/gold]に加える。",
+  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.eventDescription": "[blue]{HpLoss}[/blue][gold]最大HP[/gold]を失い、ランダムな[gold]～化[/gold]カードを[gold]デッキ[/gold]に加える。",
+  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.flavor": "「お姉ちゃん、サボってないで！早く一緒に帰るのよ！月の使者たちが、あなたを迎えに来るって騒いでるんだから！」",
 
   "TOUHOUANCIENTS-SUPREME_DREAM.title": "至高の夢",
   "TOUHOUANCIENTS-SUPREME_DREAM.description": "新しい[gold]アクト[/gold]に入るたび：\n[gold]ポーション[/gold]を[blue]{Potions}[/blue]本得る。\n[blue]{Gold}[/blue][gold]ゴールド[/gold]を得る。\n[gold]最大HP[/gold]が[blue]{MaxHpGain}[/blue]増加する。\nカード報酬を[blue]{Cards}[/blue]回得る。\nランダムなカード[blue]{Upgrades}[/blue]枚を[green]アップグレード[/green]する。",
