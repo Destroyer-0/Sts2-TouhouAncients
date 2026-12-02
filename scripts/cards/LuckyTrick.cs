@@ -19,18 +19,13 @@ using TouhouAncients.Scripts.powers;
 namespace TouhouAncients.Scripts.cards;
 
 /// <summary>
-/// 「幸运」戏法：因幡帝塞进玩家手牌的状态牌，保留 + 消耗。
-/// 前 7 次打出时随机化其他手牌费用；有偿的幸运达到 7 层后改为 1 费，留在手牌时提高受到的攻击伤害。
+/// 「幸运」戏法：因幡帝塞进玩家手牌的状态牌，消耗。
+/// 未诅咒时必定带「幸运」，打出后重掷手牌标记；有偿的幸运达到 7 层后改为 1 费、保留，
+/// 不再带幸运，留在手牌时提高受到的攻击伤害。
 /// </summary>
 [Pool(typeof(StatusCardPool))]
 public class LuckyTrick : TouhouAncientCards
 {
-    /// <summary>耗能取值范围 0~3。</summary>
-    private const int CostValueCount = 4;
-
-    /// <summary>目标费用的权重，其余 3 个值各占 1（命中率 2/5）。</summary>
-    private const int TargetCostWeight = 2;
-
     private const int energyCost = 0;
     private const int CursedEnergyCost = 1;
     private const CardType type = CardType.Status;
@@ -61,7 +56,8 @@ public class LuckyTrick : TouhouAncientCards
         ? Owner.Creature.GetPowerAmount<LuckyTrickCountPower>()
         : 0;
 
-    private bool IsCursed => PlayCount >= LuckyTrickCountPower.CurseThreshold;
+    /// <summary>诅咒态（7 层后）：1 费、保留，且不再带「幸运」标记。</summary>
+    public bool IsCursed => PlayCount >= LuckyTrickCountPower.CurseThreshold;
 
     protected override int CanonicalEnergyCost => IsCursed ? CursedEnergyCost : energyCost;
 
@@ -84,14 +80,17 @@ public class LuckyTrick : TouhouAncientCards
 
     public override Task AfterCardEnteredCombat(CardModel card)
     {
-        if (card == this && IsCursed) ApplyCursedCost();
+        if (card == this && IsCursed) ApplyCursedState();
         return Task.CompletedTask;
     }
 
-    private void ApplyCursedCost()
+    /// <summary>进入诅咒态：1 费 + 保留，并摘掉「幸运」标记。</summary>
+    private void ApplyCursedState()
     {
         EnergyCost.SetCustomBaseCost(CursedEnergyCost);
         InvokeEnergyCostChanged();
+        AddKeyword(CardKeyword.Retain);
+        FindTrickster(base.Owner)?.SetLucky(this, false);
     }
 
     /// <summary>上层立绘的不透明度：随计数线性上升，到 <see cref="FadeSteps"/> 张时完全盖住底图。</summary>
@@ -119,7 +118,7 @@ public class LuckyTrick : TouhouAncientCards
 
     public override int MaxUpgradeLevel => -1;
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, CardKeyword.Retain];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
     public LuckyTrick() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
     {
@@ -167,19 +166,11 @@ public class LuckyTrick : TouhouAncientCards
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         Player? player = base.Owner;
-        if (player?.PlayerCombatState == null) return ;
+        if (player?.PlayerCombatState == null) return;
 
         if (IsCursed) return;
 
-        int? targetCost = FindTargetCost(player);
-        foreach (CardModel card in player.PlayerCombatState.Hand.Cards)
-        {
-            // 其他「幸运」戏法保持 0 费，不参与随机化
-            if (card is LuckyTrick) continue;
-            if (card.EnergyCost.Canonical < 0) continue;
-
-            card.EnergyCost.SetThisTurn(RollCost(player, targetCost));
-        }
+        FindTrickster(player)?.RerollLuckyHand(player);
 
         await PowerCmd.Apply<LuckyTrickCountPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);
         if (PlayCount == LuckyTrickCountPower.CurseThreshold)
@@ -188,33 +179,11 @@ public class LuckyTrick : TouhouAncientCards
                      { PileType.Hand, PileType.Draw, PileType.Discard, PileType.Exhaust, PileType.Play })
             {
                 foreach (LuckyTrick trick in pileType.GetPile(player).Cards.OfType<LuckyTrick>())
-                    trick.ApplyCursedCost();
+                    trick.ApplyCursedState();
             }
         }
     }
 
-    /// <summary>当前诈术师的目标费用；场上没有诈术师时返回 null（退化为均等随机）。</summary>
-    private static int? FindTargetCost(Player player)
-    {
-        if (player.Creature.CombatState is not { } combatState) return null;
-
-        foreach (Creature enemy in combatState.Enemies)
-        {
-            if (enemy.GetPower<TricksterPower>() is { } trickster) return trickster.Amount;
-        }
-
-        return null;
-    }
-
-    private static int RollCost(Player player, int? targetCost)
-    {
-        if (targetCost is not { } target)
-        {
-            return player.RunState.Rng.CombatEnergyCosts.NextInt(CostValueCount);
-        }
-
-        int roll = player.RunState.Rng.CombatEnergyCosts.NextInt(CostValueCount + TargetCostWeight - 1);
-        // 目标费用以外的 3 个值按 (target + 1 + offset) % 4 展开，天然不会落回目标值
-        return roll < TargetCostWeight ? target : (target + 1 + roll - TargetCostWeight) % CostValueCount;
-    }
+    /// <summary>从玩家所在的战斗里找出因幡帝的欺诈魔术；没有时返回 null。</summary>
+    private static TricksterPower? FindTrickster(Player player) => TricksterPower.FindFor(player);
 }
