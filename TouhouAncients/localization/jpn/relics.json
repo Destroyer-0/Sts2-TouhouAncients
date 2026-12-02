@@ -188,7 +188,7 @@
   "TOUHOUANCIENTS-DUSTY_ROSE.flavor": "地霊殿にある彼女の部屋の扉は常に開いたままだ。しかし薔薇が枯れ、埃が積もっても、あの元気でぼんやりした姿はついに現れない。",
 
   "TOUHOUANCIENTS-BITTER_COFFEE.title": "覚醒コーヒー",
-  "TOUHOUANCIENTS-BITTER_COFFEE.description": "毎ターン、{energyPrefix:energyIcons(1)}が初めて[blue]0[/blue]になった時、{Energy:energyIcons()}を得る。",
+  "TOUHOUANCIENTS-BITTER_COFFEE.description": "同じターン中にカードを[blue]{Cards}[/blue]枚以上プレイした後、そのターン中に{energyPrefix:energyIcons(1)}が初めて[blue]0[/blue]になった時、{Energy:energyIcons()}を得る。",
   "TOUHOUANCIENTS-BITTER_COFFEE.flavor": "苦しい仕事には甘さも必要――だから砂糖入りのコーヒー。",
 
   "TOUHOUANCIENTS-OBLIVION_FRAGMENT.title": "忘却の残片",
@@ -252,8 +252,8 @@
   "TOUHOUANCIENTS-MYSTIC_FORTUNE_PEACH.flavor": "天界の桃は本当に美味い！",
 
   "TOUHOUANCIENTS-CURSE_BREAKER_QI.title": "天衍苦厄",
-  "TOUHOUANCIENTS-CURSE_BREAKER_QI.description": "入手時、ランダムな[red]呪い[/red]を[blue]9[/blue]枚得る。通常はプレイできない[red]呪い[/red]をプレイできる。毎ターン初めて[red]呪い[/red]をプレイした時、[blue]1[/blue][gold]筋力[/gold]と{Energy:energyIcons()}を得て、カードを[blue]3[/blue]枚引く。",
-  "TOUHOUANCIENTS-CURSE_BREAKER_QI.eventDescription": "ランダムな[red]呪い[/red]を[blue]9[/blue]枚得る。通常はプレイできない[red]呪い[/red]をプレイできる。毎ターン初めて[red]呪い[/red]をプレイした時、[blue]1[/blue][gold]筋力[/gold]と{Energy:energyIcons()}を得て、カードを[blue]3[/blue]枚引く。",
+  "TOUHOUANCIENTS-CURSE_BREAKER_QI.description": "入手時、ランダムな[red]呪い[/red]を[blue]9[/blue]枚得る。通常はプレイできない[red]呪い[/red]をプレイできる。戦闘中、各[red]呪い[/red]を初めてプレイした時、[blue]1[/blue][gold]筋力[/gold]と{Energy:energyIcons()}を得て、カードを[blue]3[/blue]枚引く。",
+  "TOUHOUANCIENTS-CURSE_BREAKER_QI.eventDescription": "ランダムな[red]呪い[/red]を[blue]9[/blue]枚得る。通常はプレイできない[red]呪い[/red]をプレイできる。戦闘中、各[red]呪い[/red]を初めてプレイした時、[blue]1[/blue][gold]筋力[/gold]と{Energy:energyIcons()}を得て、カードを[blue]3[/blue]枚引く。",
   "TOUHOUANCIENTS-CURSE_BREAKER_QI.flavor": "天人の強運は、最も凶悪な厄神の不運さえも封じ込める。",
 
   "TOUHOUANCIENTS-FIRMAMENT_SASH.title": "天穹の裙帯",
@@ -303,10 +303,10 @@
   "TOUHOUANCIENTS-WHITE_RABBIT_AMULET.flavor": "邪霊を遠ざけるありふれたお守りも、兎の意匠が描かれれば価値が上がる。",
 
   "TOUHOUANCIENTS-CARROT_NECKLACE.title": "人参のネックレス",
-  "TOUHOUANCIENTS-CARROT_NECKLACE.description": "入手時、[gold]デッキ[/gold]から最大[blue]3[/blue]枚のカードを取り除く。商人のカード削除サービスの価格が2倍になる。",
-  "TOUHOUANCIENTS-CARROT_NECKLACE.eventDescription": "[gold]デッキ[/gold]から最大[blue]3[/blue]枚のカードを取り除く。商人のカード削除サービスの価格が2倍になる。",
+  "TOUHOUANCIENTS-CARROT_NECKLACE.description": "入手時、[gold]デッキ[/gold]から最大[blue]{Cards}[/blue]枚のカードを取り除く。商人のカード削除サービスの価格が2倍になる。",
+  "TOUHOUANCIENTS-CARROT_NECKLACE.eventDescription": "[gold]デッキ[/gold]から最大[blue]{Cards}[/blue]枚のカードを取り除く。商人のカード削除サービスの価格が2倍になる。",
   "TOUHOUANCIENTS-CARROT_NECKLACE.flavor": "このネックレスをつければ、兎のように機敏で狡猾になれる。",
-  "TOUHOUANCIENTS-CARROT_NECKLACE.selectionScreenPrompt": "[gold]削除[/gold]するカードを最大[blue]3[/blue]枚選ぶ。",
+  "TOUHOUANCIENTS-CARROT_NECKLACE.selectionScreenPrompt": "[gold]削除[/gold]するカードを最大[blue]{Cards}[/blue]枚選ぶ。",
 
   "TOUHOUANCIENTS-RABBIT_HORN_CONTRACT.title": "兎角の契約",
   "TOUHOUANCIENTS-RABBIT_HORN_CONTRACT.description": "入手時、[blue]150[/blue][gold]ゴールド[/gold]を得て[red]負債[/red]を1枚[gold]デッキ[/gold]に加える。各戦闘終了時、現在の[gold]ゴールド[/gold]の[blue]20%[/blue]を得る。",
