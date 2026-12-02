@@ -61,9 +61,9 @@ public class MysticFortunePeach : TouhouAncientRelics
             PowersPlayedThisTurn=0;
 
             Flash();
-            // 清除所有负面效果
+            // 清除所有负面效果；Type 不随层数变，负敏捷/负力量需按当前层数判定
             var creature = base.Owner.Creature;
-            var debuffs = creature.Powers.Where(p => p.Type == PowerType.Debuff).ToList();
+            var debuffs = creature.Powers.Where(p => p.TypeForCurrentAmount == PowerType.Debuff).ToList();
             foreach (var debuff in debuffs)
             {
                 await PowerCmd.Remove(debuff);
