@@ -21,17 +21,14 @@ using TouhouAncients.Scripts.powers;
 namespace TouhouAncients.Scripts.monsters;
 
 /// <summary>
-/// 因幡帝：用「幸运」戏法搅乱玩家耗能的兔子诈骗师。
+/// 因幡帝：用「幸运」标记搅乱玩家出牌的兔子诈骗师。
 /// 状态机：开运大纹 → 狡兔三窟 → 请君入瓮 →（回环）。
-/// 诈术师惩罚费用不匹配的玩家牌，狡兔三窟每轮重置目标费用并塞牌；
+/// 欺诈魔术让进入手牌的牌有 33% 概率带「幸运」，打出不带幸运的牌会挨罚；
+/// 狡兔三窟塞「幸运」戏法并给格挡；
 /// 有偿的幸运达到 7 层后，幸运戏法变成留手时增加受到攻击伤害的状态牌。
 /// </summary>
 public sealed class InabaTewiMonster : TouhouAncientMonsterBase
 {
-    /// <summary>诈术师目标费用的取值个数（0~3）。</summary>
-    private const int TargetCostValueCount = 4;
-
-    private const int TricksterInitialTargetCost = 1;
     private const int LuckyTrickCardsPerMove = 2;
     private const int IntoTheTrapStrength = 1;
     private const int IntoTheTrapHits = 5;
@@ -57,10 +54,7 @@ public sealed class InabaTewiMonster : TouhouAncientMonsterBase
 
     private int IntoTheTrapDamage => 2;
 
-    private int ThreeBurrowsBlock => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 12, 10);
-
-    /// <summary>自身身上的诈术师，用于重置目标费用（不能走 PowerCmd.ModifyAmount，见 TricksterPower）。</summary>
-    private TricksterPower? _trickster;
+    private int ThreeBurrowsBlock => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 15, 12);
 
     /// <summary>入瓮台词每位玩家各自只播一次，多人下互不影响。</summary>
     private readonly HashSet<ulong> _intoTheTrapBanterPlayers = new();
@@ -69,8 +63,8 @@ public sealed class InabaTewiMonster : TouhouAncientMonsterBase
     {
         await base.AfterAddedToRoom();
 
-        _trickster = await PowerCmd.Apply<TricksterPower>(
-            new ThrowingPlayerChoiceContext(), base.Creature, TricksterInitialTargetCost, base.Creature, null);
+        await PowerCmd.Apply<TricksterPower>(
+            new ThrowingPlayerChoiceContext(), base.Creature, 1m, base.Creature, null);
     }
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
@@ -99,7 +93,7 @@ public sealed class InabaTewiMonster : TouhouAncientMonsterBase
             .Execute(null);
     }
 
-    /// <summary>狡兔三窟：获得格挡，给每位玩家塞牌并重置目标费用。</summary>
+    /// <summary>狡兔三窟：获得格挡，给每位玩家塞牌。</summary>
     private async Task ThreeBurrowsMove(IReadOnlyList<Creature> targets)
     {
         SwitchVisual(BurrowsSprite);
@@ -113,8 +107,6 @@ public sealed class InabaTewiMonster : TouhouAncientMonsterBase
             await CardPileCmd.AddToCombatAndPreview<LuckyTrick>(
                 player.Creature, PileType.Hand, LuckyTrickCardsPerMove, null, CardPilePosition.Top);
         }
-
-        ResetTargetCost();
     }
 
     private async Task IntoTheTrapMove(IReadOnlyList<Creature> targets)
@@ -165,14 +157,5 @@ public sealed class InabaTewiMonster : TouhouAncientMonsterBase
 
         Texture2D? texture = ResourceLoader.Load<Texture2D>(path, null, ResourceLoader.CacheMode.Reuse);
         if (texture != null) sprite.Texture = texture;
-    }
-
-    /// <summary>目标费用重置为 0~3 中与当前不同的值：(current + 1~3) % 4 必然不同且三个值等概率。</summary>
-    private void ResetTargetCost()
-    {
-        if (_trickster == null) return;
-
-        _trickster.ResetAmount((_trickster.Amount + 1 + base.Rng.NextInt(TargetCostValueCount - 1)) %
-                               TargetCostValueCount);
     }
 }
