@@ -1,0 +1,135 @@
+[gd_scene load_steps=10 format=3 uid="uid://b8luckymark001"]
+
+[ext_resource type="Texture2D" uid="uid://bj3tx5fy1ggvk" path="res://images/icon/relics/FourLeafClover.png" id="1_clover"]
+[ext_resource type="Shader" uid="uid://dq7luck7clov3r" path="res://shaders/lucky_clover.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_clover"]
+shader = ExtResource("2_shader")
+
+[sub_resource type="Gradient" id="Gradient_clover"]
+offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
+colors = PackedColorArray(1, 0.84, 0.36, 0, 1, 0.85, 0.4, 1, 0.72, 0.97, 0.62, 0.9, 0.72, 0.97, 0.62, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_clover"]
+gradient = SubResource("Gradient_clover")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_top"]
+particle_flag_disable_z = true
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_box_extents = Vector3(150, 5, 1)
+direction = Vector3(0, 1, 0)
+spread = 20.0
+gravity = Vector3(0, -6, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+angle_min = -180.0
+angle_max = 180.0
+scale_min = 0.07
+scale_max = 0.14
+color_ramp = SubResource("GradientTexture1D_clover")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bottom"]
+particle_flag_disable_z = true
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_box_extents = Vector3(150, 5, 1)
+direction = Vector3(0, -1, 0)
+spread = 20.0
+gravity = Vector3(0, 6, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+angle_min = -180.0
+angle_max = 180.0
+scale_min = 0.07
+scale_max = 0.14
+color_ramp = SubResource("GradientTexture1D_clover")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_left"]
+particle_flag_disable_z = true
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_box_extents = Vector3(5, 205, 1)
+direction = Vector3(1, 0, 0)
+spread = 20.0
+gravity = Vector3(6, 0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+angle_min = -180.0
+angle_max = 180.0
+scale_min = 0.07
+scale_max = 0.14
+color_ramp = SubResource("GradientTexture1D_clover")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_right"]
+particle_flag_disable_z = true
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_box_extents = Vector3(5, 205, 1)
+direction = Vector3(-1, 0, 0)
+spread = 20.0
+gravity = Vector3(-6, 0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+angle_min = -180.0
+angle_max = 180.0
+scale_min = 0.07
+scale_max = 0.14
+color_ramp = SubResource("GradientTexture1D_clover")
+
+[node name="LuckyMarkOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Top" type="GPUParticles2D" parent="."]
+position = Vector2(0, -205)
+texture_filter = 1
+amount = 6
+texture = ExtResource("1_clover")
+lifetime = 1.4
+preprocess = 1.0
+local_coords = true
+material = SubResource("ShaderMaterial_clover")
+process_material = SubResource("ParticleProcessMaterial_top")
+
+[node name="Bottom" type="GPUParticles2D" parent="."]
+position = Vector2(0, 205)
+texture_filter = 1
+amount = 6
+texture = ExtResource("1_clover")
+lifetime = 1.4
+preprocess = 1.0
+local_coords = true
+material = SubResource("ShaderMaterial_clover")
+process_material = SubResource("ParticleProcessMaterial_bottom")
+
+[node name="Left" type="GPUParticles2D" parent="."]
+position = Vector2(-145, 0)
+texture_filter = 1
+amount = 6
+texture = ExtResource("1_clover")
+lifetime = 1.4
+preprocess = 1.0
+local_coords = true
+material = SubResource("ShaderMaterial_clover")
+process_material = SubResource("ParticleProcessMaterial_left")
+
+[node name="Right" type="GPUParticles2D" parent="."]
+position = Vector2(145, 0)
+texture_filter = 1
+amount = 6
+texture = ExtResource("1_clover")
+lifetime = 1.4
+preprocess = 1.0
+local_coords = true
+material = SubResource("ShaderMaterial_clover")
+process_material = SubResource("ParticleProcessMaterial_right")

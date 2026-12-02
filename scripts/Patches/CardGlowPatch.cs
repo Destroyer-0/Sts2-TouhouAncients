@@ -303,7 +303,7 @@ public static class CardGlowPatch
         if (node.GetParent() is NHandCardHolder holder) holder.UpdateCard();
         else node.UpdateVisuals(pileType, CardPreviewMode.Normal);
 
-        // 命运血雾是独立叠加层，不随卡面刷新自动增删，需要单独同步
-        FateMarkOverlayPatch.Sync(node);
+        // 命运血雾 / 幸运四叶草等标记叠加层不随卡面刷新自动增删，需要单独同步
+        CardMarkPatch.Sync(node);
     }
 }
