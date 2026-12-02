@@ -144,7 +144,7 @@
 
     "TOUHOUANCIENTS-LUCKY_TRICK.title": "\"Lucky\" Trick",
     "TOUHOUANCIENTS-LUCKY_TRICK.description": "{TrickText}",
-    "TOUHOUANCIENTS-LUCKY_TRICK.descriptionNormal": "Randomize the cost of cards in your [gold]Hand[/gold] this turn, except for [gold]\"Lucky\" Trick[/gold].\n[i][red]All it takes is... a small price.[/red][/i]",
+    "TOUHOUANCIENTS-LUCKY_TRICK.descriptionNormal": "Reroll the [green]\"Lucky\"[/green] marks on your cards in [gold]Hand[/gold].\n[i][red]All it takes is... a small price.[/red][/i]",
     "TOUHOUANCIENTS-LUCKY_TRICK.descriptionCursed": "If this card is in your hand, you take [blue]{ExtraDamage}[/blue] additional Attack damage.\n[red][jitter]Bingo![/jitter][/red]",
 
     "TOUHOUANCIENTS-FICTIONAL_CITY.title": "Fictional City",
