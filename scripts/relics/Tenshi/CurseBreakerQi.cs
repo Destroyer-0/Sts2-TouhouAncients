@@ -18,6 +18,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Models.RelicPools;
+using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Rooms;
 using TouhouAncients.Scripts.Afflictions;
 
@@ -62,12 +63,43 @@ public static class CurseBreakerQiPatchs
 }
 
 /// <summary>
-/// 破厄真气：拾起时获得9张随机诅咒。可以打出诅咒牌，打出诅咒时获得1力量、1能量并抽2张牌。
+/// 天衍苦厄的发光提示：本场战斗还没打出过的诅咒牌置 ShouldGlowGold，预示打出后能拿奖励。
+/// </summary>
+[HarmonyPatch]
+public static class CurseBreakerQiGlowPatch
+{
+    [HarmonyPatch(typeof(CardModel), nameof(CardModel.ShouldGlowGold), MethodType.Getter)]
+    [HarmonyPostfix]
+    private static void ShouldGlowGoldPostfix(CardModel __instance, ref bool __result)
+    {
+        if (__result) return;
+
+        try
+        {
+            // canonical 实例读 Owner 会抛异常（卡牌图鉴、悬停预览）
+            if (__instance.IsCanonical) return;
+            if (__instance.Owner is not { } owner) return;
+
+            if (owner.GetRelic<CurseBreakerQi>()?.WillTriggerOn(__instance) == true)
+            {
+                __result = true;
+            }
+        }
+        catch (Exception e)
+        {
+            Log.Error(e.ToString());
+        }
+    }
+}
+
+/// <summary>
+/// 破厄真气：拾起时获得9张随机诅咒。可以打出诅咒牌，每张诅咒本场战斗首次打出时获得1力量、1能量并抽3张牌。
 /// </summary>
 [Pool(typeof(EventRelicPool))]
 public class CurseBreakerQi : TouhouAncientRelics
 {
-    private bool _firstCursePlayedThisTurn;
+    /// <summary>本场战斗已触发过奖励的诅咒牌。</summary>
+    private HashSet<CardModel> _playedCurses = [];
 
     public override bool HasUponPickupEffect => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
@@ -91,8 +123,17 @@ public class CurseBreakerQi : TouhouAncientRelics
                 where c.Type is CardType.Curse
                 select c).ToHashSet();
         var rng = player.RunState.Rng.Shuffle;
-        var cursesToAdd = availableCurses.ToList().UnstableShuffle(rng).Take(9);
-        await CardPileCmd.AddCursesToDeck(cursesToAdd, player);
+        var cursesToAdd = availableCurses.ToList().UnstableShuffle(rng).Take(9).ToList();
+        
+        
+        List<CardPileAddResult> results = new List<CardPileAddResult>();
+        foreach (CardModel curse in cursesToAdd)
+        {
+            results.Add(await CardPileCmd.Add(player.RunState.CreateCard(curse, player), PileType.Deck));
+        }
+
+        CardCmd.PreviewCardPileAdd(results, 2f, CardPreviewStyle.MessyLayout);
+        //await CardPileCmd.AddCursesToDeck(cursesToAdd, player);
     }
 
     public override Task AfterCardEnteredCombat(CardModel card)
@@ -105,41 +146,33 @@ public class CurseBreakerQi : TouhouAncientRelics
         return base.AfterCardEnteredCombat(card);
     }
 
-    // 每回合第一次打出诅咒时获得奖励
+    /// <summary>该诅咒牌本场战斗是否还会触发奖励（供卡面金色发光判定）。</summary>
+    public bool WillTriggerOn(CardModel? card) =>
+        card != null && card.Type == CardType.Curse && !_playedCurses.Contains(card);
+
+    protected override void AfterCloned()
+    {
+        base.AfterCloned();
+        _playedCurses = [];
+    }
+
+    // 每张诅咒牌本场战斗首次打出时获得奖励
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
         if (cardPlay.Card.Owner != base.Owner) return;
         if (cardPlay.Card.Type != CardType.Curse) return;
-        if (_firstCursePlayedThisTurn) return;
+        if (!_playedCurses.Add(cardPlay.Card)) return;
 
-        _firstCursePlayedThisTurn = true;
-        base.Status = RelicStatus.Normal;
         Flash();
         await PowerCmd.Apply<StrengthPower>(context, base.Owner.Creature, 1m, base.Owner.Creature, null);
         await PlayerCmd.GainEnergy(1, base.Owner);
         await CardPileCmd.Draw(context, 3, base.Owner);
     }
 
-    public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants,
-        ICombatState combatState)
-    {
-        if (!participants.Contains(Owner.Creature))
-        {
-            return;
-        }
-
-        if (side == base.Owner.Creature.Side)
-        {
-            _firstCursePlayedThisTurn = false;
-            base.Status = RelicStatus.Active;
-        }
-    }
-
-    // 战斗结束复位，避免遗物栏残留激活高亮
+    // 每场战斗重置；读档、异常中断等也靠这里兜底
     public override Task AfterCombatEnd(CombatRoom room)
     {
-        _firstCursePlayedThisTurn = false;
-        base.Status = RelicStatus.Normal;
+        _playedCurses.Clear();
         return base.AfterCombatEnd(room);
     }
 }
