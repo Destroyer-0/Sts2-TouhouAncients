@@ -2,41 +2,34 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Reflection.Emit;
+using BaseLib.Abstracts;
+using BaseLib.Patches.Content;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Blitz;
+using MegaCrit.Sts2.Core.Random;
+using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Unlocks;
 
 namespace TouhouAncients.Scripts.Patches;
 
 /// <summary>
-/// 让第一幕（Act 1）也能出现本 Mod 的先古之民。
+/// 第一幕先古之民的最终抽取：涅奥 + 所有 BaseLib 注册且对本幕合法的自定义先古之民
+/// （本 Mod 的 <see cref="TouhouAncientBase.ShowAct"/> == 1，其他 Mod 按自己的 <c>IsValidForAct</c>）
+/// 平分概率。用 Postfix 覆盖抽签结果，而不是往候选里追加。
 ///
-/// 背景：原版 <c>ActModel.GenerateRooms</c> 的候选是
-/// <c>GetUnlockedAncients(unlockState).Concat(_sharedAncientSubset ?? [])</c>，而 <c>_sharedAncientSubset</c>
-/// 只对第二幕及之后有值（原版 <c>RunManager.GenerateRooms</c> 里是 <c>State.Acts.Skip(1)</c> 才调
-/// <c>SetSharedAncientSubset</c>），第一幕的 <c>Overgrowth</c> / <c>Underdocks</c> 的 <c>AllAncients</c>
-/// 又硬编码为单个涅奥，所以 BaseLib 的 <c>AddCustomAncientsToPool</c> 与 <c>IsValidForAct</c>
-/// 都够不到第一幕。
+/// 为什么不依赖 BaseLib 自己的注入：≤3.4.5 的 <c>AddCustomAncientsToPool</c> 在第一幕
+/// <c>_sharedAncientSubset == null</c> 时直接 return（第一幕永远只有涅奥），3.4.8+ 又会把同一批先古之民
+/// 写进 <c>_sharedAncientSubset</c>（与本 Mod 旧的追加叠加 → 概率翻倍），版本间行为不一致。
+/// 这里按同一份去重候选重抽一次，各版本结果相同，也不再依赖 IL 锚点（游戏更新不会让它静默失效）。
 ///
-/// 实现：Transpiler 在 <c>ActModel.GenerateRooms</c> 里 <c>callvirt GetUnlockedAncients</c> 之后插入一次
-/// <see cref="AppendAct1Ancients"/> 调用，把本 Mod 的一层先古之民追加进候选。原版的
-/// <c>rng.NextItem</c> 会自动把它们与涅奥同池均匀抽取（各占 1/(N+1)），因此不需要重抽，
-/// 也不影响原版随机流。
+/// 随机流：用 <c>new Rng(RunState.Rng.Seed, act.Id.Entry)</c> 派生独立 RNG，不消耗原版 UpFront 序列，
+/// 多人各端结果一致。
 ///
-/// **为什么 patch <c>ActModel.GenerateRooms</c> 而不是各幕的 <c>GetUnlockedAncients</c>**：
-/// 后者是 abstract、每个幕各一份实现（原版 4 个幕 + 其他 Mod 的幕），想劫持全部幕就得在启动期
-/// 反射枚举 <c>ModelDb.AllAbstractModelSubtypes</c>；而前者是基类上的**非抽象**单一实现
-/// （<c>public void</c>，子类不可 override），patch 它就等于覆盖所有幕——<c>GetUnlockedAncients</c>
-/// 是虚调用，会自然派发到各幕自己的实现，无需知道它们分别在哪。
-/// 好处：既不枚举 Mod 类型（避开 <c>ReflectionHelper.ModTypes</c> 在 ModManager 初始化完成前
-/// 抛异常的坑，也不会连带中断 <c>Entry.Init()</c> 的后续初始化），也能自动覆盖其他 Mod 的幕；
-/// 同时不再依赖挂载时机，无需额外的 Bootstrap 类。
-///
-/// 只追加本 Mod 自己的 <see cref="TouhouAncientBase.ShowAct"/> == 1 的先古之民，且仅当
-/// <c>act.Index == 0</c>（第一幕）时追加；二/三幕与共享池完全不动。追加前按 Id 去重，
-/// 别的补丁已注入过的同一个先古之民不会被算两次。
+/// 极速 / 带 Modifier 的局只保留本 Mod 的一层先古之民（它们自己实现了那两条奖励分支），
+/// 其他 Mod 的除非自己把结果写进了 <c>rooms.Ancient</c>（视为 opt-in），否则不参与。
 /// </summary>
 [HarmonyPatch]
 internal static class Act1AncientPoolPatch
@@ -54,135 +47,126 @@ internal static class Act1AncientPoolPatch
                 "[TouhouAncients] Act1AncientPoolPatch: 找不到 ActModel.GenerateRooms(Rng, UnlockState, ...)");
     }
 
-    /// <summary>
-    /// 原版 <c>ActModel.GenerateRooms</c> 里被虚调用的候选来源方法，Transpiler 以它的调用点为锚。
-    /// 它是 abstract，所以 IL 里的 <c>callvirt</c> 指向的正是 <see cref="ActModel"/> 上声明的这一个。
-    /// </summary>
-    private static readonly MethodInfo? GetUnlockedAncientsMethod =
-        AccessTools.Method(typeof(ActModel), nameof(ActModel.GetUnlockedAncients), [typeof(UnlockState)]);
+    /// <summary>第一幕的 <c>_rooms</c>，用来写回抽签结果（<c>ActModel</c> 没有公开的 Ancient setter）。</summary>
+    private static readonly FieldInfo? RoomsField = AccessTools.Field(typeof(ActModel), "_rooms");
 
-    /// <summary>要插入的追加方法，见 <see cref="AppendAct1Ancients"/>。</summary>
-    private static readonly MethodInfo? AppendMethod =
-        AccessTools.Method(typeof(Act1AncientPoolPatch), nameof(AppendAct1Ancients));
-
-    /// <summary>
-    /// 在 <c>callvirt GetUnlockedAncients</c> 之后插入 <c>ldarg.0</c> + <c>call AppendAct1Ancients</c>。
-    ///
-    /// 该调用点求值后的栈恰好是 <c>[IEnumerable&lt;AncientEventModel&gt;]</c>，紧跟其后压入 <c>this</c>
-    /// 就凑成 <see cref="AppendAct1Ancients"/>(<c>candidates, act</c>) 的实参顺序——这也是为什么
-    /// 该方法的参数顺序是「候选在前、幕实例在后」。插入位置在 <c>Concat(_sharedAncientSubset)</c> 之前，
-    /// 因此 <c>BanAncientPatch</c> 在 <c>Concat</c> 之后插入的过滤逻辑会一并对本 Mod 追加的先古之民生效。
-    /// </summary>
-    [HarmonyTranspiler]
-    private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+    [HarmonyPostfix]
+    private static void Postfix(ActModel __instance, UnlockState unlockState)
     {
-        List<CodeInstruction> codes = instructions.ToList();
-
-        if (GetUnlockedAncientsMethod == null || AppendMethod == null)
+        // 只接管第一幕；二/三幕仍由 BaseLib 往 _sharedAncientSubset 注入 + IsValidForAct 决定。
+        if (__instance.Index != 0)
         {
-            Log.Error("[TouhouAncients] Act1AncientPoolPatch: 无法解析 GetUnlockedAncients / AppendAct1Ancients，跳过本次注入。");
-            return codes;
+            return;
         }
 
-        CodeInstruction[] injected =
-        [
-            new CodeInstruction(OpCodes.Ldarg_0),
-            new CodeInstruction(OpCodes.Call, AppendMethod)
-        ];
-
-        int insertions = 0;
-
-        for (int i = 0; i < codes.Count; i++)
+        if (RoomsField?.GetValue(__instance) is not RoomSet rooms)
         {
-            if (!codes[i].Calls(GetUnlockedAncientsMethod))
-            {
-                continue;
-            }
-
-            codes.InsertRange(i + 1, injected);
-            i += injected.Length;
-            insertions++;
+            return;
         }
 
-        if (insertions == 0)
+        List<AncientEventModel> vanilla = __instance.GetUnlockedAncients(unlockState).ToList();
+        if (vanilla.Count == 0)
         {
-            // 原版 GenerateRooms 的 IL 结构变了（游戏更新）：不中断补丁，只是第一幕不再有本 Mod 先古之民。
-            Log.Error("[TouhouAncients] Act1AncientPoolPatch: 未能在 ActModel.GenerateRooms 里定位 GetUnlockedAncients 调用点，第一幕先古之民注入未生效。");
-        }
-        else
-        {
-            Log.Info($"[TouhouAncients] Act1AncientPoolPatch: 已在 ActModel.GenerateRooms 注入 {insertions} 处第一幕先古之民追加。");
+            // 原版候选为空 = 涅奥纪元未揭示，第一幕本来就没有先古之民，不要凭空造一个。
+            return;
         }
 
-        return codes;
+        AncientEventModel? current = rooms.HasAncient ? rooms.Ancient : null;
+
+        List<AncientEventModel> candidates = CollectAct1Ancients(__instance, vanilla, current);
+        if (candidates.Count == 0)
+        {
+            // 全被禁用：保留原版结果（BanAncientPatch 可能已把它过滤成空）。
+            return;
+        }
+
+        // 其他 Mod 用 ShouldForceSpawn 指定的先古之民优先，判据与 BaseLib 的 ForceAncientToSpawn 一致。
+        if (current != null
+            && ModelDb.AllSharedAncients.OfType<CustomAncientModel>()
+                .Any(ancient => ancient.ShouldForceSpawn(__instance, current)))
+        {
+            return;
+        }
+
+        RunState? state = CurrentGeneratingRunState.State;
+        if (state == null)
+        {
+            // 只有测试/调试会拿不到 RunState，此时维持原版结果。
+            return;
+        }
+
+        AncientEventModel chosen = candidates.Count == 1
+            ? candidates[0]
+            : new Rng(state.Rng.Seed, __instance.Id.Entry).NextItem(candidates) ?? candidates[0];
+
+        rooms.Ancient = chosen;
+        Log.Info($"[TouhouAncients] Act1AncientPoolPatch: 第一幕候选 {candidates.Count} 位"
+                 + $"（{string.Join(", ", candidates.Select(ancient => ancient.Id.Entry))}），抽中 {chosen.Id.Entry}");
     }
 
     /// <summary>
-    /// 把本 Mod 的一层先古之民追加进候选列表。只处理第一幕（原版 Overgrowth / Underdocks 的
-    /// <c>Index</c> 都是 0），二/三幕与共享池完全不动。
-    ///
-    /// 参数顺序由 Transpiler 的栈布局决定（候选在前、幕实例在后），不要随意调整。
+    /// 第一幕候选：原版解锁的先古之民（涅奥）+ 所有 BaseLib 注册且对本幕合法的自定义先古之民，按 Id 去重。
     /// </summary>
-    private static IEnumerable<AncientEventModel> AppendAct1Ancients(IEnumerable<AncientEventModel> candidates, ActModel act)
+    private static List<AncientEventModel> CollectAct1Ancients(
+        ActModel act, List<AncientEventModel> vanilla, AncientEventModel? current)
     {
-        List<AncientEventModel> existing = candidates.ToList();
+        // 极速 / 带 Modifier 的局里涅奥是唯一发放对应奖励的入口，其他 Mod 的一层先古之民不参与；
+        // 本 Mod 的一层先古之民自己实现了那两条分支，所以照常参与。
+        bool restricted = IsNeowRewardRun(CurrentGeneratingRunState.State);
 
-        if (act.Index != 0)
+        List<AncientEventModel> result = new();
+        HashSet<ModelId> seen = new();
+
+        // 绕过 ActModel.GenerateRooms 的 IL 后 BanAncientPatch 的过滤不生效，涅奥的禁用开关要自己判。
+        foreach (AncientEventModel ancient in vanilla)
         {
-            return existing;
+            if (TouhouAncientsConfig.IsBaseGameAncientBanned(ancient))
+            {
+                continue;
+            }
+
+            if (seen.Add(ancient.Id))
+            {
+                result.Add(ancient);
+            }
         }
 
-        List<AncientEventModel> extra = CollectAct1Ancients(existing);
-        if (extra.Count == 0)
+        // BaseLib 注册的自定义先古之民全在 AllSharedAncients 里（含本 Mod），其他库注册的亦然。
+        foreach (CustomAncientModel ancient in ModelDb.AllSharedAncients.OfType<CustomAncientModel>())
         {
-            return existing;
+            if (restricted && ancient is not TouhouAncientBase)
+            {
+                continue;
+            }
+
+            // 幕数判定统一走 IsValidForAct：ShowAct == 1 的进第一幕，魔理沙等 ShowAct 2/3 在此返回 false。
+            if (!ancient.IsValidForAct(act))
+            {
+                continue;
+            }
+
+            if (seen.Add(ancient.Id))
+            {
+                result.Add(ancient);
+            }
         }
 
-        // 追加在末尾：原版 NextItem 按下标抽取，候选顺序只取决于排序结果，各端一致。
-        return existing.Concat(extra);
-    }
-
-    /// <summary>
-    /// 收集要补进第一幕的本 Mod 先古之民：<see cref="TouhouAncientBase.ShowAct"/> == 1、未被禁用、
-    /// 且不在 <paramref name="existing"/> 里。结果按 Id.Entry 排序，保证各端候选顺序一致。
-    /// </summary>
-    private static List<AncientEventModel> CollectAct1Ancients(List<AncientEventModel> existing)
-    {
-        HashSet<ModelId> present = existing.Select(ancient => ancient.Id).ToHashSet();
-        List<AncientEventModel> result = new List<AncientEventModel>();
-
-        foreach (Type type in ModelDb.AllAbstractModelSubtypes)
+        // 其他 Mod 的 opt-in：受限局里 BaseLib 不往第一幕注入，此刻 rooms.Ancient 若是自定义先古之民，
+        // 只可能是对方补丁自己写进去的——等于对方声明「我在这种局里也支持」，因此并入候选而不是排除。
+        if (restricted
+            && current != null
+            && !vanilla.Any(ancient => ancient.Id == current.Id)
+            && seen.Add(current.Id))
         {
-            if (type == null || type.IsAbstract || type.IsInterface || !typeof(TouhouAncientBase).IsAssignableFrom(type))
-            {
-                continue;
-            }
-
-            if (ModelDb.GetByIdOrNull<AncientEventModel>(ModelDb.GetId(type)) is not TouhouAncientBase ancient)
-            {
-                continue;
-            }
-
-            if (ancient.ShowAct != 1)
-            {
-                continue;
-            }
-
-            if (TouhouAncientsConfig.IsAncientBanned(type))
-            {
-                continue;
-            }
-
-            // 别的补丁（或其他库）已经注入过的同一个先古之民不重复追加。
-            if (!present.Add(ancient.Id))
-            {
-                continue;
-            }
-
-            result.Add(ancient);
+            result.Add(current);
         }
 
+        // 各端候选顺序必须一致（注册顺序取决于 mod 加载顺序，不保证稳定）。
         result.Sort((left, right) => string.Compare(left.Id.Entry, right.Id.Entry, StringComparison.Ordinal));
         return result;
     }
+
+    /// <summary>极速局 / 带 Modifier 的局：涅奥是唯一发放对应奖励的入口。</summary>
+    private static bool IsNeowRewardRun(RunState? state)
+        => state != null && (state.Modifiers.Count > 0 || state.RunModels.OfType<BlitzRunModel>().Any());
 }
