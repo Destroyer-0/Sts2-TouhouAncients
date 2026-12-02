@@ -188,7 +188,7 @@
   "TOUHOUANCIENTS-DUSTY_ROSE.flavor": "The door to her room in the Palace of the Earth Spirits is never closed, yet even as the roses wilt and dust gathers, her lively yet hazy figure never appears.",
 
   "TOUHOUANCIENTS-BITTER_COFFEE.title": "Energizing Coffee",
-  "TOUHOUANCIENTS-BITTER_COFFEE.description": "The first time your {energyPrefix:energyIcons(1)} reaches [blue]0[/blue] each turn, gain {Energy:energyIcons()}.",
+  "TOUHOUANCIENTS-BITTER_COFFEE.description": "After you play at least [blue]{Cards}[/blue] cards in the same turn, if your {energyPrefix:energyIcons(1)} reaches [blue]0[/blue] for the first time this turn, gain {Energy:energyIcons()}.",
   "TOUHOUANCIENTS-BITTER_COFFEE.flavor": "Bitter work calls for something sweet — hence, coffee with sugar.",
 
   "TOUHOUANCIENTS-OBLIVION_FRAGMENT.title": "Oblivion Fragment",
@@ -252,8 +252,8 @@
   "TOUHOUANCIENTS-MYSTIC_FORTUNE_PEACH.flavor": "The peaches of heaven are absolutely delicious!",
 
   "TOUHOUANCIENTS-CURSE_BREAKER_QI.title": "Heavenly Misfortune Blocker",
-  "TOUHOUANCIENTS-CURSE_BREAKER_QI.description": "Upon pickup, gain [blue]9[/blue] random [red]Curses[/red]. You may play [red]Curses[/red] that are normally unplayable. The first time you play a [red]Curse[/red] each turn, gain [blue]1[/blue] [gold]Strength[/gold], {Energy:energyIcons()}, and draw [blue]3[/blue] cards.",
-  "TOUHOUANCIENTS-CURSE_BREAKER_QI.eventDescription": "Gain [blue]9[/blue] random [red]Curses[/red]. You may play [red]Curses[/red] that are normally unplayable. The first time you play a [red]Curse[/red] each turn, gain [blue]1[/blue] [gold]Strength[/gold], {Energy:energyIcons()}, and draw [blue]3[/blue] cards.",
+  "TOUHOUANCIENTS-CURSE_BREAKER_QI.description": "Upon pickup, gain [blue]9[/blue] random [red]Curses[/red]. You may play [red]Curses[/red] that are normally unplayable. Each combat, the first time each [red]Curse[/red] is played, gain [blue]1[/blue] [gold]Strength[/gold], {Energy:energyIcons()}, and draw [blue]3[/blue] cards.",
+  "TOUHOUANCIENTS-CURSE_BREAKER_QI.eventDescription": "Gain [blue]9[/blue] random [red]Curses[/red]. You may play [red]Curses[/red] that are normally unplayable. Each combat, the first time each [red]Curse[/red] is played, gain [blue]1[/blue] [gold]Strength[/gold], {Energy:energyIcons()}, and draw [blue]3[/blue] cards.",
   "TOUHOUANCIENTS-CURSE_BREAKER_QI.flavor": "A celestial's great fortune can suppress even the most vicious god of calamity's misfortune.",
 
   "TOUHOUANCIENTS-FIRMAMENT_SASH.title": "Heavenly Sash",
@@ -303,10 +303,10 @@
   "TOUHOUANCIENTS-WHITE_RABBIT_AMULET.flavor": "A common talisman for warding off evil spirits, made more valuable with a rabbit motif.",
 
   "TOUHOUANCIENTS-CARROT_NECKLACE.title": "Carrot Necklace",
-  "TOUHOUANCIENTS-CARROT_NECKLACE.description": "Upon pickup, remove up to [blue]3[/blue] cards from your [gold]Deck[/gold]. The Merchant's card removal fee is doubled.",
-  "TOUHOUANCIENTS-CARROT_NECKLACE.eventDescription": "Remove up to [blue]3[/blue] cards from your [gold]Deck[/gold]. The Merchant's card removal fee is doubled.",
+  "TOUHOUANCIENTS-CARROT_NECKLACE.description": "Upon pickup, remove up to [blue]{Cards}[/blue] cards from your [gold]Deck[/gold]. The Merchant's card removal fee is doubled.",
+  "TOUHOUANCIENTS-CARROT_NECKLACE.eventDescription": "Remove up to [blue]{Cards}[/blue] cards from your [gold]Deck[/gold]. The Merchant's card removal fee is doubled.",
   "TOUHOUANCIENTS-CARROT_NECKLACE.flavor": "Wearing this necklace makes you as agile and cunning as a rabbit.",
-  "TOUHOUANCIENTS-CARROT_NECKLACE.selectionScreenPrompt": "Choose up to [blue]3[/blue] cards to [gold]Remove[/gold].",
+  "TOUHOUANCIENTS-CARROT_NECKLACE.selectionScreenPrompt": "Choose up to [blue]{Cards}[/blue] cards to [gold]Remove[/gold].",
 
   "TOUHOUANCIENTS-RABBIT_HORN_CONTRACT.title": "Rabbit Horn Contract",
   "TOUHOUANCIENTS-RABBIT_HORN_CONTRACT.description": "Upon pickup, gain [blue]150[/blue] [gold]Gold[/gold] and add a [red]Debt[/red] to your [gold]Deck[/gold]. At the end of each combat, gain [blue]20%[/blue] of your current [gold]Gold[/gold].",
