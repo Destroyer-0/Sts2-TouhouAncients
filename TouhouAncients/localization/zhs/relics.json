@@ -849,8 +849,8 @@
   "TOUHOUANCIENTS-REVIVAL_DREAM.flavor": "“[sine]..安抚...我的... 傀儡.. ..自然... ...能得到....[/sine]”",
 
   "TOUHOUANCIENTS-BYGONE_DREAM.title": "往昔之梦",
-  "TOUHOUANCIENTS-BYGONE_DREAM.description": "拾起时，获得一件被遗忘的旧日[gold]遗物[/gold]，获得一张被遗忘的旧日卡牌。",
-  "TOUHOUANCIENTS-BYGONE_DREAM.eventDescription": "获得一件被遗忘的旧日[gold]遗物[/gold]，获得一张被遗忘的旧日卡牌。",
+  "TOUHOUANCIENTS-BYGONE_DREAM.description": "拾起时，获得一件被遗忘的旧日[gold]遗物[/gold]，获得一张被遗忘的旧日卡牌，获得[blue]{Gold}[/blue][gold]金币[/gold]。",
+  "TOUHOUANCIENTS-BYGONE_DREAM.eventDescription": "获得一件被遗忘的旧日[gold]遗物[/gold]，获得一张被遗忘的旧日卡牌，获得[blue]{Gold}[/blue][gold]金币[/gold]。",
   "TOUHOUANCIENTS-BYGONE_DREAM.flavor": "“啊，我还记得你那些可爱的女孩同伴呢！她们可真不同寻常，不是吗？”",
 
   "TOUHOUANCIENTS-REVELATION_DREAM.title": "启示之梦",
