@@ -28,6 +28,24 @@ public class FatePendant : TouhouAncientRelics
 {
     private HashSet<CardModel> _marked = [];
 
+    /// <summary>「命运」标记的渲染定义（额外文本 / HoverTip / 血雾 overlay 由 CardMarkPatch 统一处理）。</summary>
+    public static readonly CardMarkStyle MarkStyle = new()
+    {
+        Id = "TouhouAncients.FateMark",
+        LocTable = "relics",
+        TitleKey = "TOUHOUANCIENTS-FATE_PENDANT.fateTitle",
+        DescriptionKey = "TOUHOUANCIENTS-FATE_PENDANT.fateDescription",
+        ExtraTextKey = "TOUHOUANCIENTS-FATE_PENDANT.fateExtraText",
+        ExtraTextTag = "purple",
+        OverlayScenePath = "res://scenes/cards/overlays/fate_mark.tscn",
+        Predicate = card => card.Owner is { } owner && owner.GetRelic<FatePendant>()?.IsMarked(card) == true,
+        // 悬停描述里的 {Energy:energyIcons()} 要靠遗物的动态变量渲染
+        AddVarsToDescription = (card, description) =>
+        {
+            if (card.Owner is { } owner) owner.GetRelic<FatePendant>()?.DynamicVars.AddTo(description);
+        }
+    };
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new CardsVar(3),
