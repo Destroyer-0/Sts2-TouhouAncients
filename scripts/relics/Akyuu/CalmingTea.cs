@@ -26,7 +26,8 @@ public class CalmingTea : TouhouAncientRelics
         IEnumerable<Creature> participants)
     {
         if (side != base.Owner.Creature.Side) return;
-        if (base.Owner.Creature.Powers.All(p => p.Type != PowerType.Debuff)) return;
+        // Type 不随层数变，负敏捷/负力量仍是 Buff；按当前层数判定
+        if (base.Owner.Creature.Powers.All(p => p.TypeForCurrentAmount != PowerType.Debuff)) return;
 
         Flash();
         await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, null);
