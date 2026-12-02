@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Entities.Merchant;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Rooms;
@@ -15,16 +16,18 @@ using MegaCrit.Sts2.Core.Rooms;
 namespace TouhouAncients.Scripts.relics;
 
 /// <summary>
-/// 萝卜项链：拾起时移除三张牌，商人移除卡牌服务价格翻倍。
+/// 萝卜项链：拾起时移除至多四张牌，商人移除卡牌服务价格翻倍。
 /// </summary>
 [Pool(typeof(EventRelicPool))]
 public class CarrotNecklace : TouhouAncientRelics
 {
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(4)];
+
     public override bool HasUponPickupEffect => true;
 
     public override async Task AfterObtained()
     {
-        var prefs = new CardSelectorPrefs(base.SelectionScreenPrompt, 0, 3);
+        var prefs = new CardSelectorPrefs(base.SelectionScreenPrompt, 0, base.DynamicVars.Cards.IntValue);
         var selected = (await CardSelectCmd.FromDeckGeneric(base.Owner, prefs, x => x.IsRemovable)).ToList();
 
         if (selected.Count > 0)
