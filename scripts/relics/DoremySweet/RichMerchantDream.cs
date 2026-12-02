@@ -32,8 +32,8 @@ public class RichMerchantDream : TouhouAncientRelics
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DynamicVar("Shops", MaxShops),
-        new GoldVar(100),
-        new DynamicVar("Threshold", 100),
+        new GoldVar(125),
+        new DynamicVar("Threshold", 125),
     ];
 
     [SavedProperty]

@@ -19,7 +19,7 @@ public class Tribute : TouhouAncientCards
 {
     public override string? Author => "MuseDash";
     
-    private const int RequiredGold = 250;
+    private const int RequiredGold = 275;
 
     public override bool CanBeGeneratedByModifiers => false;
     public override bool CanBeGeneratedInCombat => false;
