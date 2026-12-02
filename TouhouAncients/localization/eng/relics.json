@@ -848,8 +848,8 @@
   "TOUHOUANCIENTS-REVIVAL_DREAM.flavor": "\"[sine]..soothe... my... puppet.. ..naturally... ...you.. will... receive....[/sine]\"",
 
   "TOUHOUANCIENTS-BYGONE_DREAM.title": "Bygone Dream",
-  "TOUHOUANCIENTS-BYGONE_DREAM.description": "Upon pickup, obtain a forgotten relic from the past and a forgotten card from the past.",
-  "TOUHOUANCIENTS-BYGONE_DREAM.eventDescription": "Obtain a forgotten relic from the past and a forgotten card from the past.",
+  "TOUHOUANCIENTS-BYGONE_DREAM.description": "Upon pickup, obtain a forgotten relic from the past, obtain a forgotten card from the past, and obtain [blue]{Gold}[/blue] [gold]Gold[/gold].",
+  "TOUHOUANCIENTS-BYGONE_DREAM.eventDescription": "Obtain a forgotten relic from the past, obtain a forgotten card from the past, and obtain [blue]{Gold}[/blue] [gold]Gold[/gold].",
   "TOUHOUANCIENTS-BYGONE_DREAM.flavor": "\"Ah, I still remember those cute girl companions of yours! They were quite the unusual bunch, ain't they?\"",
 
   "TOUHOUANCIENTS-REVELATION_DREAM.title": "Revelation Dream",

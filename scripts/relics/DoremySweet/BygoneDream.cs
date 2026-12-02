@@ -45,7 +45,10 @@ public class BygoneDream : TouhouAncientRelics
         ModelDb.Card<Stack>()
     ];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new GoldVar(75)
+    ];
 
     public override bool HasUponPickupEffect => true;
 
@@ -58,7 +61,7 @@ public class BygoneDream : TouhouAncientRelics
 
         Flash();
 
-        var rewards = new List<Reward>(2);
+        var rewards = new List<Reward>(3);
 
         // 一件旧日遗物
         var relic = rng.NextItem(TrashHeapRelics);
@@ -73,6 +76,9 @@ public class BygoneDream : TouhouAncientRelics
         {
             rewards.Add(new SpecialCardReward(player.RunState.CreateCard(template, player), player));
         }
+
+        // 75 金币
+        rewards.Add(new GoldReward(base.DynamicVars.Gold.IntValue, base.DynamicVars.Gold.IntValue, player));
 
         if (rewards.Count > 0)
         {

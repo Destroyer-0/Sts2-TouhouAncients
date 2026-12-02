@@ -3800,3 +3800,28 @@ zhs 改为：拾起时获得最大生命；受到未被格挡伤害时失去最�
 
 
 
+
+---
+
+## 旧条目刷新：往昔之梦新增金币（2026-12-02）
+
+**键名**: `TOUHOUANCIENTS-BYGONE_DREAM`（类 `scripts/relics/DoremySweet/BygoneDream.cs`）
+
+效果改为「额外获得 75 金币」，实现上用 `GoldVar(75)`，奖励面板追加 `GoldReward`。
+
+### 中文原文
+```json
+"TOUHOUANCIENTS-BYGONE_DREAM.description": "拾起时，获得一件被遗忘的旧日[gold]遗物[/gold]，获得一张被遗忘的旧日卡牌，获得[blue]{Gold}[/blue][gold]金币[/gold]。",
+"TOUHOUANCIENTS-BYGONE_DREAM.eventDescription": "获得一件被遗忘的旧日[gold]遗物[/gold]，获得一张被遗忘的旧日卡牌，获得[blue]{Gold}[/blue][gold]金币[/gold]。"
+```
+
+### 翻译（仅刷新字段）
+| 字段 | English | 日本語 |
+|------|---------|--------|
+| `.description` | `Upon pickup, obtain a forgotten relic from the past, obtain a forgotten card from the past, and obtain [blue]{Gold}[/blue] [gold]Gold[/gold].` | `入手時、忘れ去られた過去の[gold]遺物[/gold]を1つ得る。忘れ去られた過去のカードを1枚得る。[blue]{Gold}[/blue][gold]ゴールド[/gold]を得る。` |
+| `.eventDescription` | `Obtain a forgotten relic from the past, obtain a forgotten card from the past, and obtain [blue]{Gold}[/blue] [gold]Gold[/gold].` | `忘れ去られた過去の[gold]遺物[/gold]を1つ得る。忘れ去られた過去のカードを1枚得る。[blue]{Gold}[/blue][gold]ゴールド[/gold]を得る。` |
+
+### 说明
+- 金币数量由 `GoldVar(75)` 提供，三语均用 `{Gold}` 动态变量，不硬编码数值。
+- `金币`→`Gold` / 「ゴールド」沿用既有遗物写法（`YISHIXINGQILE`、`GIFT_FROM_MOUNTAIN`）。
+- `.title` / `.flavor` 未改动。
