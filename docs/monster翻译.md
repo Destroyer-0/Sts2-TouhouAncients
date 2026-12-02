@@ -711,3 +711,28 @@ jpn 与 eng 保持一致（旧工作流下以英文填充，现改为独立日�
 
 - 贝子的「觉醒」在日文统一作「目覚め」，与原作一致；先前的「覚醒」是自造用词。与贝子无关的 `HIEDA_NO_AKYUU` 的「ご覚醒」（阿求转生）、`BITTER_COFFEE` 的「覚醒コーヒー」保持不变。
 - `START.banter` 的 zhs 略去了后半句「闇の勢力と戦う為に」，日语保留完整原作。
+
+---
+
+## 增量更新（2026-12-02，因幡帝「欺诈魔术」改为「幸运」标记版）
+
+> 机制重做：目标费用判定作废，改为「进入手牌 33% 概率标记为『幸运』，打出不带幸运的牌才受罚」；
+> 「幸运」戏法改为重掷手牌标记。LUCKY_TRICK_COUNT_POWER 与狡兔三窟相关文案未改动。
+
+### powers.json
+
+| 键名 | 中文（zhs） | English | 日本語 |
+|---|---|---|---|
+| .description / .smartDescription | 进入手牌的牌有33%的概率被标记为[green]“幸运”[/green]，玩家打出不带有“幸运”的牌时，受到[blue]{Damage}[/blue]点伤害且造成的伤害降低[blue]{DamageReduction}%[/blue]。 | Whenever a card enters your [gold]Hand[/gold], it has a 33% chance to be marked as [green]"Lucky"[/green]. Whenever a player plays a card that isn't [green]"Lucky"[/green], they take [blue]{Damage}[/blue] damage and deal [blue]{DamageReduction}%[/blue] less damage. | 手札に入ったカードは33%の確率で[green]“幸運”[/green]としてマークされる。プレイヤーが“幸運”でないカードをプレイする時、[blue]{Damage}[/blue]ダメージを受け、与えるダメージが[blue]{DamageReduction}%[/blue]減少する。 |
+| .luckyTitle（新增） | 幸运 | Lucky | 幸運 |
+| .luckyDescription（新增） | 带有幸运的牌在打出时不会受到[purple]欺诈魔术[/purple]的负面效果！离开手牌时移除。 | Lucky cards don't suffer the negative effects of [purple]Fraudulent Trick[/purple] when played! Removed when it leaves your hand. | “幸運”のカードはプレイ時に[purple]欺瞞の手品[/purple]のデバフを受けない！手札を離れると解除される。 |
+| .luckyExtraText（新增） | 如此好运~ | So lucky~ | なんて幸運なんだろう～ |
+
+### cards.json
+
+| 键名 | 中文（zhs） | English | 日本語 |
+|---|---|---|---|
+| LUCKY_TRICK.descriptionNormal | 重新随机标记你的“幸运”手牌。 | Reroll the [green]"Lucky"[/green] marks on your cards in [gold]Hand[/gold]. | 手札のカードの“幸運”マークをランダムに振り直す。 |
+
+- 术语沿用：欺诈魔术 = Fraudulent Trick / 「欺瞞の手品」；「幸运」= Lucky / 「幸運」；Hand 在英译按既有卡片文案习惯加 [gold]。
+- 隐藏效果（最高「面板伤害/（耗能+1）」的攻击牌必定带幸运）不写进任何文案。
