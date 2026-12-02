@@ -31,8 +31,8 @@ public class SailorSuit : TouhouAncientRelics
         if (target != base.Owner.Creature) return;
         if (Owner.Creature.CombatState == null) return;
         if (amount <= 0) return;
-        // 无有效施加者时仅免疫，不反弹
-        if (applier == null || applier == base.Owner.Creature || !applier.IsAlive) return;
+        // 只有敌人施加才反弹；自身/队友施加仅免疫（也避免队友互相反弹无限递归）
+        if (applier is not { IsAlive: true } || !applier.IsEnemy) return;
 
         if (power is FrailPower)
         {
