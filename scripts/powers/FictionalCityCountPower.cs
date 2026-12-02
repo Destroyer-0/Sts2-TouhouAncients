@@ -157,6 +157,7 @@ public sealed class FictionalCityCountPower : TouhouAncientPowerModel
         }
 
         bool overflowed = played >= MaxCardsToPlay;
+        await Cmd.Wait(1.25f);
         PlayLine(player, overflowed ? TakeoverOverflowKey : TakeoverEndKey, speaker);
         RefreshRemaining();
         // 与低语耳环一致：不结束回合，玩家仍可喝药水/手动结束
