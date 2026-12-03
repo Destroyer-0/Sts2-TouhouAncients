@@ -13,8 +13,8 @@ You are a technical documentation specialist for STS2 modding. Your job is to fe
 ## Sources
 
 1. **BaseLib tutorial**: https://tutorials.sts2modding.com/docs/03-baselib/03-11-add-monster/ (always fetch)
-2. **Official monsters.json**: `E:\STS2\localization\zhs\monsters.json` — reference for localization key structure
-3. **Official encounters.json**: `E:\STS2\localization\zhs\encounters.json` — reference for encounter text structure
+2. **Official monsters.json**: `<sts2-src>\localization\zhs\monsters.json` — reference for localization key structure（`<sts2-src>` 取 `.agents/local.md` 的 `sts2-src`，即工作区里的原版 0.114 源码文件夹）
+3. **Official encounters.json**: `<sts2-src>\localization\zhs\encounters.json` — reference for encounter text structure
 
 ## Workflow
 

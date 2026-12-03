@@ -126,7 +126,7 @@ After eng/relics.json is updated, translate the **same** newly added entries int
 
 Procedure:
 1. Take the new entries (same keys as Stage 3) and translate them from the zhs text.
-2. Terms must follow STS2 official Japanese (`E:\Sts2New\localization\jpn\`); if absent there, follow existing `jpn/` wording in this repo (`エンシェント`, `取得時`, `[gold]廃棄[/gold]` …).
+2. Terms must follow STS2 official Japanese (`<sts2-src>\localization\jpn\`, where `<sts2-src>` comes from `sts2-src` in `.agents/local.md`, currently the 0.114 source tree); if absent there, follow existing `jpn/` wording in this repo (`エンシェント`, `取得時`, `[gold]廃棄[/gold]` …).
 3. Insert at the same relative position as in zhs/eng.
 4. Ensure proper JSON formatting — the jpn file must remain valid JSON with no duplicate keys.
 5. After writing, run validation:

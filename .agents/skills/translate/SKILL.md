@@ -21,16 +21,16 @@ description: Translate TouhouAncients mod localization files from Chinese (zhs/)
 
 0. **查阅术语表**：`docs/翻译术语表.md` — 所有已收录的术语、句式模板、专有名词英译，每次翻译前先查阅。
 1. 先读取对应的 `zhs/` 源文件获取完整上下文
-2. 参考 STS2 原版英文术语表：`E:\Sts2New\localization\eng\card_keywords.json`（关键字对照）、`E:\Sts2New\localization\eng\relics.json`（遗物描述范式）、`E:\Sts2New\localization\eng\enchantments.json`（附魔描述范式）、`E:\Sts2New\localization\eng\cards.json`（卡牌描述范式）、`E:\Sts2New\localization\eng\potions.json`（药水描述范式）、`E:\Sts2New\localization\eng\events.json`（事件描述范式）
-3. 参考 `E:\Sts2New\localization\zhs\card_keywords.json` 与 `eng/` 对照确认术语映射
-4. **日译参考 STS2 原版日文**：同名文件在 `E:\Sts2New\localization\jpn\`（`card_keywords.json` 关键字、`relics.json` 遗物、`enchantments.json` 附魔、`cards.json` 卡牌、`powers.json` 状态、`potions.json` 药水、`events.json` 事件）。原版有的功能/句式一律照抄其日文表述
+2. 参考 STS2 原版英文术语表：`<sts2-src>\localization\eng\card_keywords.json`（关键字对照）、`<sts2-src>\localization\eng\relics.json`（遗物描述范式）、`<sts2-src>\localization\eng\enchantments.json`（附魔描述范式）、`<sts2-src>\localization\eng\cards.json`（卡牌描述范式）、`<sts2-src>\localization\eng\potions.json`（药水描述范式）、`<sts2-src>\localization\eng\events.json`（事件描述范式）
+3. 参考 `<sts2-src>\localization\zhs\card_keywords.json` 与 `eng/` 对照确认术语映射
+4. **日译参考 STS2 原版日文**：同名文件在 `<sts2-src>\localization\jpn\`（`card_keywords.json` 关键字、`relics.json` 遗物、`enchantments.json` 附魔、`cards.json` 卡牌、`powers.json` 状态、`potions.json` 药水、`events.json` 事件）。原版有的功能/句式一律照抄其日文表述
 
-> 原版参考根目录为 `E:\Sts2New\localization\`；`E:\STS20.107\localization\` 是内容完全相同的副本（已核对 `card_keywords` / `relics` / `enchantments` / `cards` / `potions` / `events` / `powers` / `badges` 八个文件 MD5 一致），任选其一。游戏安装目录下没有明文 localization（只打包在 .pck 里）。旧文档写的 `d:\STS2Code\localization` 已不存在。
+> 原版参考根目录为 `<sts2-src>\localization\`，其中 `<sts2-src>` 取 `.agents/local.md` 的 `sts2-src`（当前为 0.114 源码区），换版本只改那一处。`E:\Sts2New\localization\` 与 `E:\STS20.107\localization\` 是 0.107 时代副本，0.114 的 `relics` / `enchantments` / `cards` / `potions` / `events` / `powers` 已与其不一致，不要拿来当 0.114 参考。游戏安装目录下没有明文 localization（只打包在 .pck 里）。旧文档写的 `d:\STS2Code\localization` 已不存在。
 
 ## 核心翻译规则
 
 ### 0. 黄金法则 — 始终使用 STS2 原版精确表述
-**禁止自创句式。** 任何中文描述对应的英文，必须先在 `E:\Sts2New\localization\eng\` 中找到 STS2 原版中完全相同的功能/句式，直接复制其英文文本。
+**禁止自创句式。** 任何中文描述对应的英文，必须先在 `<sts2-src>\localization\eng\` 中找到 STS2 原版中完全相同的功能/句式，直接复制其英文文本。
 - 例如："恢复所有生命" → 查找原版事件中的 `[green]Heal to full HP.[/green]`，不可自创 `"Restore all HP."` 等变体
 - "用随机药水填满药水栏位" → 查找原版药水 `ENTROPIC_BREW`，不可自创 `"Fill your empty potion slots with random potions."`
 - "这张牌在本回合免费打出" → 查找原版药水 `ATTACK_POTION` / `LIQUID_MEMORIES` 中的 `It's free to play this turn.`，不可自创 `"This card costs 0 this turn."` 等变体
@@ -44,7 +44,7 @@ description: Translate TouhouAncients mod localization files from Chinese (zhs/)
 
 ### 2. 术语对照表（以 STS2 原版英文为准）
 
-#### 2.1 卡牌 Keywords（官方 — `E:\Sts2New\localization\eng\card_keywords.json`）
+#### 2.1 卡牌 Keywords（官方 — `<sts2-src>\localization\eng\card_keywords.json`）
 
 | 中文（zhs） | English（eng） | 说明 |
 |-------------|----------------|------|
@@ -57,7 +57,7 @@ description: Translate TouhouAncients mod localization files from Chinese (zhs/)
 | 不能被打出 | **Unplayable** | `[gold]Unplayable[/gold]` |
 | 重放 | **Replay** | `[gold]Replay[/gold]` — 自定义关键字，参考 Glam/Spiral 附魔 |
 
-#### 2.2 状态效果 / Powers（官方 — `E:\Sts2New\localization\eng\powers.json` 中 `XXX_POWER.title` 字段）
+#### 2.2 状态效果 / Powers（官方 — `<sts2-src>\localization\eng\powers.json` 中 `XXX_POWER.title` 字段）
 
 | 中文（zhs） | English（eng） |
 |-------------|----------------|
@@ -183,7 +183,7 @@ description: Translate TouhouAncients mod localization files from Chinese (zhs/)
 | 消耗一层充能无视当前的路线选择下一层的房间 | You may ignore paths when choosing the next rooms to travel to, consuming [blue]1[/blue] charge per use. | STARDUST_BROOM（星尘扫帚） |
 | 当[单位]的生命值将要降低至[blue]0[/blue] | When [unit]'s HP would be reduced to [blue]0[/blue] | LIZARD_TAIL（蜥蜴尾巴） |
 
-#### 2.8 附魔专用字段格式（参考原版 `E:\Sts2New\localization\eng\enchantments.json`）
+#### 2.8 附魔专用字段格式（参考原版 `<sts2-src>\localization\eng\enchantments.json`）
 
 | 字段 | 句式惯例 |
 |------|---------|
@@ -278,7 +278,7 @@ description: Translate TouhouAncients mod localization files from Chinese (zhs/)
 
 ### 11. 🇯🇵 日语翻译规则
 - **以 zhs 为源独立翻译**，禁止把 eng 内容直接复制进 `jpn/`。
-- **术语照抄原版日文**：先查 `E:\Sts2New\localization\jpn\` 有无同一功能/关键字（如 消耗→廃棄、保留→保留、虚无→エーテル、易伤→弱体、力量→筋力、敏捷→敏捷、格挡→ブロック、附魔→エンチャント）；本模组 `jpn/` 已有译法优先，避免同词两译。
+- **术语照抄原版日文**：先查 `<sts2-src>\localization\jpn\` 有无同一功能/关键字（如 消耗→廃棄、保留→保留、虚无→エーテル、易伤→弱体、力量→筋力、敏捷→敏捷、格挡→ブロック、附魔→エンチャント）；本模组 `jpn/` 已有译法优先，避免同词两译。
 - **专有名词沿用既有的本模组日译**（角色名、先古名、卡名，见 `jpn/ancients.json` / `jpn/cards.json`）；「先古之民」用 `エンシェント`、「拾起时」用 `取得時`。
 - **文体**：卡牌/遗物描述用「〜する」体（原版遗物描述同款），对话用角色口吻；`[gold]` 等富文本标记、`{变量}`、`\n` 全部原样保留。
 - **标点**：句末用「。」，逗号用「、」；引号用「」，英文引号不得出现。
