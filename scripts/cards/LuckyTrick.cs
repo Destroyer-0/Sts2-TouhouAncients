@@ -89,7 +89,6 @@ public class LuckyTrick : TouhouAncientCards
     {
         EnergyCost.SetCustomBaseCost(CursedEnergyCost);
         InvokeEnergyCostChanged();
-        AddKeyword(CardKeyword.Retain);
         FindTrickster(base.Owner)?.SetLucky(this, false);
     }
 
@@ -118,7 +117,7 @@ public class LuckyTrick : TouhouAncientCards
 
     public override int MaxUpgradeLevel => -1;
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, CardKeyword.Retain];
 
     public LuckyTrick() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
     {

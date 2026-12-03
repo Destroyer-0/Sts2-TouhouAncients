@@ -294,16 +294,17 @@ public static class CardGlowPatch
         if (!CombatManager.Instance.IsInProgress) return;
 
         PileType pileType = card.Pile?.Type ?? PileType.None;
-        if (pileType == PileType.None) return;
-
-        NCard? node = NCard.FindOnTable(card, pileType);
-        if (node == null) return;
+        NCard? node = pileType == PileType.None ? null : NCard.FindOnTable(card, pileType);
 
         // 手牌走 Holder 以便同时刷新高亮材质；其余牌堆只需刷新卡面文本
-        if (node.GetParent() is NHandCardHolder holder) holder.UpdateCard();
-        else node.UpdateVisuals(pileType, CardPreviewMode.Normal);
+        if (node != null)
+        {
+            if (node.GetParent() is NHandCardHolder holder) holder.UpdateCard();
+            else node.UpdateVisuals(pileType, CardPreviewMode.Normal);
+        }
 
-        // 命运血雾 / 幸运四叶草等标记叠加层不随卡面刷新自动增删，需要单独同步
-        CardMarkPatch.Sync(node);
+        // 找不到节点（已进消耗/抽牌/弃牌堆）时按模型反查，必须把残留 overlay 摘掉，
+        // 否则会被消耗特效的燃烧 shader 染成黑影
+        CardMarkPatch.Sync(card);
     }
 }

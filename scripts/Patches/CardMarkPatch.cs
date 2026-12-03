@@ -13,6 +13,7 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards;
+using MegaCrit.Sts2.Core.Nodes.Vfx.Cards;
 using TouhouAncients.Scripts.powers;
 using TouhouAncients.Scripts.relics;
 
@@ -44,6 +45,9 @@ public sealed class CardMarkStyle
 
     /// <summary>是否命中该标记。调用前已挡掉 canonical 实例，可以直接读 Owner。</summary>
     public required Func<CardModel, bool> Predicate { get; init; }
+
+    /// <summary>是否追加额外文本；null 表示与 <see cref="Predicate"/> 一致（可用于只跳过文本、保留光效）。</summary>
+    public Func<CardModel, bool>? ExtraTextPredicate { get; init; }
 
     /// <summary>给悬停描述补动态变量（如命运吊坠的 {Energy}）。</summary>
     public Action<CardModel, LocString>? AddVarsToDescription { get; init; }
@@ -109,6 +113,8 @@ public static class CardMarkPatch
     {
         foreach (CardMarkStyle style in MarkedStyles(card))
         {
+            if (style.ExtraTextPredicate != null && !style.ExtraTextPredicate(card)) continue;
+
             string extra = new LocString(style.LocTable, style.ExtraTextKey).GetFormattedText();
             if (string.IsNullOrEmpty(extra)) continue;
 
@@ -139,6 +145,49 @@ public static class CardMarkPatch
         Sync(__instance);
     }
 
+    /// <summary>
+    /// 消耗特效把卡节点塞进 SubViewport，再由燃烧 shader 整幅调色（亮部 LUT 起点近黑紫），
+    /// 叠在卡上的 overlay 会被一起染色成黑影，所以进特效前必须摘掉。
+    /// </summary>
+    [HarmonyPatch(typeof(NCardExhaustVfx), nameof(NCardExhaustVfx.Create))]
+    [HarmonyPostfix]
+    private static void ExhaustVfxCreatePostfix(NCard __0)
+    {
+        UnmountAll(__0);
+    }
+
+    [HarmonyPatch(typeof(NCardExhaustQuickVfx), nameof(NCardExhaustQuickVfx.Create))]
+    [HarmonyPostfix]
+    private static void ExhaustQuickVfxCreatePostfix(NCard __0)
+    {
+        UnmountAll(__0);
+    }
+
+    /// <summary>
+    /// 按卡牌模型同步标记层。
+    /// 牌离开手牌/打出区后 <c>NCard.FindOnTable</c> 一律返回 null，
+    /// 但 overlay 还挂在卡节点上（会被消耗特效的燃烧 shader 染成黑影），所以找不到节点时按已挂 overlay 反查清理。
+    /// </summary>
+    public static void Sync(CardModel? card)
+    {
+        if (card == null || card.IsCanonical) return;
+
+        NCard? node = NCard.FindOnTable(card, card.Pile?.Type);
+        if (node != null)
+        {
+            Sync(node);
+            return;
+        }
+
+        foreach (KeyValuePair<NCard, Dictionary<string, Control>> entry in Overlays)
+        {
+            if (!GodotObject.IsInstanceValid(entry.Key)) continue;
+            if (entry.Key.Model != card) continue;
+
+            UnmountAll(entry.Key);
+        }
+    }
+
     /// <summary>按当前标记状态同步某张卡节点上的各样式 overlay（新增 / 移除）。</summary>
     public static void Sync(NCard? cardNode)
     {
@@ -161,6 +210,23 @@ public static class CardMarkPatch
             if (shouldShow && !hasOverlay) Mount(style, cardNode);
             else if (!shouldShow && hasOverlay) Unmount(style, cardNode);
         }
+    }
+
+    /// <summary>摘掉某张卡节点上本系统的全部 overlay（进消耗特效的 SubViewport 前必须清）。</summary>
+    public static void UnmountAll(NCard? cardNode)
+    {
+        if (cardNode == null) return;
+        if (!GodotObject.IsInstanceValid(cardNode)) return;
+        if (!Overlays.TryGetValue(cardNode, out Dictionary<string, Control>? map) || map.Count == 0) return;
+
+        foreach (Control overlay in map.Values.ToArray())
+        {
+            if (overlay == null || !GodotObject.IsInstanceValid(overlay)) continue;
+            overlay.GetParent()?.RemoveChild(overlay);
+            overlay.QueueFree();
+        }
+
+        map.Clear();
     }
 
     private static bool TryGetOverlay(NCard cardNode, CardMarkStyle style, out Control? overlay)
