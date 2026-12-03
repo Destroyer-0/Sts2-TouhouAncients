@@ -14,9 +14,9 @@ using MegaCrit.Sts2.Core.TestSupport;
 namespace TouhouAncients.Scripts.Vfx;
 
 /// <summary>
-/// 灵梦「梦想天生」的六色光球轰炸：从施法者身上召出红橙黄绿蓝紫六颗光球，
-/// 以正六边形环绕旋转 1.5 秒后齐射目标并爆炸（震屏），随后自行渐隐销毁。
-/// <see cref="PlayAsync"/> 在爆炸瞬间返回，方便调用方在同一帧结算伤害。
+/// 灵梦「梦想天生」的六色光球轰炸：召出红橙黄绿蓝紫六颗光球环绕施术者旋转 1.5 秒，
+/// 随后齐射落点并逐颗爆炸（震屏），再自行渐隐销毁。
+/// 怪物版落点重叠；卡牌版可传散布/正弦弹道/错开落地，用 <see cref="WaitOrbLandedAsync"/> 逐颗结算伤害。
 /// 挂载在 res://images/sprite/reimu/reimu_orb_barrage.tscn 根节点。
 /// </summary>
 public partial class NReimuOrbBarrageVfx : Node2D
@@ -68,11 +68,52 @@ public partial class NReimuOrbBarrageVfx : Node2D
 
     private Vector2 _target;
 
+    /// <summary>落点相对目标的横向/纵向散布半宽（像素）。</summary>
+    private float _spreadX;
+
+    private float _spreadY;
+
+    /// <summary>飞行途中的正弦弧线幅度（像素），0 为直线。</summary>
+    private float _curveAmplitude;
+
+    /// <summary>相邻光球起飞/落地的错开间隔（秒），0 为齐射。</summary>
+    private float _staggerSeconds;
+
+    /// <summary>召出 + 环绕的总时长（秒），默认 1.9s。</summary>
+    private float _orbitSeconds = GrowSeconds + SpinSeconds;
+
+    /// <summary>环绕当前角度与半径，齐射期间留给未发射的球继续旋转。</summary>
+    private float _spinAngle;
+
+    private float _orbitRadius;
+
+    /// <summary>每颗光球落地信号，供调用方按落地顺序逐段结算。</summary>
+    private readonly List<TaskCompletionSource> _landed = new();
+
+    /// <summary>已爆开的落点，避免同点重复播爆炸（怪物版六球同点）。</summary>
+    private readonly HashSet<Vector2I> _exploded = new();
+
     /// <summary>光球开始齐射（发射瞬间）的回调，供施术者切施法姿态。</summary>
     public Action? VolleyStarting { get; set; }
 
-    /// <summary>创建光球轰炸特效。起点为施法者出生点，终点为受击目标位置。</summary>
-    public static NReimuOrbBarrageVfx? Create(Vector2 source, Vector2 target)
+    /// <summary>每颗光球落点爆炸的回调（全局坐标），供战斗外预览播放爆炸。</summary>
+    public Action<Vector2>? OrbImpacted { get; set; }
+
+    /// <summary>暂停推进（仅有预览用）；暂停期间两个阶段只等帧不前进。</summary>
+    public bool Paused { get; set; }
+
+    /// <summary>
+    /// 创建光球轰炸特效，起点为施术者、终点为受击目标位置。
+    /// 散布/弧线/错开落地均留默认值时与怪物版表现一致。
+    /// </summary>
+    public static NReimuOrbBarrageVfx? Create(
+        Vector2 source,
+        Vector2 target,
+        float spreadX = 0f,
+        float spreadY = 0f,
+        float curveAmplitude = 0f,
+        float staggerSeconds = 0f,
+        float orbitSeconds = GrowSeconds + SpinSeconds)
     {
         if (TestMode.IsOn)
         {
@@ -83,8 +124,17 @@ public partial class NReimuOrbBarrageVfx : Node2D
             .Instantiate<NReimuOrbBarrageVfx>(PackedScene.GenEditState.Disabled);
         vfx._source = source;
         vfx._target = target;
+        vfx._spreadX = spreadX;
+        vfx._spreadY = spreadY;
+        vfx._curveAmplitude = curveAmplitude;
+        vfx._staggerSeconds = staggerSeconds;
+        vfx._orbitSeconds = Mathf.Max(0f, orbitSeconds);
         return vfx;
     }
+
+    /// <summary>等待第 index 颗光球落地；索引越界时立即完成。</summary>
+    public Task WaitOrbLandedAsync(int index) =>
+        index >= 0 && index < _landed.Count ? _landed[index].Task : Task.CompletedTask;
 
     public override void _Ready()
     {
@@ -96,6 +146,8 @@ public partial class NReimuOrbBarrageVfx : Node2D
     {
         _cts?.Cancel();
         _cts?.Dispose();
+        // 特效中途被清掉时放行等待方，避免卡牌结算一直挂起
+        CompleteRemainingLandings();
     }
 
     /// <summary>依次播放：召出并环绕 → 齐射 → 爆炸。爆炸瞬间返回。</summary>
@@ -114,7 +166,7 @@ public partial class NReimuOrbBarrageVfx : Node2D
         if (cts.IsCancellationRequested)
             return;
 
-        Explode();
+        NGame.Instance?.ScreenShake(ShakeStrength.TooMuch, ShakeDuration.Short);
         // 爆炸后淡出收尾：不阻塞调用方结算伤害
         _ = TaskHelper.RunSafely(FadeAndFreeAsync(cts.Token));
     }
@@ -136,12 +188,13 @@ public partial class NReimuOrbBarrageVfx : Node2D
             _orbs.Add(orb);
             _trails.Add(trail);
             _lastPositions.Add(orb.Position);
+            _landed.Add(new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously));
         }
     }
 
     /// <summary>
-    /// 最新位置追加到末尾、最旧点从 index 0 删。trail_main.png 尖端在 u=0、粗头在 u=1，
-    /// 只有新点落在末尾才对得上（反过来会尾巴朝前）。
+    /// 最新位置追加到末尾、最旧点从 index 0 删。头部点直接放在光球中心，
+    /// 贴图圆头自然落在光球中心（前推反而会让头部偏到光球前方）。
     /// </summary>
     private void UpdateTrail(int index, Vector2 position, float delta)
     {
@@ -161,21 +214,29 @@ public partial class NReimuOrbBarrageVfx : Node2D
         }
     }
 
-    /// <summary>环绕阶段：半径与缩放缓入，角度按帧累加。</summary>
+    /// <summary>环绕阶段：半径与缩放缓入，角度按帧累加，总时长由 <see cref="_orbitSeconds"/> 决定。</summary>
     private async Task GatherAndSpinAsync(CancellationToken token)
     {
         double elapsed = 0.0;
         float spin = 0f;
-        float total = GrowSeconds + SpinSeconds;
+        float total = _orbitSeconds;
+        float growSeconds = Mathf.Min(GrowSeconds, total);
 
         while (elapsed < total && !token.IsCancellationRequested)
         {
             float delta = await this.AwaitProcessFrame();
+            if (Paused)
+            {
+                continue;
+            }
+
             elapsed += delta;
             spin += Mathf.DegToRad(SpinSpeedDegrees) * delta;
 
-            float grow = Mathf.Clamp((float)elapsed / GrowSeconds, 0f, 1f);
+            float grow = growSeconds <= 0f ? 1f : Mathf.Clamp((float)elapsed / growSeconds, 0f, 1f);
             float radius = OrbitRadius * Mathf.Sin(grow * Mathf.Pi * 0.5f);
+            _spinAngle = spin;
+            _orbitRadius = radius;
 
             for (int i = 0; i < _orbs.Count; i++)
             {
@@ -188,41 +249,101 @@ public partial class NReimuOrbBarrageVfx : Node2D
         }
     }
 
-    /// <summary>齐射阶段：从当前环绕位置直线飞向目标。</summary>
+    /// <summary>
+    /// 齐射阶段：轮到起飞的球沿正弦弧线飞向各自落点，落地即爆炸并放行落地信号；
+    /// 尚未轮到（错开间隔内）的球继续绕圆心旋转，不再定格。
+    /// </summary>
     private async Task FlyToTargetAsync(CancellationToken token)
     {
         Vector2 targetLocal = _target - GlobalPosition;
-        Vector2[] starts = new Vector2[_orbs.Count];
-        for (int i = 0; i < _orbs.Count; i++)
-        {
-            starts[i] = _orbs[i].Position;
-        }
+        int count = _orbs.Count;
+        Vector2[] starts = new Vector2[count];
+        Vector2[] ends = new Vector2[count];
+        Vector2[] normals = new Vector2[count];
+        bool[] launched = new bool[count];
+        float spin = _spinAngle;
+        float spinSpeed = Mathf.DegToRad(SpinSpeedDegrees);
 
+        double total = FlySeconds + Mathf.Max(0, count - 1) * _staggerSeconds;
         double elapsed = 0.0;
-        while (elapsed < FlySeconds && !token.IsCancellationRequested)
+        while (elapsed < total && !token.IsCancellationRequested)
         {
             float delta = await this.AwaitProcessFrame();
-            elapsed += delta;
-            float t = Mathf.Clamp((float)(elapsed / FlySeconds), 0f, 1f);
-            for (int i = 0; i < _orbs.Count; i++)
+            if (Paused)
             {
-                Vector2 position = starts[i].Lerp(targetLocal, t);
+                continue;
+            }
+
+            elapsed += delta;
+            spin += spinSpeed * delta;
+
+            for (int i = 0; i < count; i++)
+            {
+                float t = Mathf.Clamp((float)((elapsed - i * _staggerSeconds) / FlySeconds), 0f, 1f);
+                if (t <= 0f)
+                {
+                    float angle = spin + i * Mathf.Tau / count;
+                    Vector2 orbit = new(Mathf.Cos(angle) * _orbitRadius, Mathf.Sin(angle) * _orbitRadius * OrbitSquash);
+                    _orbs[i].Position = orbit;
+                    UpdateTrail(i, orbit, delta);
+                    continue;
+                }
+
+                if (!launched[i])
+                {
+                    launched[i] = true;
+                    starts[i] = _orbs[i].Position;
+                    ends[i] = targetLocal + LandingOffset(i);
+                    Vector2 direction = ends[i] - starts[i];
+                    // 相邻球弧线方向相反，六球扇形散开
+                    normals[i] = direction.LengthSquared() > 0.01f
+                        ? direction.Normalized().Orthogonal()
+                        : Vector2.Zero;
+                }
+
+                float arc = _curveAmplitude * (i % 2 == 0 ? 1f : -1f);
+                Vector2 position = starts[i].Lerp(ends[i], t) + normals[i] * (Mathf.Sin(t * Mathf.Pi) * arc);
                 _orbs[i].Position = position;
                 UpdateTrail(i, position, delta);
+
+                if (t >= 1f && _landed[i].TrySetResult())
+                {
+                    ExplodeAt(GlobalPosition + ends[i]);
+                }
             }
         }
+
+        CompleteRemainingLandings();
     }
 
-    /// <summary>爆炸：命中点火焰爆开 + 震屏。</summary>
-    private void Explode()
+    /// <summary>落点散布：黄金角取横向，纵向用小幅度余弦，保证分散、可复现且不依赖随机数。</summary>
+    private Vector2 LandingOffset(int index) =>
+        new(Mathf.Sin(index * 2.399963f) * _spreadX,
+            Mathf.Cos(index * 1.9416f) * _spreadY);
+
+    /// <summary>单颗光球落点爆炸；同点（怪物版六球齐落）只播一次。</summary>
+    private void ExplodeAt(Vector2 globalPosition)
     {
+        if (!_exploded.Add(new Vector2I(Mathf.RoundToInt(globalPosition.X), Mathf.RoundToInt(globalPosition.Y))))
+        {
+            return;
+        }
+
+        OrbImpacted?.Invoke(globalPosition);
+
         NCombatRoom? room = NCombatRoom.Instance;
         if (room?.CombatVfxContainer != null)
         {
-            VfxCmd.PlayVfx(_target, "vfx/vfx_fire_burst", room.CombatVfxContainer);
+            VfxCmd.PlayVfx(globalPosition, "vfx/vfx_fire_burst", room.CombatVfxContainer);
         }
+    }
 
-        NGame.Instance?.ScreenShake(ShakeStrength.TooMuch, ShakeDuration.Short);
+    private void CompleteRemainingLandings()
+    {
+        foreach (TaskCompletionSource landed in _landed)
+        {
+            landed.TrySetResult();
+        }
     }
 
     private async Task FadeAndFreeAsync(CancellationToken token)

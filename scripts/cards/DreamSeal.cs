@@ -1,16 +1,22 @@
 using System.Linq;
 using System.Threading.Tasks;
 using BaseLib.Utils;
+using Godot;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.CardPools;
+using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
 using TouhouAncients.Scripts.powers;
+using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.cards;
 
@@ -65,14 +71,48 @@ public class DreamSeal : TouhouAncientCards
     {
         var creature = base.Owner.Creature;
 
-        // 1. 6次伤害（对所有敌人）
-        await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue)
+        // 起手施法，随后召出六色光球环绕
+        await CreatureCmd.TriggerAnim(creature, "Cast", base.Owner.Character.CastAnimDelay);
+
+        // 齐射瞬间播攻击动画（铁甲战士为重击），每段伤害与对应光球落地同步
+        NReimuOrbBarrageVfx? barrage = SpawnOrbBarrage(creature);
+        if (barrage != null)
+        {
+            barrage.VolleyStarting = () => TaskHelper.RunSafely(
+                CreatureCmd.TriggerAnim(creature, "Attack", base.Owner.Character.AttackAnimDelay));
+        }
+
+        Task? vfxTask = barrage?.PlayAsync();
+
+        int hitIndex = 0;
+
+        var attack = DamageCmd.Attack(base.DynamicVars.Damage.BaseValue)
             .WithHitCount(HitCount)
             .FromCard(this,cardPlay)
             .TargetingAllOpponents(base.CombatState)
             .WithHitFx("vfx/vfx_attack_blunt", "event:/sfx/enemy/enemy_attacks/terror_eel/terror_eel_attack_multi")
-            .SpawningHitVfxOnEachCreature()
+            .SpawningHitVfxOnEachCreature();
+        if (barrage != null)
+        {
+            // 动画已由齐射回调播放，避免首段命中时重复
+            attack = attack.WithNoAttackerAnim();
+        }
+
+        // 1. 6次伤害（对所有敌人）
+        await attack
+            .BeforeDamage(async () =>
+            {
+                if (barrage != null)
+                {
+                    await barrage.WaitOrbLandedAsync(hitIndex++);
+                }
+            })
             .Execute(choiceContext);
+
+        if (vfxTask != null)
+        {
+            await vfxTask;
+        }
 
         // 2. 对每个意图为攻击的敌人附加易伤+临时减力量
         decimal strengthLoss = base.DynamicVars["StrengthLoss"].BaseValue;
@@ -86,6 +126,66 @@ public class DreamSeal : TouhouAncientCards
                 await PowerCmd.Apply<VulnerablePower>(choiceContext, enemy, 1m, creature, this);
             }
         }
+    }
+
+    /// <summary>
+    /// 复用灵梦「梦想天生」的六色光球：绕本体旋转后沿正弦弧线飞向敌群中心，
+    /// 落点按敌群宽度横向散布并带小幅纵向偏移，六球错开落地形成雨点式 AOE。
+    /// 无战斗节点时返回 null，伤害照常结算。
+    /// </summary>
+    private NReimuOrbBarrageVfx? SpawnOrbBarrage(Creature owner)
+    {
+        Control? container = NCombatRoom.Instance?.CombatVfxContainer;
+        NCreature? sourceNode = NCombatRoom.Instance?.GetCreatureNode(owner);
+        if (container == null || sourceNode == null)
+        {
+            return null;
+        }
+
+        List<Vector2> centers = new();
+        foreach (Creature enemy in base.CombatState.HittableEnemies)
+        {
+            if (NCombatRoom.Instance?.GetCreatureNode(enemy) is { } node)
+            {
+                centers.Add(node.VfxSpawnPosition);
+            }
+        }
+
+        if (centers.Count == 0)
+        {
+            return null;
+        }
+
+        float minX = float.MaxValue;
+        float maxX = float.MinValue;
+        float minY = float.MaxValue;
+        float maxY = float.MinValue;
+        Vector2 target = Vector2.Zero;
+        foreach (Vector2 center in centers)
+        {
+            target += center;
+            minX = Mathf.Min(minX, center.X);
+            maxX = Mathf.Max(maxX, center.X);
+            minY = Mathf.Min(minY, center.Y);
+            maxY = Mathf.Max(maxY, center.Y);
+        }
+
+        target /= centers.Count;
+
+        Vector2 source = sourceNode.VfxSpawnPosition;
+        float spreadX = Mathf.Clamp((maxX - minX) * 0.45f, 60f, 220f);
+        float spreadY = Mathf.Clamp((maxY - minY) * 0.45f, 20f, 70f);
+        float curve = Mathf.Clamp(source.DistanceTo(target) * 0.2f, 40f, 160f);
+
+        NReimuOrbBarrageVfx? vfx = NReimuOrbBarrageVfx.Create(
+            source, target, spreadX, spreadY, curve, staggerSeconds: 0.07f, orbitSeconds: 1f);
+        if (vfx == null)
+        {
+            return null;
+        }
+
+        container.AddChildSafely(vfx);
+        return vfx;
     }
 
     protected override void OnUpgrade()
