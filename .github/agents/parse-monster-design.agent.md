@@ -66,7 +66,7 @@ The user will provide a monster design in Chinese with this structure:
 | 壁垒 | 壁垒 | `BarricadePower` |
 | 领地意识 N | 领地意识 | `TerritorialPower` |
 
-> 如果 buff 名称不在表中，标记为 TODO 询问具体的 Power 类型。你也可以在 `E:\STS2\localization\zhs\powers.json` 中按中文名搜索验证。
+> 如果 buff 名称不在表中，标记为 TODO 询问具体的 Power 类型。你也可以在 `<sts2-src>\localization\zhs\powers.json` 中按中文名搜索验证（`<sts2-src>` 取 `.agents/local.md` 的 `sts2-src`，即工作区里的原版0.114 源码文件夹）。
 
 生成初始化代码：
 ```csharp
@@ -176,7 +176,7 @@ await PowerCmd.Apply<TerritorialPower>(base.Creature, 1, base.Creature, null);
 
 | 判断 | 标记 | 说明 |
 |------|------|------|
-| 在 `E:\STS2\localization\zhs\powers.json` 中可搜索到其中文名 | `STS2 原生` | 无需创建新类 |
+| 在 `<sts2-src>\localization\zhs\powers.json` 中可搜索到其中文名 | `STS2 原生` | 无需创建新类 |
 | 在本 mod 的 `TouhouAncients/localization/zhs/powers.json` 中已有 | `mod 已实现` | 无需创建新类 |
 | 以上两者都不存在 | `需创建自定义` | 需要创建 `TouhouAncientPowerModel` 子类 + 本地化 JSON |
 
@@ -308,7 +308,7 @@ Always check and list the following if missing from the spec:
    - [ ] 失败文本 — `{character}被[gold]{encounter}[/gold]...`
    - [ ] 多怪物场景 — 如为多怪物，需要 tscn 场景文件
 5. **对话文本** — 是否有 banter/speakLine？
-6. **未识别的 Buff** — 如果 buff 名无法映射到已知 Power 类型（可到 `E:\STS2\localization\zhs\powers.json` 中按中文名搜索确认）
+6. **未识别的 Buff** — 如果 buff 名无法映射到已知 Power 类型（可到 `<sts2-src>\localization\zhs\powers.json` 中按中文名搜索确认）
 7. **意图图标确认** — 复合意图（如"造成伤害并获得力量"）应显示攻击还是增益图标？
 8. **怪物视觉** — 是否有 Spine 动画？精灵图？
 9. **召唤物详情** — 召唤物的具体类型、属性、数量上限

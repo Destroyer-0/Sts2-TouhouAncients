@@ -268,7 +268,7 @@ Skip the detection logic below and use the pre-classified list directly. Only fl
 
 **If parsing raw spec directly (no parse-monster-design output)**: Run detection yourself:
 
-Search `E:\STS2\localization\zhs\powers.json` and `TouhouAncients/localization/zhs/powers.json` for each power's Chinese name. If found in either → no new class needed. If NOT found → custom power.
+Search `<sts2-src>\localization\zhs\powers.json` and `TouhouAncients/localization/zhs/powers.json` for each power's Chinese name（`<sts2-src>` 取 `.agents/local.md` 的 `sts2-src`，即工作区里的原版 0.114 源码文件夹）。If found in either → no new class needed. If NOT found → custom power.
 
 For any custom power, in the plan explain:
 - The proposed class name (English PascalCase)
