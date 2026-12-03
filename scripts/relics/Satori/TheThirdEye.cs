@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -34,16 +35,17 @@ public class TheThirdEye : TouhouAncientRelics
         HoverTipFactory.FromKeyword(TouhouAncientKeywords.TouhouAncientSatoriScry)
     ];
 
-    public override async Task BeforeCombatStart()
+    public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side,
+        IReadOnlyList<Creature> participants, ICombatState combatState)
     {
-        var creature = base.Owner.Creature;
+        if (side != Owner.Creature.Side || Owner.PlayerCombatState == null
+            || Owner.PlayerCombatState.TurnNumber > 1 || !participants.Contains(Owner.Creature))
+            return;
 
-        // 自身获得2层虚弱
-        var a = await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), creature, 2m, creature, null);
-        await PowerCmd.TickDownDuration(a);
-        // 注：卡牌"觉之眼"暂未实现
-        // var eyeCard = base.Owner.RunState.CreateCard(...);
-        // await CardPileCmd.Add(eyeCard, PileType.Hand);
+        // 不能在 BeforeCombatStart 里 TickDownDuration：那会走进 PowerCmd.ModifyAmount 的空 Owner 报错打死回合循环
+        var weak = await PowerCmd.Apply<WeakPower>(choiceContext, Owner.Creature, 2m, Owner.Creature, null);
+        if (weak != null)
+            weak.SkipNextDurationTick = false;
     }
 
     public override async Task BeforeHandDraw(Player player, PlayerChoiceContext choiceContext, ICombatState combatState)
