@@ -31,7 +31,6 @@ public sealed class InabaTewiMonster : TouhouAncientMonsterBase
 {
     private const int LuckyTrickCardsPerMove = 2;
     private const int IntoTheTrapStrength = 1;
-    private const int IntoTheTrapHits = 5;
 
     // --- 立绘 ---
     private const string SpriteDir = "res://images/sprite/tewi/";
@@ -52,9 +51,10 @@ public sealed class InabaTewiMonster : TouhouAncientMonsterBase
 
     private int GreatFortuneCrestDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 16, 15);
 
-    private int IntoTheTrapDamage => 2;
+    private int IntoTheTrapDamage => 3;
 
     private int ThreeBurrowsBlock => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 15, 12);
+    private int IntoTheTrapHits => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 5, 4);
 
     /// <summary>入瓮台词每位玩家各自只播一次，多人下互不影响。</summary>
     private readonly HashSet<ulong> _intoTheTrapBanterPlayers = new();
