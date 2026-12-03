@@ -35,8 +35,13 @@ public class TricksterPower : TouhouAncientPowerModel
         ExtraTextKey = "TOUHOUANCIENTS-TRICKSTER_POWER.luckyExtraText",
         ExtraTextTag = "green",
         OverlayScenePath = "res://scenes/cards/overlays/lucky_mark.tscn",
-        Predicate = card => card.Owner is { } owner && FindFor(owner)?.IsLucky(card) == true
+        Predicate = IsLuckyMarked,
+        // 「幸运」戏法本身带幸运时不写额外文本，只保留光效
+        ExtraTextPredicate = card => card is not LuckyTrick && IsLuckyMarked(card)
     };
+
+    private static bool IsLuckyMarked(CardModel card) =>
+        card.Owner is { } owner && FindFor(owner)?.IsLucky(card) == true;
 
     /// <summary>从玩家所在的战斗里找出本能力；没有时返回 null。</summary>
     public static TricksterPower? FindFor(Player player)
@@ -122,7 +127,7 @@ public class TricksterPower : TouhouAncientPowerModel
         if (newPile != PileType.Hand) return Task.CompletedTask;
         if (oldPileType == PileType.Hand) return Task.CompletedTask;
 
-        SetLucky(card, card is LuckyTrick trick ? !trick.IsCursed : RollLucky(card));
+        SetLucky(card, !card.Keywords.Contains(CardKeyword.Unplayable) && card is LuckyTrick trick ? !trick.IsCursed : RollLucky(card));
         return Task.CompletedTask;
     }
 
