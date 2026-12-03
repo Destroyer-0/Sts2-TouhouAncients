@@ -1,0 +1,122 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/Vfx/NDreamSealPreview.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://images/sprite/reimu/spell_musou_a1-strip.png" id="2_musou"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_musou0"]
+atlas = ExtResource("2_musou")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_musou1"]
+atlas = ExtResource("2_musou")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_musou2"]
+atlas = ExtResource("2_musou")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_musou3"]
+atlas = ExtResource("2_musou")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_musou"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_musou0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_musou1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_musou2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_musou3")
+}],
+"loop": true,
+"name": &"spell_musou",
+"speed": 10.0
+}]
+
+[node name="DreamSealPreview" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -100
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.05, 0.06, 0.1, 1)
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 40.0
+offset_top = 24.0
+offset_right = 1400.0
+offset_bottom = 110.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 24
+text = "梦想封印 特效预览（自动循环，空格 / R 重播）
+卡牌版参数：环绕 1 秒、六色球散布错开落地；爆炸与震屏为预览近似。"
+
+[node name="CasterLabel" type="Label" parent="."]
+offset_left = 300.0
+offset_top = 680.0
+offset_right = 480.0
+offset_bottom = 720.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "施法者"
+
+[node name="TargetLabel" type="Label" parent="."]
+offset_left = 1400.0
+offset_top = 680.0
+offset_right = 1620.0
+offset_bottom = 720.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "落点区域（敌人）"
+
+[node name="Caster" type="Marker2D" parent="."]
+position = Vector2(360, 600)
+
+[node name="CasterSprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(360, 600)
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_musou")
+animation = &"spell_musou"
+autoplay = "spell_musou"
+offset = Vector2(0, -40)
+
+[node name="Target" type="Marker2D" parent="."]
+position = Vector2(1500, 600)
+
+[node name="EnemyA" type="ColorRect" parent="."]
+z_index = -50
+offset_left = 1300.0
+offset_top = 500.0
+offset_right = 1380.0
+offset_bottom = 680.0
+mouse_filter = 2
+color = Color(0.4, 0.22, 0.5, 1)
+
+[node name="EnemyB" type="ColorRect" parent="."]
+z_index = -50
+offset_left = 1460.0
+offset_top = 490.0
+offset_right = 1540.0
+offset_bottom = 680.0
+mouse_filter = 2
+color = Color(0.4, 0.22, 0.5, 1)
+
+[node name="EnemyC" type="ColorRect" parent="."]
+z_index = -50
+offset_left = 1620.0
+offset_top = 510.0
+offset_right = 1700.0
+offset_bottom = 680.0
+mouse_filter = 2
+color = Color(0.4, 0.22, 0.5, 1)

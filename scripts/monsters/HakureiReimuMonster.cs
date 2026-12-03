@@ -334,7 +334,11 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
         if (barrage != null)
         {
             // 发射瞬间切回 spell_1 → spell_2 施法姿态（光球已经甩出去了，不需要再保持 spell_musou）
-            barrage.VolleyStarting = () => TaskHelper.RunSafely(PlayFantasyNatureCastAsync());
+            barrage.VolleyStarting = () =>
+            {
+                SfxCmd.Play("event:/sfx/enemy/enemy_attacks/terror_eel/terror_eel_attack_multi");
+                TaskHelper.RunSafely(PlayFantasyNatureCastAsync());
+            };
             await barrage.PlayAsync();
         }
         else
@@ -356,7 +360,7 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
         await DamageCmd.Attack(0)
             .FromMonster(this)
             .WithHitCount(FantasyNatureHits)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_attack_blunt")
             .Execute(null);
 
         await PowerCmd.Remove(a);
@@ -809,7 +813,8 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
         }
 
         // 圆心取升空后的本体中心，而不是不随 body 位移的 VfxSpawnPosition
-        NReimuOrbBarrageVfx? vfx = NReimuOrbBarrageVfx.Create(GetVisualCenter(), target);
+        NReimuOrbBarrageVfx? vfx = NReimuOrbBarrageVfx.Create(
+            GetVisualCenter(), target, spreadX: 150f, spreadY: 45f, curveAmplitude: 120f, staggerSeconds: 0.07f);
         if (vfx == null)
         {
             return null;
