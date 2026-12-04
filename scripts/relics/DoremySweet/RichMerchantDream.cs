@@ -4,6 +4,7 @@ using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
@@ -58,7 +59,6 @@ public class RichMerchantDream : TouhouAncientRelics
         if (player == null) return;
 
         ShopsVisited++;
-
         if (player.Gold >= DynamicVars["Threshold"].IntValue) return;
 
         Flash();
