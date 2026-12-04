@@ -131,11 +131,11 @@
   "TOUHOUANCIENTS-SILENT_OBJECT_CARD_2_POWER.title": "Banner of the Weak",
   "TOUHOUANCIENTS-SILENT_OBJECT_CARD_2_POWER.description": "This card went berserk under the influence of magic for being [purple]unappreciated[/purple], and was taken under Seija's command. When defeated, it returns to your [gold]Discard Pile[/gold] and is no longer bewitched by Seija.",
 
-  "TOUHOUANCIENTS-TRICKSTER_POWER.title": "Fraudulent Trick",
-  "TOUHOUANCIENTS-TRICKSTER_POWER.description": "Whenever a card enters your [gold]Hand[/gold], it has a 33% chance to be marked as [green]\"Lucky\"[/green]. Whenever a player plays a card that isn't [green]\"Lucky\"[/green], they take [blue]{Damage}[/blue] damage and deal [blue]{DamageReduction}%[/blue] less damage.\n[pink][i]Everyone can be happy, as long as you do as I say~[/i][/pink]",
+  "TOUHOUANCIENTS-TRICKSTER_POWER.title": "Fraudulent Magic",
+  "TOUHOUANCIENTS-TRICKSTER_POWER.description": "Whenever a card enters your [gold]Hand[/gold], it has a 33% chance to be marked as [green]\"Lucky\"[/green]. Whenever a player plays a card that isn't \"Lucky\", they take [blue]{Damage}[/blue] damage and deal [blue]{DamageReduction}%[/blue] less damage.\n[pink][i]Everyone can be happy, as long as you do as I say~[/i][/pink]",
   "TOUHOUANCIENTS-TRICKSTER_POWER.smartDescription": "Whenever a card enters your [gold]Hand[/gold], it has a 33% chance to be marked as [green]\"Lucky\"[/green]. Whenever a player plays a card that isn't [green]\"Lucky\"[/green], they take [blue]{Damage}[/blue] damage and deal [blue]{DamageReduction}%[/blue] less damage.\n[pink][i]Everyone can be happy, as long as you do as I say~[/i][/pink]",
   "TOUHOUANCIENTS-TRICKSTER_POWER.luckyTitle": "Lucky",
-  "TOUHOUANCIENTS-TRICKSTER_POWER.luckyDescription": "Lucky cards don't suffer the negative effects of [purple]Fraudulent Trick[/purple] when played! Removed when it leaves your hand.",
+  "TOUHOUANCIENTS-TRICKSTER_POWER.luckyDescription": "[green]\"Lucky\"[/green] cards don't suffer the negative effects of [purple]Fraudulent Magic[/purple] when played! Removed when it leaves your hand.",
   "TOUHOUANCIENTS-TRICKSTER_POWER.luckyExtraText": "So lucky~",
 
   "TOUHOUANCIENTS-LUCKY_TRICK_COUNT_POWER.title": "Luck for a Price",
