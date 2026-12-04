@@ -130,11 +130,11 @@
   "TOUHOUANCIENTS-SILENT_OBJECT_CARD_2_POWER.title": "弱者の叛旗",
   "TOUHOUANCIENTS-SILENT_OBJECT_CARD_2_POWER.description": "このカードは[purple]顧みられない[/purple]ことで魔力に当てられ暴走し、正邪の麾下に加わった。倒されると[gold]捨て札[/gold]に戻り、二度と正邪に惑わされない。",
 
-  "TOUHOUANCIENTS-TRICKSTER_POWER.title": "欺瞞の手品",
+  "TOUHOUANCIENTS-TRICKSTER_POWER.title": "欺瞞の魔術",
   "TOUHOUANCIENTS-TRICKSTER_POWER.description": "手札に入ったカードは33%の確率で[green]“幸運”[/green]としてマークされる。プレイヤーが“幸運”でないカードをプレイする時、[blue]{Damage}[/blue]ダメージを受け、与えるダメージが[blue]{DamageReduction}%[/blue]減少する。\n[pink][i]みんな私の言うことを聞けば、幸せになれるよ～[/i][/pink]",
-  "TOUHOUANCIENTS-TRICKSTER_POWER.smartDescription": "手札に入ったカードは33%の確率で[green]“幸運”[/green]としてマークされる。プレイヤーが“幸運”でないカードをプレイする時、[blue]{Damage}[/blue]ダメージを受け、与えるダメージが[blue]{DamageReduction}%[/blue]減少する。\n[pink][i]みんな私の言うことを聞けば、幸せになれるよ～[/i][/pink]",
+  "TOUHOUANCIENTS-TRICKSTER_POWER.smartDescription": "手札に入ったカードは33%の確率で[green]“幸運”[/green]としてマークされる。プレイヤーが[green]“幸運”[/green]でないカードをプレイする時、[blue]{Damage}[/blue]ダメージを受け、与えるダメージが[blue]{DamageReduction}%[/blue]減少する。\n[pink][i]みんな私の言うことを聞けば、幸せになれるよ～[/i][/pink]",
   "TOUHOUANCIENTS-TRICKSTER_POWER.luckyTitle": "幸運",
-  "TOUHOUANCIENTS-TRICKSTER_POWER.luckyDescription": "“幸運”のカードはプレイ時に[purple]欺瞞の手品[/purple]のデバフを受けない！手札を離れると解除される。",
+  "TOUHOUANCIENTS-TRICKSTER_POWER.luckyDescription": "[green]“幸運”[/green]のカードはプレイ時に[purple]欺瞞の魔術[/purple]のデバフを受けない！手札を離れると解除される。",
   "TOUHOUANCIENTS-TRICKSTER_POWER.luckyExtraText": "なんて幸運なんだろう～",
 
   "TOUHOUANCIENTS-LUCKY_TRICK_COUNT_POWER.title": "有償の幸運",
