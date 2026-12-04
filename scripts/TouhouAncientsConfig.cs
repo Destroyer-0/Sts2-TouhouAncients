@@ -6,6 +6,8 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Events;
+using MegaCrit.Sts2.Core.Multiplayer.Game;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.addons.mega_text;
 
 namespace TouhouAncients.Scripts;
@@ -293,11 +295,19 @@ public class TouhouAncientsConfig : SimpleModConfig
     public static int ChallengeHealPercent { get; set; } = 35;
 
     /// <summary>
-    /// 本局实际生效的回血比例：房主提交、客户端从开局包尾覆盖（同 ForcedAncient_*_Run）。
-    /// 奖励只读这个字段，否则各端配置不同会让同一奖励算出不同 HP。
+    /// 客户端使用的回血比例：开局/读档时从开局包尾读取的房主值。
+    /// 客户端不能读本机设置，否则各端算出不同 HP，校验和会分叉。
     /// </summary>
     [ConfigIgnore]
     public static int ChallengeHealPercent_Run { get; set; } = 35;
+
+    /// <summary>
+    /// 挑战结算实际使用的回血比例（%），实时取值：单人/房主读本机设置，客户端读房主同步值。
+    /// </summary>
+    public static int EffectiveChallengeHealPercent =>
+        RunManager.Instance.NetService is { Type: NetGameType.Client }
+            ? ChallengeHealPercent_Run
+            : ChallengeHealPercent;
     
     
     /// <summary>

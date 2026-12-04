@@ -92,7 +92,7 @@ public abstract class TouhouAncientEncounter : CustomEncounterModel
         rewards.RemoveAll(r => !challengeRewards.Contains(r));
         bool modified = rewards.Count != before;
         // 回血做成奖励而非补丁：同步走原版 RewardSelectedMessage。比例 0 时不出这条奖励。
-        if (TouhouAncientsConfig.ChallengeHealPercent_Run > 0)
+        if (TouhouAncientsConfig.EffectiveChallengeHealPercent > 0)
         {
             rewards.Add(new ChallengeHealReward(player));
             modified = true;

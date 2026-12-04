@@ -11,7 +11,8 @@ using MegaCrit.Sts2.Core.Saves.Runs;
 namespace TouhouAncients.Scripts.Rewards;
 
 /// <summary>
-/// 挑战胜利奖励：恢复已损失生命值的指定比例（设置项 ChallengeHealPercent，本局值以房主为准）。
+/// 挑战胜利奖励：恢复已损失生命值的指定比例（设置项 ChallengeHealPercent，联机以房主为准）。
+/// 比例在结算时实时取值，见 <see cref="TouhouAncientsConfig.EffectiveChallengeHealPercent"/>。
 /// </summary>
 public sealed class ChallengeHealReward : TouhouCustomReward
 {
@@ -27,8 +28,8 @@ public sealed class ChallengeHealReward : TouhouCustomReward
     {
     }
 
-    /// <summary>本局生效的回血比例（%），读 _Run 字段而不是本地设置，避免各端算出不同 HP。</summary>
-    private static int HealPercent => TouhouAncientsConfig.ChallengeHealPercent_Run;
+    /// <summary>结算时的回血比例（%）：单人/房主取当前设置，客户端取房主同步值。</summary>
+    private static int HealPercent => TouhouAncientsConfig.EffectiveChallengeHealPercent;
 
     protected override RewardType RewardType => ChallengeHeal;
 
