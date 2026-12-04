@@ -1,8 +1,10 @@
 ﻿using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using BaseLib.Abstracts;
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
@@ -16,6 +18,26 @@ public readonly record struct PortraitFade(string BasePath, string OverlayPath, 
 public abstract class TouhouAncientCards : CustomCardModel
 {
     public override string PortraitPath => $"res://images/cards/{GetType().Name}.png";
+
+    /// <summary>技能/能力牌打出时自动播对应动画；要自己控制就覆写成 false。</summary>
+    protected virtual bool AutoTriggerAnim => true;
+
+    // 挂在 BeforeCardPlayed（OnPlay 之前 await）等价于原版「动画写在 OnPlay 第一行」，省去每张牌抄一遍
+    public override async Task BeforeCardPlayed(CardPlay cardPlay)
+    {
+        if (!AutoTriggerAnim || cardPlay.Card != this || !cardPlay.IsFirstInSeries || cardPlay.IsAutoPlay) return;
+        if (base.Owner?.Creature is not { } creature || creature.IsDead) return;
+
+        switch (Type)
+        {
+            case CardType.Skill:
+                await CreatureCmd.TriggerAnim(creature, "Cast", base.Owner.Character.CastAnimDelay);
+                break;
+            case CardType.Power:
+                await CreatureCmd.TriggerAnim(creature, "PowerUp", base.Owner.Character.PowerUpAnimDelay);
+                break;
+        }
+    }
 
     public virtual bool UseAncientFrame => false;
 

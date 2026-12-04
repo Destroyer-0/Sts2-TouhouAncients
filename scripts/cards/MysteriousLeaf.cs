@@ -121,6 +121,9 @@ public class MysteriousLeaf : TouhouAncientCards
     {
     }
 
+    // 动画跟随伪装目标类型，基类的固定 Cast 不适用
+    protected override bool AutoTriggerAnim => false;
+
     /// <summary>每当你把一张牌加入牌组，就把那一张记成伪装目标（自己进牌组不算）。</summary>
     public override Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
     {
@@ -142,6 +145,16 @@ public class MysteriousLeaf : TouhouAncientCards
     {
         var record = RecordOwner._disguise.FirstOrDefault();
         if (record == null) return;
+
+        switch (DisguiseCard?.Type)
+        {
+            case CardType.Skill:
+                await CreatureCmd.TriggerAnim(base.Owner.Creature, "Cast", base.Owner.Character.CastAnimDelay);
+                break;
+            case CardType.Power:
+                await CreatureCmd.TriggerAnim(base.Owner.Creature, "PowerUp", base.Owner.Character.PowerUpAnimDelay);
+                break;
+        }
 
         var combatState = Owner.Creature.CombatState;
         if (combatState == null) return;

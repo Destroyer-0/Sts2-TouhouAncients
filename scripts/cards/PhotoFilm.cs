@@ -39,6 +39,9 @@ public class PhotoFilm() : TouhouAncientCards(0, CardType.Skill, CardRarity.Even
     private bool _isPublished;
     private string _monsterEntry = "";
 
+    // 技能牌但演出要的是攻击动作，所以关掉基类的 Cast 自己播
+    protected override bool AutoTriggerAnim => false;
+
     public override bool CanBeGeneratedByModifiers => false;
     public override bool CanBeGeneratedInCombat => false;
     public override int MaxUpgradeLevel => 0;
@@ -185,6 +188,8 @@ public class PhotoFilm() : TouhouAncientCards(0, CardType.Skill, CardRarity.Even
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         if (cardPlay.Target is not { } target) return;
+
+        await CreatureCmd.TriggerAnim(base.Owner.Creature, "Attack", base.Owner.Character.AttackAnimDelay);
 
         var original = DeckVersion as PhotoFilm;
         // 从消耗堆取回的底片次数已是 0，仍要结算效果，只跳过递减

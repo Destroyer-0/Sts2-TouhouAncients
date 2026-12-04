@@ -1,14 +1,18 @@
 using System.Linq;
 using System.Threading.Tasks;
 using BaseLib.Utils;
+using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace TouhouAncients.Scripts.cards;
@@ -40,6 +44,15 @@ public class SeaOpeningMiracle : TouhouAncientCards
         foreach (var enemy in enemies)
         {
             if (CombatManager.Instance.IsOverOrEnding) break;
+
+            // 绿色炮弹逐敌落地，等弹体命中再结算（照原版 Bombardment）
+            if (NCombatRoom.Instance?.GetCreatureNode(enemy) is { } enemyNode
+                && NLargeMagicMissileVfx.Create(enemyNode.GetBottomOfHitbox(), new Color("50b598")) is { } missile)
+            {
+                NCombatRoom.Instance.CombatVfxContainer.AddChildSafely(missile);
+                await Cmd.Wait(missile.WaitTime);
+            }
+
             var halfHp = Math.Floor(enemy.CurrentHp / 2m);
             await CreatureCmd.Damage(choiceContext, [enemy], halfHp, ValueProp.Unpowered | ValueProp.Move, creature, this, cardPlay);
         }

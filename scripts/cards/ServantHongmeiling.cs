@@ -45,7 +45,6 @@ public class ServantHongmeiling : TouhouAncientCards
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
-        await CreatureCmd.TriggerAnim(base.Owner.Creature, "Cast", base.Owner.Character.CastAnimDelay);
         await PowerCmd.Apply<VigorOnBlockPower>(choiceContext, base.Owner.Creature, 50m, base.Owner.Creature, this);
     }
 

@@ -42,6 +42,8 @@ public class DecisiveMoment() : TouhouAncientCards(1, CardType.Quest, CardRarity
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        await CreatureCmd.TriggerAnim(base.Owner.Creature, "Cast", base.Owner.Character.CastAnimDelay);
+
         if (cardPlay.Target is not { Monster: { } monster } target) return;
 
         bool attacking = monster.IntendsToAttack;
