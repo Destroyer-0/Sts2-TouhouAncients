@@ -1,0 +1,101 @@
+[gd_scene load_steps=6 format=3 uid="uid://ciuv34o517m06"]
+
+[ext_resource type="Shader" uid="uid://d0gdoiq2w2s7x" path="res://shaders/afflictions/conspiracy.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://ddouphww0r8d6" path="res://shaders/ui_card_mask.png" id="2_mask"]
+[ext_resource type="Texture2D" uid="uid://bxgp6ak885gw2" path="res://shaders/noise-perlin-512x512-seed97175.toolszone.net.png" id="3_noise"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_conspiracy_outer"]
+shader = ExtResource("1_shader")
+shader_parameter/noise_tex = ExtResource("3_noise")
+shader_parameter/rect_px = Vector2(392, 514)
+shader_parameter/card_px = Vector2(300, 422)
+shader_parameter/corner_radius = 0.055
+shader_parameter/smoke_tiling = Vector2(1.6, 2.2)
+shader_parameter/smoke_speed = 0.055
+shader_parameter/smoke_alpha = 0.5
+shader_parameter/smoke_dark = Color(0.1, 0.07, 0.28, 1)
+shader_parameter/smoke_light = Color(0.55, 0.47, 0.98, 1)
+shader_parameter/distort_strength = 2.0
+shader_parameter/distort_scale = 9.0
+shader_parameter/distort_speed = 0.6
+shader_parameter/holo_color = Color(0.45, 0.88, 1, 1)
+shader_parameter/scan_density = 160.0
+shader_parameter/scan_speed = 1.6
+shader_parameter/scan_alpha = 0.18
+shader_parameter/stream_columns = 64.0
+shader_parameter/stream_speed = 0.55
+shader_parameter/stream_alpha = 0.45
+shader_parameter/block_density = 34.0
+shader_parameter/block_alpha = 0.28
+shader_parameter/edge_color = Color(0.72, 0.96, 1, 1)
+shader_parameter/edge_width = 2.5
+shader_parameter/outer_pass = true
+shader_parameter/outer_alpha = 0.4
+shader_parameter/outer_fade = 46.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_conspiracy"]
+shader = ExtResource("1_shader")
+shader_parameter/noise_tex = ExtResource("3_noise")
+shader_parameter/rect_px = Vector2(300, 422)
+shader_parameter/card_px = Vector2(300, 422)
+shader_parameter/corner_radius = 0.055
+shader_parameter/smoke_tiling = Vector2(1.6, 2.2)
+shader_parameter/smoke_speed = 0.05
+shader_parameter/smoke_alpha = 0.5
+shader_parameter/smoke_dark = Color(0.1, 0.07, 0.28, 1)
+shader_parameter/smoke_light = Color(0.55, 0.47, 0.98, 1)
+shader_parameter/distort_strength = 2.0
+shader_parameter/distort_scale = 9.0
+shader_parameter/distort_speed = 0.6
+shader_parameter/holo_color = Color(0.45, 0.88, 1, 1)
+shader_parameter/scan_density = 100.0000038
+shader_parameter/scan_speed = 6.000000285
+shader_parameter/scan_alpha = 0.2000000095
+shader_parameter/stream_columns = 64.0
+shader_parameter/stream_speed = 0.55
+shader_parameter/stream_alpha = 0.350000016625
+shader_parameter/block_density = 34.0
+shader_parameter/block_alpha = 0.28
+shader_parameter/edge_color = Color(0.332745, 0.9162661, 0.9999998, 1)
+shader_parameter/edge_width = 8.00000038
+shader_parameter/outer_pass = false
+shader_parameter/outer_alpha = 0.45
+shader_parameter/outer_fade = 46.0
+
+[node name="Conspiracy" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ForceBackbufferCopy" type="BackBufferCopy" parent="."]
+copy_mode = 2
+
+[node name="SmokeOuter" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_conspiracy_outer")
+layout_mode = 0
+offset_left = -196.0
+offset_top = -257.0
+offset_right = 196.0
+offset_bottom = 257.0
+mouse_filter = 2
+
+[node name="card_mask" type="TextureRect" parent="."]
+clip_children = 1
+layout_mode = 0
+offset_left = -150.0
+offset_top = -211.0
+offset_right = 150.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = ExtResource("2_mask")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Hologram" type="ColorRect" parent="card_mask"]
+material = SubResource("ShaderMaterial_conspiracy")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

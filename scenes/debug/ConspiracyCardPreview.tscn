@@ -1,0 +1,256 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" uid="uid://derki5wgamy3b" path="res://scripts/Vfx/NConspiracyCardPreview.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://ddouphww0r8d6" path="res://shaders/ui_card_mask.png" id="2_mask"]
+[ext_resource type="Texture2D" uid="uid://b4hp2oeeu3e7a" path="res://images/cards/FictionalCity.png" id="3_portrait"]
+[ext_resource type="Texture2D" uid="uid://cnnu2hi8qwc6q" path="res://shaders/ui_card_border_vignette.png" id="4_vignette"]
+[ext_resource type="PackedScene" path="res://scenes/cards/overlays/afflictions/touhouancients-conspiracy.tscn" id="5_overlay"]
+
+[node name="ConspiracyCardPreview" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.055, 0.06, 0.11, 1)
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 24.0
+offset_right = 1500.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.75, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "阴谋 overlay 预览"
+
+[node name="PresetLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 140.0
+offset_right = 400.0
+offset_bottom = 180.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "默认"
+
+[node name="Layout" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 140
+alignment = 1
+
+[node name="PlainColumn" type="VBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Card" type="Control" parent="Layout/PlainColumn"]
+custom_minimum_size = Vector2(300, 422)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Face" type="TextureRect" parent="Layout/PlainColumn/Card"]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_mask")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Body" type="ColorRect" parent="Layout/PlainColumn/Card/Face"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.07, 0.14, 1)
+
+[node name="Portrait" type="TextureRect" parent="Layout/PlainColumn/Card/Face"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_portrait")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Title" type="Label" parent="Layout/PlainColumn/Card/Face"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = 286.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.75, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "虚构都市"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Layout/PlainColumn/Card/Face"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 320.0
+offset_right = 278.0
+offset_bottom = 412.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+text = "每当你抽到这张牌时，抽2张牌。
+每累计抽到「虚构都市」5次，贝子将接管你的回合。"
+autowrap_mode = 3
+
+[node name="Vignette" type="TextureRect" parent="Layout/PlainColumn/Card/Face"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+self_modulate = Color(0.06, 0.02, 0.12, 0.55)
+texture = ExtResource("4_vignette")
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="Layout/PlainColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.62, 0.75, 1)
+theme_override_font_sizes/font_size = 18
+text = "对照：无 overlay"
+horizontal_alignment = 1
+
+[node name="EffectColumn" type="VBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Card" type="Control" parent="Layout/EffectColumn"]
+custom_minimum_size = Vector2(300, 422)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Face" type="TextureRect" parent="Layout/EffectColumn/Card"]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_mask")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Body" type="ColorRect" parent="Layout/EffectColumn/Card/Face"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.07, 0.14, 1)
+
+[node name="Portrait" type="TextureRect" parent="Layout/EffectColumn/Card/Face"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_portrait")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Title" type="Label" parent="Layout/EffectColumn/Card/Face"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = 286.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.75, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "虚构都市"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="Layout/EffectColumn/Card/Face"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 320.0
+offset_right = 278.0
+offset_bottom = 412.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+text = "每当你抽到这张牌时，抽2张牌。
+每累计抽到「虚构都市」5次，贝子将接管你的回合。"
+autowrap_mode = 3
+
+[node name="Vignette" type="TextureRect" parent="Layout/EffectColumn/Card/Face"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+self_modulate = Color(0.06, 0.02, 0.12, 0.55)
+texture = ExtResource("4_vignette")
+expand_mode = 1
+
+[node name="Overlay" parent="Layout/EffectColumn/Card" instance=ExtResource("5_overlay")]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 211.0
+offset_right = 150.0
+offset_bottom = 211.0
+
+[node name="Caption" type="Label" parent="Layout/EffectColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.62, 0.75, 1)
+theme_override_font_sizes/font_size = 18
+text = "阴谋 overlay"
+horizontal_alignment = 1
