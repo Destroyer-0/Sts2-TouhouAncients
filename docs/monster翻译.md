@@ -736,3 +736,35 @@ jpn 与 eng 保持一致（旧工作流下以英文填充，现改为独立日�
 
 - 术语沿用：欺诈魔术 = Fraudulent Trick / 「欺瞞の手品」；「幸运」= Lucky / 「幸運」；Hand 在英译按既有卡片文案习惯加 [gold]。
 - 隐藏效果（最高「面板伤害/（耗能+1）」的攻击牌必定带幸运）不写进任何文案。
+
+---
+
+## 增量更新（2026-12-04，依神紫苑：女苑战败台词）
+
+### 依神紫苑 `YORIGAMI_SHION_MONSTER`（monsters.json）
+
+| 键名 | 中文 | English | 日本語 |
+|------|------|---------|--------|
+| `.banter.JOON_DEFEATED` | 呃…… | `Ugh...` | う…… |
+
+> 与女苑同名键呼应：女苑阵亡、双生的连结断开时紫苑的失语。日文取「う……」，与 `YORIGAMI_SISTER_ANCIENT.talk.IRONCLAD.0-0.ancient` 的「うう……」同源语气，不另造拟声词。
+> 播放时机：`YorigamiShionMonster.AfterDeath` 中 `TwinSoulPower` 被移除之后、`SetMoveImmediate(StunnedState)` 之前；紫苑处于复活倒计时（`IsDead`）时击杀女苑走淡出分支，不播这句。
+
+---
+
+## 增量更新（2026-12-04，「欺诈魔术」标题按「魔术」重译 + 富文本对齐）
+
+> zhs 标题为「欺诈魔术」，旧译按「戏法」取 `Trick` / 「手品」，本次改按「魔术」重译；同时把 `[green]“幸运”` 标记位置对齐 zhs。
+
+### powers.json
+
+| 键名 | 中文（zhs） | English | 日本語 |
+|---|---|---|---|
+| `.title` | 欺诈魔术 | `Fraudulent Magic`（旧 `Fraudulent Trick`） | 欺瞞の魔術（旧 欺瞞の手品） |
+| `.description` | 第二处“幸运”不带标记 | 去掉第二处 `[green]`，与 zhs 一致 | 原本即未标记，未改 |
+| `.smartDescription` | 两处“幸运”均带 `[green]` | 原本即两处均标，未改 | 补上第二处 `[green]` |
+| `.luckyDescription` | `[green]“幸运”[/green]` + `[purple]欺诈魔术[/purple]` | 补 `[green]"Lucky"[/green]`，引用名改 `Fraudulent Magic` | 补 `[green]“幸運”[/green]`，引用名改「欺瞞の魔術」 |
+| `.luckyExtraText` | 如此好运~ | 未改 | 未改 |
+
+- 卡牌 `LUCKY_TRICK` 仍为「戏法」→ `"Lucky" Trick` / 「“幸運”の手品」，与能力名区分。
+- `Fraudulent Trick` / 「欺瞞の手品」在本地化中已无残留。
