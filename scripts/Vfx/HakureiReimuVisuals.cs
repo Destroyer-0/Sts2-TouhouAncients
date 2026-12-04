@@ -33,6 +33,12 @@ public partial class HakureiReimuVisuals : NCreatureVisuals
     /// <summary>魔法阵持续旋转的 Tween（重复调用需先 Kill）。</summary>
     private Tween? _magicCircleSpinTween;
 
+    /// <summary>CenterPos 的原始局部坐标；跟随 body 时以此为基准，停跟时复位。</summary>
+    private Vector2 _centerPosHome;
+
+    /// <summary>CenterPos 是否正跟随 body 位移（仅梦想天生升空期间为 true）。</summary>
+    public bool CenterFollowsBody { get; private set; }
+
     /// <summary>魔法阵展开后的目标缩放（y = 0.6，模拟沿 x 轴旋转后贴地）。</summary>
     private static readonly Vector2 MagicCircleScale = new(1.5f, 0.75f);
 
@@ -83,6 +89,9 @@ public partial class HakureiReimuVisuals : NCreatureVisuals
     {
         base._Ready();
 
+        // CenterPos 与 body 同级、共用坐标空间，升空跟随直接叠加 body 位移
+        _centerPosHome = VfxSpawnPosition.Position;
+
         if (AmuletRoot == null)
         {
             AmuletRoot = GetNodeOrNull<Node2D>("Amulet");
@@ -101,6 +110,43 @@ public partial class HakureiReimuVisuals : NCreatureVisuals
             var node = AmuletRoot?.GetNodeOrNull<AnimatedSprite2D>($"Amulet{i + 1}");
             _amulets[i] = new AmuletData(node, node.GlobalPosition - VfxSpawnPosition.GlobalPosition);
         }
+    }
+
+    /// <summary>跟随时逐帧同步，body 用 tween 升降也能直接跟上，不必另开一条 tween。</summary>
+    public override void _Process(double delta)
+    {
+        if (CenterFollowsBody)
+        {
+            SyncCenterToBody();
+        }
+    }
+
+    /// <summary>开始让 CenterPos 跟随 body（梦想天生起飞前调用）。</summary>
+    public void StartCenterFollow()
+    {
+        CenterFollowsBody = true;
+        SyncCenterToBody();
+    }
+
+    /// <summary>停止跟随并复位到场景原始坐标（落地后调用）。</summary>
+    public void StopCenterFollow()
+    {
+        CenterFollowsBody = false;
+        if (GodotObject.IsInstanceValid(VfxSpawnPosition))
+        {
+            VfxSpawnPosition.Position = _centerPosHome;
+        }
+    }
+
+    private void SyncCenterToBody()
+    {
+        Node2D? body = GetCurrentBody();
+        if (body == null || !GodotObject.IsInstanceValid(VfxSpawnPosition))
+        {
+            return;
+        }
+
+        VfxSpawnPosition.Position = _centerPosHome + body.Position;
     }
 
     /// <summary>

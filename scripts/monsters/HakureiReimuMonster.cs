@@ -191,6 +191,8 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
         Vector2 bodyOrigin = body?.Position ?? Vector2.Zero;
         _fantasyNatureLiftOffset = bodyOrigin + Vector2.Up * 100f;
 
+        // 升空期间 CenterPos 跟着本体走，特效起点才在头顶
+        ReimuVisuals?.StartCenterFollow();
         Anim.Trigger("jump_rise");
         if (body != null)
         {
@@ -384,6 +386,9 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
                 .SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
             await Cmd.Wait(0.35f);
         }
+
+        // 已落地：CenterPos 回到原位
+        ReimuVisuals?.StopCenterFollow();
 
         // land（不循环）
         Anim.Trigger("land");
@@ -711,7 +716,7 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
 
     /// <summary>
     /// 灵梦当前的可视中心（含升空位移）。
-    /// VfxSpawnPosition 取的是 CenterPos 标记，它不随 body 位移，升空后必须补上 body 偏移。
+    /// 梦想天生升空时 CenterPos 已跟随 body，直接取即可；其余技能 CenterPos 不随 body 位移，需补偏移。
     /// </summary>
     private Vector2 GetVisualCenter()
     {
@@ -722,6 +727,11 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
         }
 
         Vector2 center = node.VfxSpawnPosition;
+        if (ReimuVisuals is { CenterFollowsBody: true })
+        {
+            return center;
+        }
+
         Node2D? body = node.Visuals.GetCurrentBody();
         if (body != null)
         {
