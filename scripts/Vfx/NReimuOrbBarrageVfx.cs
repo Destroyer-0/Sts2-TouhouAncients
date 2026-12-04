@@ -15,7 +15,7 @@ namespace TouhouAncients.Scripts.Vfx;
 
 /// <summary>
 /// 灵梦「梦想天生」的六色光球轰炸：召出红橙黄绿蓝紫六颗光球环绕施术者旋转 1.5 秒，
-/// 随后齐射落点并逐颗爆炸（震屏），再自行渐隐销毁。
+/// 随后齐射落点并逐颗爆炸（震屏）；命中后光球停在落点渐隐，拖尾尾端继续前推追上头部后消失。
 /// 怪物版落点重叠；卡牌版可传散布/正弦弹道/错开落地，用 <see cref="WaitOrbLandedAsync"/> 逐颗结算伤害。
 /// 挂载在 res://images/sprite/reimu/reimu_orb_barrage.tscn 根节点。
 /// </summary>
@@ -31,12 +31,15 @@ public partial class NReimuOrbBarrageVfx : Node2D
     private const float OrbitSquash = 1f;
 
     private const float GrowSeconds = 0.4f;
-    private const float SpinSeconds = 1.5f;
+    private const float SpinSeconds = 1.25f;
     private const float FlySeconds = 0.25f;
     private const float SpinSpeedDegrees = 220f;
 
     /// <summary>光球终态缩放（生长阶段从 0 缓入到这个值）。</summary>
     private const float OrbScale = 2.2f;
+
+    /// <summary>命中后光球与拖尾的同步渐隐时长（秒）。</summary>
+    private const float ImpactFadeSeconds = 0.3f;
 
     private static readonly Color[] OrbColors =
     {
@@ -89,6 +92,14 @@ public partial class NReimuOrbBarrageVfx : Node2D
 
     /// <summary>每颗光球落地信号，供调用方按落地顺序逐段结算。</summary>
     private readonly List<TaskCompletionSource> _landed = new();
+
+    /// <summary>命中后已渐隐的秒数；&lt;0 表示尚未命中。</summary>
+    private readonly List<float> _impactElapsed = new();
+
+    /// <summary>命中后尾端的前推速度（像素/秒），按命中瞬间拖尾长度均摊到渐隐时长。</summary>
+    private readonly List<float> _trailRetractSpeed = new();
+
+    private readonly List<bool> _impactSettled = new();
 
     /// <summary>已爆开的落点，避免同点重复播爆炸（怪物版六球同点）。</summary>
     private readonly HashSet<Vector2I> _exploded = new();
@@ -150,7 +161,7 @@ public partial class NReimuOrbBarrageVfx : Node2D
         CompleteRemainingLandings();
     }
 
-    /// <summary>依次播放：召出并环绕 → 齐射 → 爆炸。爆炸瞬间返回。</summary>
+    /// <summary>依次播放：召出并环绕 → 齐射 → 全部落点爆炸。最后一颗命中即返回。</summary>
     public async Task PlayAsync()
     {
         var cts = new CancellationTokenSource();
@@ -167,7 +178,7 @@ public partial class NReimuOrbBarrageVfx : Node2D
             return;
 
         NGame.Instance?.ScreenShake(ShakeStrength.TooMuch, ShakeDuration.Short);
-        // 爆炸后淡出收尾：不阻塞调用方结算伤害
+        // 各球命中后已在自行淡出，这里只等收尾销毁，不阻塞调用方结算伤害
         _ = TaskHelper.RunSafely(FadeAndFreeAsync(cts.Token));
     }
 
@@ -189,6 +200,9 @@ public partial class NReimuOrbBarrageVfx : Node2D
             _trails.Add(trail);
             _lastPositions.Add(orb.Position);
             _landed.Add(new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously));
+            _impactElapsed.Add(-1f);
+            _trailRetractSpeed.Add(0f);
+            _impactSettled.Add(false);
         }
     }
 
@@ -279,6 +293,12 @@ public partial class NReimuOrbBarrageVfx : Node2D
 
             for (int i = 0; i < count; i++)
             {
+                // 已命中的球交给 _Process 边前冲边淡出，这里不再定位
+                if (_impactElapsed[i] >= 0f)
+                {
+                    continue;
+                }
+
                 float t = Mathf.Clamp((float)((elapsed - i * _staggerSeconds) / FlySeconds), 0f, 1f);
                 if (t <= 0f)
                 {
@@ -308,12 +328,87 @@ public partial class NReimuOrbBarrageVfx : Node2D
 
                 if (t >= 1f && _landed[i].TrySetResult())
                 {
+                    StartImpact(i);
                     ExplodeAt(GlobalPosition + ends[i]);
                 }
             }
         }
 
         CompleteRemainingLandings();
+    }
+
+    /// <summary>命中：光球就地停住，按当前拖尾长度算尾端前推速度，使其在渐隐结束时正好追上头部。</summary>
+    private void StartImpact(int index)
+    {
+        _impactElapsed[index] = 0f;
+
+        Line2D trail = _trails[index];
+        float length = 0f;
+        for (int i = 1; i < trail.GetPointCount(); i++)
+        {
+            length += trail.GetPointPosition(i - 1).DistanceTo(trail.GetPointPosition(i));
+        }
+
+        _trailRetractSpeed[index] = ImpactFadeSeconds > 0f ? length / ImpactFadeSeconds : length;
+    }
+
+    /// <summary>命中后：光球停住并与拖尾同步淡出，拖尾尾端逐帧前推，追上头部即消失。</summary>
+    public override void _Process(double doubleDelta)
+    {
+        if (Paused || _orbs.Count == 0)
+        {
+            return;
+        }
+
+        float delta = (float)doubleDelta;
+        for (int i = 0; i < _orbs.Count; i++)
+        {
+            if (_impactElapsed[i] < 0f || _impactSettled[i])
+            {
+                continue;
+            }
+
+            float elapsed = Mathf.Min(_impactElapsed[i] + delta, ImpactFadeSeconds);
+            _impactElapsed[i] = elapsed;
+            float alpha = 1f - elapsed / ImpactFadeSeconds;
+
+            RetractTrail(i, _trailRetractSpeed[i] * delta);
+
+            Color orbColor = _orbs[i].Modulate;
+            orbColor.A = alpha;
+            _orbs[i].Modulate = orbColor;
+            Color trailColor = _trails[i].Modulate;
+            trailColor.A = alpha;
+            _trails[i].Modulate = trailColor;
+
+            if (elapsed >= ImpactFadeSeconds)
+            {
+                _impactSettled[i] = true;
+                _trails[i].ClearPoints();
+                _orbs[i].Visible = false;
+                _trails[i].Visible = false;
+            }
+        }
+    }
+
+    /// <summary>尾端沿航线前推：最旧点朝下一点挪，越过就删点，直到只剩头部一点。</summary>
+    private void RetractTrail(int index, float step)
+    {
+        Line2D trail = _trails[index];
+        while (step > 0f && trail.GetPointCount() > 1)
+        {
+            Vector2 tail = trail.GetPointPosition(0);
+            Vector2 next = trail.GetPointPosition(1);
+            float segment = tail.DistanceTo(next);
+            if (step < segment)
+            {
+                trail.SetPointPosition(0, tail.MoveToward(next, step));
+                return;
+            }
+
+            step -= segment;
+            trail.RemovePoint(0);
+        }
     }
 
     /// <summary>落点散布：黄金角取横向，纵向用小幅度余弦，保证分散、可复现且不依赖随机数。</summary>
@@ -338,33 +433,44 @@ public partial class NReimuOrbBarrageVfx : Node2D
         }
     }
 
+    /// <summary>放行所有等待方；没来得及命中的球直接标记完成，避免渐隐等待卡死。</summary>
     private void CompleteRemainingLandings()
     {
-        foreach (TaskCompletionSource landed in _landed)
+        for (int i = 0; i < _landed.Count; i++)
         {
-            landed.TrySetResult();
+            if (_impactElapsed[i] < 0f)
+            {
+                _impactSettled[i] = true;
+            }
+
+            _landed[i].TrySetResult();
         }
     }
 
+    /// <summary>等各球自己的渐隐跑完再销毁节点；渐隐由 _Process 并行推进，互不等待。</summary>
     private async Task FadeAndFreeAsync(CancellationToken token)
     {
-        foreach (Sprite2D orb in _orbs)
+        while (!token.IsCancellationRequested && !AllImpactsSettled())
         {
-            if (GodotObject.IsInstanceValid(orb))
+            await this.AwaitProcessFrame();
+        }
+
+        if (!token.IsCancellationRequested)
+        {
+            this.QueueFreeSafely();
+        }
+    }
+
+    private bool AllImpactsSettled()
+    {
+        for (int i = 0; i < _orbs.Count; i++)
+        {
+            if (!_impactSettled[i])
             {
-                orb.CreateTween().TweenProperty(orb, "modulate:a", 0f, 0.25f);
+                return false;
             }
         }
 
-        foreach (Line2D trail in _trails)
-        {
-            if (GodotObject.IsInstanceValid(trail))
-            {
-                trail.CreateTween().TweenProperty(trail, "modulate:a", 0f, 0.25f);
-            }
-        }
-
-        await Cmd.Wait(0.3f, token);
-        this.QueueFreeSafely();
+        return true;
     }
 }
