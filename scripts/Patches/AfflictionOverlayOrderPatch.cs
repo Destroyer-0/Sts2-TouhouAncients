@@ -8,9 +8,10 @@ using TouhouAncients.Scripts.Afflictions;
 namespace TouhouAncients.Scripts.Patches;
 
 /// <summary>
-/// 把「魔力躁动」的侵蚀 overlay 提到整张卡之上。
-/// 原版 card.tscn 里 OverlayContainer 排在 TitleBanner/TitleLabel/TypePlaque/EnergyIcon/Enchantment
-/// 之前，overlay 只盖住卡框；魔力躁动要整张牌抖动，必须把容器挪到 CardContainer 末尾，
+/// 把需要盖住整张牌的侵蚀 overlay 提到最上层。
+/// 原版 card.tscn 里 OverlayContainer 排在 Portrait/Frame/DescriptionLabel 之后、
+/// TitleBanner/TitleLabel/TypePlaque/EnergyIcon 之前，原生就只盖卡图+卡框+描述，不遮横幅与费用球。
+/// 魔力躁动要整张牌抖动，必须挪到 CardContainer 末尾；阴谋要的正是原位那个范围，不要动。
 /// 侵蚀消失后再挪回原索引（原版移除 overlay 依赖 OverlayContainer 仍是它的父节点）。
 /// 「叛乱之潮」不再用 overlay —— 卡图倒转见下方 <see cref="AfflictionPortraitFlipPatch"/>。
 /// </summary>
@@ -40,7 +41,7 @@ public static class AfflictionOverlayOrderPatch
             __instance,
             card => new StrongBox<int>(card.Body.GetChildren().IndexOf(card.OverlayContainer))).Value;
 
-        // 视觉要盖住整张牌的侵蚀：只有魔力躁动（未来新增同类侵蚀时一并加到这里）
+        // 只有魔力躁动需要盖住整张牌；其余保持原版位置（阴谋要的就是只遮卡图/卡框/描述）
         bool onTop = __instance.Model?.Affliction is ManaRestlessness;
         int target = onTop ? count - 1 : Mathf.Clamp(originalIndex, 0, count - 1);
 
