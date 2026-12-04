@@ -4,6 +4,8 @@ using System.Reflection;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Multiplayer;
+using MegaCrit.Sts2.Core.Multiplayer.Game;
+using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
 using MegaCrit.Sts2.Core.Multiplayer.Messages.Lobby;
 using MegaCrit.Sts2.Core.Multiplayer.Serialization;
 using MegaCrit.Sts2.Core.Multiplayer.Transport;
@@ -14,8 +16,8 @@ namespace TouhouAncients.Scripts.Patches;
 
 /// <summary>
 /// 强制/禁用 Ancient 的联机同步，仿 RitsuLib RunSavedData：
-/// 本机设置只作为主机/单人的提交源；开局时写成局内数据，挂在原版开局包的字节包尾上，
-/// 在 GenerateRooms 之前各端读同一份。
+/// 本机设置只作为主机/单人的提交源；开局/读档时写成局内数据，挂在原版开局包的字节包尾上，
+/// 在生成房间 / 读档初始化之前各端读同一份。
 /// 不打 LobbyBeginRunMessage / NetMessageBus.SerializeMessage&lt;T&gt;（struct + 泛型 + out 会让 Harmony
 /// 生成非法 IL，启动时报 InvalidProgramException）。改打传输层 SendMessageToClient/Host（byte[] + length）。
 /// </summary>
@@ -31,6 +33,37 @@ public static class ForcedAncientSyncPatch
         private static void Prefix()
         {
             AncientRunSavedData.CommitFromLocalConfig();
+        }
+    }
+
+    /// <summary>
+    /// 单人读档（主菜单「继续」）不走 SetUpNewSingleplayer / GenerateRooms，
+    /// 不提交的话 _Run 字段会停在新进程的静态默认值。
+    /// </summary>
+    [HarmonyPatch(typeof(RunManager), nameof(RunManager.SetUpSavedSingleplayer))]
+    public static class SetUpSavedSingleplayer_Prefix
+    {
+        [HarmonyPrefix]
+        private static void Prefix()
+        {
+            AncientRunSavedData.CommitFromLocalConfig();
+        }
+    }
+
+    /// <summary>
+    /// 联机读档：房主（含每日/自定义用 LoadRunLobby 的本地读档）提交本机设置；
+    /// 客户端不提交，保留 BeginLoadedRun 包尾 Apply 的房主值。
+    /// </summary>
+    [HarmonyPatch(typeof(RunManager), nameof(RunManager.SetUpSavedMultiplayer))]
+    public static class SetUpSavedMultiplayer_Prefix
+    {
+        [HarmonyPrefix]
+        private static void Prefix(LoadRunLobby lobby)
+        {
+            if (lobby.NetService.Type != NetGameType.Client)
+            {
+                AncientRunSavedData.CommitFromLocalConfig();
+            }
         }
     }
 
@@ -57,6 +90,7 @@ public static class ForcedAncientSyncPatch
     public static class SendPacket_Prefix
     {
         private static byte? _beginRunMessageId;
+        private static byte? _beginLoadedRunMessageId;
 
         private static IEnumerable<MethodBase> TargetMethods()
         {
@@ -105,7 +139,9 @@ public static class ForcedAncientSyncPatch
             try
             {
                 _beginRunMessageId ??= (byte)MessageTypes.TypeToId<LobbyBeginRunMessage>();
-                if (bytes[0] != _beginRunMessageId.Value)
+                _beginLoadedRunMessageId ??= (byte)MessageTypes.TypeToId<LobbyBeginLoadedRunMessage>();
+                // 读档联机走的是 LobbyBeginLoadedRunMessage（LoadRunLobby），同样要带包尾。
+                if (bytes[0] != _beginRunMessageId.Value && bytes[0] != _beginLoadedRunMessageId.Value)
                 {
                     return;
                 }
@@ -113,7 +149,7 @@ public static class ForcedAncientSyncPatch
                 AncientRunSavedData.CommitFromLocalConfig();
                 if (AncientRunSavedData.TryAppendTrailer(ref bytes, ref length))
                 {
-                    Log.Info("[TouhouAncients] Appended AncientRunSavedData trailer to LobbyBeginRunMessage");
+                    Log.Info("[TouhouAncients] Appended AncientRunSavedData trailer to lobby begin message");
                 }
             }
             catch (Exception ex)
@@ -132,7 +168,7 @@ public static class ForcedAncientSyncPatch
         [HarmonyPostfix]
         private static void Postfix(byte[] packetBytes, INetMessage? message, bool __result)
         {
-            if (!__result || message is not LobbyBeginRunMessage)
+            if (!__result || message is not (LobbyBeginRunMessage or LobbyBeginLoadedRunMessage))
             {
                 return;
             }
