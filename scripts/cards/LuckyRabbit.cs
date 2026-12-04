@@ -18,6 +18,8 @@ namespace TouhouAncients.Scripts.cards;
 public class LuckyRabbit : TouhouAncientCards
 {
     public override string? Author => "小北";
+
+    protected override bool AutoTriggerAnim => false;
     
     private const int energyCost = 0;
     private const CardType type = CardType.Skill;

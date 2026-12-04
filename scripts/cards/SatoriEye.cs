@@ -16,6 +16,8 @@ public class SatoriEye : TouhouAncientCards
 {
     public override string? Author => "ひなすみれ";
 
+    protected override bool AutoTriggerAnim => false;
+
     private const int energyCost = 0;
     private const CardType type = CardType.Skill;
     private const CardRarity rarity = CardRarity.Ancient;
