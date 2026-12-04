@@ -90,15 +90,25 @@ public class TricksterPower : TouhouAncientPowerModel
         if (changed) CardGlowPatch.RefreshHandCard(card);
     }
 
-    /// <summary>「幸运」戏法：手牌里除戏法本身外全部重掷，并强制把性价比最高的一张攻击牌标为幸运。</summary>
+    /// <summary>「幸运」戏法：手牌里除戏法本身、不可打出的牌外全部重掷，并强制把性价比最高的一张攻击牌标为幸运。</summary>
     public void RerollLuckyHand(Player player)
     {
         if (!IsMutable) return;
         if (player.PlayerCombatState is not { } combatState) return;
 
-        List<CardModel> candidates = combatState.Hand.Cards.Where(card => card is not LuckyTrick).ToList();
-        foreach (CardModel card in candidates)
+        List<CardModel> candidates = [];
+        foreach (CardModel card in combatState.Hand.Cards)
         {
+            if (card is LuckyTrick) continue;
+
+            // 不可打出的牌不带幸运，顺手摘掉可能残留的标记
+            if (card.Keywords.Contains(CardKeyword.Unplayable))
+            {
+                SetLucky(card, false);
+                continue;
+            }
+
+            candidates.Add(card);
             SetLucky(card, RollLucky(card));
         }
 
@@ -127,7 +137,10 @@ public class TricksterPower : TouhouAncientPowerModel
         if (newPile != PileType.Hand) return Task.CompletedTask;
         if (oldPileType == PileType.Hand) return Task.CompletedTask;
 
-        SetLucky(card, !card.Keywords.Contains(CardKeyword.Unplayable) && card is LuckyTrick trick ? !trick.IsCursed : RollLucky(card));
+        // 不可打出的牌一律不标（诅咒 / 状态等）
+        if (card.Keywords.Contains(CardKeyword.Unplayable)) SetLucky(card, false);
+        else if (card is LuckyTrick trick) SetLucky(card, !trick.IsCursed);
+        else SetLucky(card, RollLucky(card));
         return Task.CompletedTask;
     }
 
