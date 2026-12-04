@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://sxc661d8nn2"]
+[gd_scene load_steps=4 format=3 uid="uid://sxc661d8nn2"]
 
 [ext_resource type="Texture2D" uid="uid://bjsjvrf45vmh0" path="res://images/ToutetsuYuuma.png" id="1_wyjou"]
+[ext_resource type="Texture2D" uid="uid://djhbla3aldjpv" path="res://images/yuuma2.png" id="2_44b52"]
+[ext_resource type="Script" uid="uid://ceol02eco23x3" path="res://scenes/events/background_scenes/random_sprite.gd" id="3_824r2"]
 
 [node name="WatariNinaAncient" type="Control"]
 layout_mode = 3
@@ -13,3 +15,14 @@ offset_top = -60.0
 offset_right = 2248.0
 offset_bottom = 1140.0
 texture = ExtResource("1_wyjou")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -355.0
+offset_top = -235.0
+offset_right = 2243.0
+offset_bottom = 1575.0
+texture = ExtResource("2_44b52")
+
+[node name="Node" type="Node" parent="."]
+script = ExtResource("3_824r2")
