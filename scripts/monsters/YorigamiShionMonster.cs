@@ -49,6 +49,8 @@ public sealed class YorigamiShionMonster : TouhouAncientMonsterBase
     // --- 本地化 ---
     private static readonly LocString _absoluteLoserLine =
         new LocString("monsters", "TOUHOUANCIENTS-YORIGAMI_SHION_MONSTER.moves.ABSOLUTE_LOSER.banter");
+    private static readonly LocString _joonDefeatedLine =
+        new LocString("monsters", "TOUHOUANCIENTS-YORIGAMI_SHION_MONSTER.banter.JOON_DEFEATED");
 
     // --- HP ---
     protected override int InitialHp => AscensionHelper.GetValueIfAscension(
@@ -182,12 +184,14 @@ public sealed class YorigamiShionMonster : TouhouAncientMonsterBase
 
             Anim.Trigger("die");
 
+            // 复活期间双生被移除时不进眩晕，紫苑已"死"也没法播报
             if (isWaitingToRevive)
             {
                 await YorigamiJoonMonster.FadeRetainedCreatureVisual(base.Creature);
                 return;
             }
 
+            TalkCmd.Play(_joonDefeatedLine, base.Creature, VfxColor.Purple, VfxDuration.VeryLong);
             SetMoveImmediate(StunnedState, forceTransition: true);
         }
     }

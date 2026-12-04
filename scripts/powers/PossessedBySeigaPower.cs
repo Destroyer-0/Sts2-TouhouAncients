@@ -9,8 +9,12 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Cards;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.TestSupport;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -57,6 +61,12 @@ public class PossessedBySeigaPower : TouhouAncientPowerModel
 
         Flash();
 
+        if (Owner.IsPlayer)
+        {
+            await CreatureCmd.TriggerAnim(Owner, "Cast", Owner.Player.Character.CastAnimDelay);
+        }
+        VfxCmd.PlayOnCreatureCenter(Owner, "vfx/vfx_bloody_impact");
+        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NGroundFireVfx.Create(base.Owner, VfxColor.Blue));
         // 立即损失 5 点生命（不可格挡、不受力量影响）
         await CreatureCmd.Damage(
             choiceContext,
@@ -79,6 +89,8 @@ public class PossessedBySeigaPower : TouhouAncientPowerModel
         {
             return;
         }
+
+        await Cmd.Wait(1f);
 
         // 按照费用从高到低、从左到右的顺序依次打出可合法打出的手牌。
         // 每打出一张牌后重新排序当前手牌，直到打不出任何合法牌为止。

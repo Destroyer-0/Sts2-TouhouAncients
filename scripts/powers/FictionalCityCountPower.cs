@@ -13,6 +13,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.TestSupport;
@@ -56,7 +57,6 @@ public sealed class FictionalCityCountPower : TouhouAncientPowerModel
         decimal amount, Creature? applier, CardModel? cardSource)
     {
         if (power != this || amount <= 0m || _isTakingOver) return;
-
         Player? player = base.Owner.Player;
         if (player == null) return;
 
@@ -157,7 +157,7 @@ public sealed class FictionalCityCountPower : TouhouAncientPowerModel
         }
 
         bool overflowed = played >= MaxCardsToPlay;
-        await Cmd.Wait(1.25f);
+        await Cmd.Wait(1f);
         PlayLine(player, overflowed ? TakeoverOverflowKey : TakeoverEndKey, speaker);
         RefreshRemaining();
         // 与低语耳环一致：不结束回合，玩家仍可喝药水/手动结束
@@ -169,15 +169,14 @@ public sealed class FictionalCityCountPower : TouhouAncientPowerModel
         InvokeDisplayAmountChanged();
     }
 
-    /// <summary>台词由贝子说出，气泡挂在她的立绘上。</summary>
-    private static Creature? GetSpeaker(Player player) =>
+    /// <summary>贝子在场由她说，否则（非该 Boss）由玩家自己说。</summary>
+    private static Creature GetSpeaker(Player player) =>
         player.Creature.CombatState?.Enemies
-            .FirstOrDefault(enemy => enemy is { IsDead: false, Monster: WatariNinaMonster });
+            .FirstOrDefault(enemy => enemy is { IsDead: false, Monster: WatariNinaMonster })
+        ?? player.Creature;
 
-    private static void PlayLine(Player player, string key, Creature? speaker)
+    private static void PlayLine(Player player, string key, Creature speaker)
     {
-        if (speaker == null) return;
-
         LocString line = new LocString("monsters", key);
         // {character} / {pronounObject} 由角色自己的本地化键提供
         player.Character.AddDetailsTo(line);

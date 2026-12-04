@@ -29,6 +29,10 @@ public class ParadiseDream : TouhouAncientRelics
 
     public override bool HasUponPickupEffect => true;
 
+    // 多人下不出现
+    public override bool CanAppear(Player? player)
+        => player == null || player.RunState.Players.Count == 1;
+
     /// <summary>每 1 点伤害对应的金币。</summary>
     protected override IEnumerable<DynamicVar> CanonicalVars => [new GoldVar(10)];
 

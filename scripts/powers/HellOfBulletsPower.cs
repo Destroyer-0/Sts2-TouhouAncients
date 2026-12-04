@@ -58,8 +58,7 @@ public class HellOfBulletsPower : TouhouAncientPowerModel
         if (cardPlay.Card.Owner != base.Owner.Player) return;
         if (cardPlay.Card.Type != CardType.Attack) return;
 
-        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NGroundFireVfx.Create(base.Owner,
-            VfxColor.Purple));
+        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NGroundFireVfx.Create(base.Owner, VfxColor.Purple));
         await CardPileCmd.Draw(choiceContext, Amount, base.Owner.Player, fromHandDraw: true);
     }
 
