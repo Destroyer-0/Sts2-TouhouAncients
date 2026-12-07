@@ -28,7 +28,6 @@ public class EstrangedHeart : TouhouAncientRelics
     private const int Threshold = 16;
 
     private int cardsTaken;
-    private bool hitThresholdThisCombat;
 
     [SavedProperty]
     public int TouhouAncients_CardTaken
