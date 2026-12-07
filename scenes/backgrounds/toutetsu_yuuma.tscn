@@ -1,7 +1,23 @@
-[gd_scene load_steps=3 format=3 uid="uid://hj7xn0qgh5c"]
+[gd_scene load_steps=17 format=3 uid="uid://hj7xn0qgh5c"]
 
 [ext_resource type="Script" uid="uid://dmoe8hoqvfai8" path="res://scripts/Background/TouhouAncientBackground.cs" id="1_hdkxc"]
 [ext_resource type="Texture2D" uid="uid://bd2j5sms5xxg1" path="res://images/sprite/map/map_yuuma.jpg" id="2_ia426"]
+[ext_resource type="Texture2D" uid="uid://bbb33rle6tv48" path="res://images/sprite/map/YuumaMap/map_back_000-strip.png" id="3_vrw3t"]
+[ext_resource type="Texture2D" uid="uid://delel3yjknpnm" path="res://images/sprite/map/YuumaMap/map_back_001-strip.png" id="4_pjq0g"]
+[ext_resource type="Texture2D" uid="uid://dkwymju1fkt5b" path="res://images/sprite/map/YuumaMap/map_back_002-strip.png" id="5_6354i"]
+[ext_resource type="Texture2D" uid="uid://1uc4qapnh1nq" path="res://images/sprite/map/YuumaMap/map_back_003-strip.png" id="6_deiww"]
+[ext_resource type="Texture2D" uid="uid://dnq1g44brj5gv" path="res://images/sprite/map/YuumaMap/map_back_004-strip.png" id="7_awxqp"]
+[ext_resource type="Texture2D" uid="uid://c62fl6n8tji3s" path="res://images/sprite/map/YuumaMap/map_back_005-strip.png" id="8_2nab1"]
+[ext_resource type="Texture2D" uid="uid://b1a548qdlge57" path="res://images/sprite/map/YuumaMap/map_back_005_b.png" id="9_kmbcs"]
+[ext_resource type="Texture2D" uid="uid://bf1osvr27srf4" path="res://images/sprite/map/YuumaMap/map_back_005_c.png" id="10_35cwg"]
+[ext_resource type="Script" uid="uid://chdwx8mhnumqu" path="res://scripts/Background/YuumaBackgroundAnimator.cs" id="11_anim"]
+[ext_resource type="Script" uid="uid://tx270m34d2al" path="res://scripts/Background/YuumaBloodHandSpawner.cs" id="12_hands"]
+[ext_resource type="SpriteFrames" uid="uid://cp3rqmekkhiy6" path="res://scenes/backgrounds/yuuma/hand_far.tres" id="13_far"]
+[ext_resource type="SpriteFrames" uid="uid://drgryjf7u87na" path="res://scenes/backgrounds/yuuma/hand_mid.tres" id="14_mid"]
+[ext_resource type="SpriteFrames" uid="uid://71kypr15pl4k" path="res://scenes/backgrounds/yuuma/hand_near.tres" id="15_near"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_gixmv"]
+blend_mode = 1
 
 [node name="YuumaBackground" type="Control"]
 layout_mode = 3
@@ -9,12 +25,212 @@ anchors_preset = 0
 script = ExtResource("1_hdkxc")
 
 [node name="Visual" type="TextureRect" parent="."]
+visible = false
 texture_filter = 1
 layout_mode = 0
-offset_left = -1280.0
-offset_top = -640.0
-offset_right = 1280.0
-offset_bottom = 800.0
+offset_left = -1304.0
+offset_top = -253.0
+offset_right = 1256.0
+offset_bottom = 1187.0
 texture = ExtResource("2_ia426")
 expand_mode = 1
 stretch_mode = 6
+
+[node name="Layers" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 960.0
+offset_bottom = 960.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+
+[node name="Visual2" type="TextureRect" parent="Layers"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -432.0
+offset_right = 300.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("3_vrw3t")
+stretch_mode = 3
+
+[node name="Visual4" type="TextureRect" parent="Layers"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -432.0
+offset_right = 300.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("5_6354i")
+stretch_mode = 3
+
+[node name="Visual5" type="TextureRect" parent="Layers"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -432.0
+offset_right = 300.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("6_deiww")
+stretch_mode = 3
+
+[node name="Visual6" type="TextureRect" parent="Layers"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -432.0
+offset_right = 300.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("7_awxqp")
+stretch_mode = 3
+
+[node name="Visual7" type="TextureRect" parent="Layers"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -207.0
+offset_right = 300.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("8_2nab1")
+stretch_mode = 3
+
+[node name="Visual8" type="TextureRect" parent="Layers"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -176.0
+offset_right = 300.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("9_kmbcs")
+stretch_mode = 3
+
+[node name="Visual9" type="TextureRect" parent="Layers"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -112.0
+offset_right = 300.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("10_35cwg")
+stretch_mode = 3
+
+[node name="Visual3" type="TextureRect" parent="Layers"]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_gixmv")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -431.0
+offset_right = 300.0
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("4_pjq0g")
+stretch_mode = 3
+
+[node name="HandsFar" type="Control" parent="Layers"]
+y_sort_enabled = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="HandsMid" type="Control" parent="Layers"]
+y_sort_enabled = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="HandsNearFallback" type="Control" parent="Layers"]
+y_sort_enabled = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BreathingAnimator" type="Node" parent="."]
+script = ExtResource("11_anim")
+PixelSnap = true
+
+[node name="HandSpawner" type="Node" parent="."]
+script = ExtResource("12_hands")
+FarFrames = ExtResource("13_far")
+FarIntervalRange = Vector2(1.2, 2.6)
+FarMaxActive = 3
+MidFrames = ExtResource("14_mid")
+MidIntervalRange = Vector2(1.8, 3.2)
+NearFrames = ExtResource("15_near")
+NearIntervalRange = Vector2(2.5, 4)
+NearMaxActive = 3
