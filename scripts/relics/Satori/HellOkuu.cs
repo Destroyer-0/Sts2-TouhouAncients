@@ -23,8 +23,6 @@ namespace TouhouAncients.Scripts.relics;
 [Pool(typeof(EventRelicPool))]
 public class HellOkuu : TouhouAncientRelics
 {
-    private bool _endedWithZeroEnergy;
-
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Strength", 1m), new EnergyVar(1)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
