@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Godot;
+using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Context;
@@ -21,6 +22,7 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
+using TouhouAncients.Scripts.Background;
 using TouhouAncients.Scripts.cards;
 using TouhouAncients.Scripts.powers;
 
@@ -190,6 +192,8 @@ public sealed class ToutetsuYuumaMonster : TouhouAncientMonsterBase
         }
         
         await Cmd.Wait(0.5f);
+        // 释放无尽贪妄后，激活背景血池远/中/近三层血手序列帧（传入全场角色用于与玩家及 Boss 脚底 Y-Sort）
+        (NCombatRoom.Instance?.Background?.FindChild("HandSpawner", true, false) as YuumaBloodHandSpawner)?.StartSpawning(base.CombatState.Creatures);
         Anim.TriggerIdleLoop();
     }
 
@@ -208,7 +212,14 @@ public sealed class ToutetsuYuumaMonster : TouhouAncientMonsterBase
         await DamageCmd.Attack(CutHeartDamage)
             .FromMonster(this)
             .WithAttackerFx(null, AttackSfx)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_bloody_impact")
+            .WithHitVfxNode(t =>
+            {
+                if (!t.IsPlayer || t.GetCreatureNode() is not { } node) return null;
+                Node2D vfx = PreloadManager.Cache.GetScene("res://scenes/vfx/yuuma_blood_splash_000.tscn").Instantiate<Node2D>();
+                vfx.TreeEntered += () => vfx.GlobalPosition = node.GetBottomOfHitbox();
+                return vfx;
+            })
             .WithHitCount(CutHeartHits)
             .Execute(null);
         
@@ -267,7 +278,14 @@ public sealed class ToutetsuYuumaMonster : TouhouAncientMonsterBase
         await DamageCmd.Attack(DrinkBloodDamage)
             .FromMonster(this)
             .WithAttackerFx(null, AttackSfx)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_bloody_impact")
+            .WithHitVfxNode(t =>
+            {
+                if (!t.IsPlayer || t.GetCreatureNode() is not { } node) return null;
+                Node2D vfx = PreloadManager.Cache.GetScene("res://scenes/vfx/yuuma_blood_splash_001.tscn").Instantiate<Node2D>();
+                vfx.TreeEntered += () => vfx.GlobalPosition = node.GetBottomOfHitbox();
+                return vfx;
+            })
             .Execute(null);
         // 停到玩家左侧：坐下 → 停顿 → 转身 → 停顿
         Anim.Trigger("sit");
