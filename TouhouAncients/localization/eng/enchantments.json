@@ -39,7 +39,7 @@
     "TOUHOUANCIENTS-YUMEIRO.description": "Costs {Energy:energyIcons()} less. When played, draw [blue]1[/blue] card, replace [purple]Dream Colored[/purple] with a different enchantment.",
 
     "TOUHOUANCIENTS-GREED.description": "Gain [gold]Eternal[/gold] and [gold]Replay[/gold] [blue]{Times}[/blue]. If a card with this enchantment is in your [gold]Hand[/gold], you must play cards with this enchantment first.",
-    "TOUHOUANCIENTS-GREED.title": "Greed",
+    "TOUHOUANCIENTS-GREED.title": "Obsession",
 
     "TOUHOUANCIENTS-BLOOD_POND.description": "Cost and [gold]Stars[/gold] cost become [blue]0[/blue]. Gain [gold]Replay[/gold] [blue]{Times}[/blue].\n[red]At the end of combat, this card will be devoured by Yuuma Toutetsu.[/red]",
     "TOUHOUANCIENTS-BLOOD_POND.title": "Black Water",
