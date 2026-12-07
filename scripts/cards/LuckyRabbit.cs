@@ -52,7 +52,8 @@ public class LuckyRabbit : TouhouAncientCards
         // 随机化所有手牌的耗能
         foreach (var card in player.PlayerCombatState.Hand.Cards)
         {
-            if (card.EnergyCost.Canonical < 0) continue;
+            // X 费牌的 Canonical 也是 0，必须显式排除
+            if (card.EnergyCost.CostsX || card.EnergyCost.Canonical < 0) continue;
             var randomCost = player.RunState.Rng.CombatEnergyCosts.NextInt(4);
             card.EnergyCost.SetThisTurn(randomCost);
         }
@@ -61,7 +62,7 @@ public class LuckyRabbit : TouhouAncientCards
         int zeroCostCount = 0;
         foreach (var card in player.PlayerCombatState.Hand.Cards)
         {
-            if (card.EnergyCost.Canonical < 0) continue;
+            if (card.EnergyCost.CostsX || card.EnergyCost.Canonical < 0) continue;
             if (card.EnergyCost.GetResolved() != 0) continue;
             card.BaseReplayCount++;
             zeroCostCount++;
