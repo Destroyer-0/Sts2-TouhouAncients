@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Godot;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Ascension;
@@ -24,7 +25,7 @@ namespace TouhouAncients.Scripts.monsters;
 
 /// <summary>
 /// 渡里贝子：先古之民挑战 Boss，开局非满血。
-/// 状态机固定循环：信息湍流 → 真伪诳语 → 宇宙冷漠 → 阴谋蜃影。
+/// 状态机：觉醒仪式（一次性）→ 信息湍流 → 真伪诳语 → 宇宙冷漠 → 阴谋蜃影（循环）。
 /// </summary>
 public sealed class WatariNinaMonster : TouhouAncientMonsterBase
 {
@@ -37,6 +38,10 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
     private const int InitialArtifact = 2;
 
     private const int InitialCreativeAi = 1;
+
+    // --- 立绘 ---
+    // 初始 Nina2 由 tscn 指定，觉醒仪式后再换成睁眼立绘
+    private const string AwakenedSprite = "res://images/sprite/nina/渡里ニナ_ジト目.png";
 
     // --- 本地化 ---
     private static readonly LocString _startLine =
@@ -85,22 +90,7 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
             var choiceContext = new ThrowingPlayerChoiceContext();
             await PowerCmd.Apply<AwakenedShellPower>(
                 choiceContext, base.Creature, AwakenedShellHeal, base.Creature, null);
-            CuriosityPower? curiosity = await PowerCmd.Apply<CuriosityPower>(
-                choiceContext, base.Creature, CuriosityStrengthGain, base.Creature, null);
-            curiosity?.Configure(combatState.Players.Count);
-
             await PowerCmd.Apply<ArtifactPower>(choiceContext, base.Creature, InitialArtifact, base.Creature, null);
-
-            await Cmd.Wait(0.75f);
-            TalkCmd.Play(_startLine, base.Creature, VfxColor.White, VfxDuration.VeryLong);
-            await Cmd.Wait(0.75f);
-            // 战斗开始时给所有玩家 1 层创造性 AI
-            foreach (Player player in combatState.Players)
-            {
-                if (player.Creature.IsDead) continue;
-                await PowerCmd.Apply<CreativeAiPower>(
-                    choiceContext, player.Creature, InitialCreativeAi, base.Creature, null);
-            }
         }
         else
         {
@@ -110,6 +100,7 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
+        MoveState awakeningRitual = new("AWAKENING_RITUAL", AwakeningRitualMove, new BuffIntent());
         MoveState informationFlow = new("FRENZIED_INFORMATION_FLOW", InformationFlowMove,
             new MultiAttackIntent(InformationFlowDamage, InformationFlowHits));
         MoveState truthAndLie = new("TRUTH_AND_LIE", TruthAndLieMove,
@@ -119,13 +110,40 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
         MoveState mirageConspiracy = new("MIRAGE_CONSPIRACY", MirageConspiracyMove,
             new SingleAttackIntent(MirageConspiracyDamage), new CardDebuffIntent());
 
+        awakeningRitual.FollowUpState = informationFlow;
         informationFlow.FollowUpState = truthAndLie;
         truthAndLie.FollowUpState = cosmicIndifference;
         cosmicIndifference.FollowUpState = mirageConspiracy;
         mirageConspiracy.FollowUpState = informationFlow;
 
         return new MonsterMoveStateMachine(
-            [informationFlow, truthAndLie, cosmicIndifference, mirageConspiracy], informationFlow);
+            [awakeningRitual, informationFlow, truthAndLie, cosmicIndifference, mirageConspiracy],
+            awakeningRitual);
+    }
+
+    /// <summary>觉醒仪式：给玩家创造性 AI，播开场台词换立绘，最后获得好奇。</summary>
+    private async Task AwakeningRitualMove(IReadOnlyList<Creature> targets)
+    {
+        var choiceContext = new ThrowingPlayerChoiceContext();
+
+        await Cmd.Wait(0.5f);
+        foreach (Creature target in targets.Where(target => !target.IsDead))
+        {
+            if (target.Player == null) continue;
+            await PowerCmd.Apply<CreativeAiPower>(
+                choiceContext, target, InitialCreativeAi, base.Creature, null);
+        }
+
+        await Cmd.Wait(1f);
+        TalkCmd.Play(_startLine, base.Creature, VfxColor.White, VfxDuration.VeryLong);
+
+        SwitchVisual(AwakenedSprite);
+        await Cmd.Wait(1f);
+
+        CuriosityPower? curiosity = await PowerCmd.Apply<CuriosityPower>(
+            choiceContext, base.Creature, CuriosityStrengthGain, base.Creature, null);
+        if (curiosity != null && base.CombatState is { } combatState)
+            curiosity.Configure(combatState.Players.Count);
     }
 
     private async Task InformationFlowMove(IReadOnlyList<Creature> targets)
@@ -202,5 +220,15 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
             await PowerCmd.Apply<ConspiracyMiragePower>(
                 choiceContext, target, 1m, base.Creature, null);
         }
+    }
+
+    /// <summary>静态立绘换图；图鉴预览、节点已销毁时取不到 Sprite2D，静默跳过。</summary>
+    private void SwitchVisual(string path)
+    {
+        if (!IsMutable) return;
+        if (base.Creature.GetCreatureNode()?.Visuals.GetCurrentBody() is not Sprite2D sprite) return;
+
+        Texture2D? texture = ResourceLoader.Load<Texture2D>(path, null, ResourceLoader.CacheMode.Reuse);
+        if (texture != null) sprite.Texture = texture;
     }
 }

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://bjvfayns052fa"]
 
-[ext_resource type="Texture2D" uid="uid://2x0jflpmswwh" path="res://images/sprite/nina/渡里ニナ_ジト目.png" id="1_8tyjo"]
+[ext_resource type="Texture2D" uid="uid://ci30vm16045x7" path="res://images/sprite/nina/Nina2.png" id="1_8tyjo"]
 
 [node name="WatariNinaMonster" type="Node2D"]
 
