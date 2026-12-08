@@ -184,6 +184,11 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
     /// </summary>
     private async Task PlayFantasyNaturePrepAnimation(bool playBanter = false)
     {
+        // 已死（如荆棘反伤）不再补演出，否则会给尸体加翱翔、操作已释放的显示节点
+        if (base.Creature.IsDead)
+        {
+            return;
+        }
 
         _isFantasyNaturePrepAnimating = true;
         NCreature? creatureNode = base.Creature.GetCreatureNode();
@@ -194,12 +199,11 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
         // 升空期间 CenterPos 跟着本体走，特效起点才在头顶
         ReimuVisuals?.StartCenterFollow();
         Anim.Trigger("jump_rise");
-        if (body != null)
+        if (_fantasyNatureLiftOffset is { } lift)
         {
-            var riseTween = CreateBodyMoveTween(body);
-            riseTween.TweenProperty(body, "position", _fantasyNatureLiftOffset.Value, 0.3f)
-                .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
-            await Cmd.Wait(0.35f);
+            // MoveBody 内部对死亡 / 节点失效静默跳过，避免裸 Tween 空引用
+            await MoveBody((b, tween) => tween.TweenProperty(b, "position", lift, 0.3f)
+                .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad), 0.35f);
         }
         if (playBanter)
         {
@@ -224,6 +228,8 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
     internal async Task ForceDreamNatureNext()
     {
         if (_dreamNatureMove == null) return;
+        // 已死（TryTrigger 会先等 0.5s，期间可能被荆棘反伤打死）：不再切意图/播准备演出
+        if (base.Creature.IsDead) return;
 
         // 出招中：等准备演出（飞到天上）播完再切意图，否则头顶意图伤害会提前刷新成梦想天生
         if (IsExecutingMove)
@@ -374,18 +380,17 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
         _isFantasyNaturePrepAnimating = false;
         _fantasyNatureLiftOffset = null;
 
-        NCreature? creatureNode = base.Creature.GetCreatureNode();
-        Node2D? body = creatureNode?.Visuals.GetCurrentBody();
+        // 攻击中被荆棘等反伤打死：死亡演出（die + 风化）已接手，落地/收翱翔/甩符全跳过；
+        // 否则会对尸体调 CreateBodyMoveTween（返回 null）导致空引用、战斗卡死
+        if (base.Creature.IsDead)
+        {
+            return;
+        }
 
         // jump_fall（循环）回到原位
         Anim.Trigger("jump_fall");
-        if (body != null)
-        {
-            var fallTween = CreateBodyMoveTween(body);
-            fallTween.TweenProperty(body, "position", Vector2.Zero, 0.3f)
-                .SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
-            await Cmd.Wait(0.35f);
-        }
+        await MoveBody((b, tween) => tween.TweenProperty(b, "position", Vector2.Zero, 0.3f)
+            .SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad), 0.35f);
 
         // 已落地：CenterPos 回到原位
         ReimuVisuals?.StopCenterFollow();
@@ -749,6 +754,12 @@ public sealed class HakureiReimuMonster : TouhouAncientMonsterBase
     /// </summary>
     private async Task<bool> TryHoldDreamNaturePoseAsync()
     {
+        // 已死：死亡演出已接手，不再收回灵符/切意图
+        if (base.Creature.IsDead)
+        {
+            return false;
+        }
+
         // 出招中登记的意图切换：等准备演出播完再刷新头顶意图伤害
         if (!_pendingDreamNatureNext && !IsDreamNatureNext)
         {
