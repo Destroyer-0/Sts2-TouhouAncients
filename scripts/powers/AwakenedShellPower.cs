@@ -16,6 +16,9 @@ public sealed class AwakenedShellPower : TouhouAncientPowerModel
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
+    // 血量已按人数×幕系数放大，回血不放大等于被稀释
+    public override bool ShouldScaleInMultiplayer => true;
+
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
         IEnumerable<Creature> participants)
     {
