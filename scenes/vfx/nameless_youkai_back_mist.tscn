@@ -1,0 +1,60 @@
+[gd_scene load_steps=12 format=3 uid="uid://cv4l34xtkbb8b"]
+
+[ext_resource type="Shader" uid="uid://byg2djkm1n1kc" path="res://shaders/nameless_youkai_mist.gdshader" id="1_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mist"]
+shader = ExtResource("1_shader")
+shader_parameter/max_alpha = 0.78
+shader_parameter/tint_modulate = Vector4(1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_quad"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_quad"]
+gradient = SubResource("Gradient_quad")
+width = 256
+height = 256
+
+[sub_resource type="Gradient" id="Gradient_seed"]
+colors = PackedColorArray(1, 0, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_seed"]
+gradient = SubResource("Gradient_seed")
+
+[sub_resource type="Gradient" id="Gradient_life"]
+colors = PackedColorArray(0, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_life"]
+gradient = SubResource("Gradient_life")
+
+[sub_resource type="Curve" id="Curve_scale"]
+_data = [Vector2(0, 0.48), 0.0, 0.0, 0, 0, Vector2(0.55, 0.82), 0.0, 0.0, 0, 0, Vector2(1, 0.9102211), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_scale"]
+curve = SubResource("Curve_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mist"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 20.0
+angle_max = 360.0
+spread = 180.0
+angular_velocity_min = -28.0
+angular_velocity_max = 28.0
+gravity = Vector3(0, 0, 0)
+scale_min = 1.5999999
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_scale")
+color_ramp = SubResource("GradientTexture1D_life")
+color_initial_ramp = SubResource("GradientTexture1D_seed")
+
+[node name="NamelessYoukaiBackMist" type="GPUParticles2D"]
+material = SubResource("ShaderMaterial_mist")
+amount = 5
+texture = SubResource("GradientTexture2D_quad")
+lifetime = 1.5
+preprocess = 0.08
+visibility_rect = Rect2(-400, -400, 800, 800)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_mist")
