@@ -25,7 +25,7 @@
   "TOUHOUANCIENTS-THE_EVER_CHANGING_DUO.title": "百変化の相棒",
   "TOUHOUANCIENTS-THREE_SNAKE.description": "本物と偽物の[gold]スネッコアイ[/gold]と[gold]絶対真実のスネッコの眼[/gold]を同時に入手する。",
   "TOUHOUANCIENTS-THREE_SNAKE.title": "三匹の蛇の手品",
-  "TOUHOUANCIENTS-HEALTH_CONSCIOUS.description": "[blue]2[/blue]本の[gold]養生薬湯[/gold]を持って第1層をクリアする。",
+  "TOUHOUANCIENTS-HEALTH_CONSCIOUS.description": "[gold]養生薬湯[/gold]を[blue]1[/blue]本以上持ったままゲームをクリアする。",
   "TOUHOUANCIENTS-HEALTH_CONSCIOUS.title": "健康志向",
   "TOUHOUANCIENTS-ULTRA_LUCKY.description": "[gold]幸運の素兎[/gold]で一度に[blue]4[/blue]枚以上のコスト0カードを得る。",
   "TOUHOUANCIENTS-ULTRA_LUCKY.title": "究極の幸運",
@@ -37,6 +37,14 @@
   "TOUHOUANCIENTS-TOO_MUCH_SATORI.goldTitle": "お姉ちゃんが増殖した！",
   "TOUHOUANCIENTS-TOO_MUCH_SATORI.silverDescription": "一度のランで[gold]古明地さとり[/gold]に[blue]3[/blue]回遭遇する。",
   "TOUHOUANCIENTS-TOO_MUCH_SATORI.silverTitle": "三度目の正直",
+  "TOUHOUANCIENTS-SATORI_KOISHI.goldDescription": "一度のランで[gold]古明地さとり[/gold]に[blue]4[/blue]回、[gold]古明地こいし[/gold]に[blue]2[/blue]回遭遇する。",
+  "TOUHOUANCIENTS-SATORI_KOISHI.goldTitle": "四人のさとりと二つの小石",
   "TOUHOUANCIENTS-MR_ZUN.description": "一度のランで[gold]超ZUNビール[/gold]を[blue]12[/blue]杯飲む。",
-  "TOUHOUANCIENTS-MR_ZUN.title": "ビールさん"
+  "TOUHOUANCIENTS-MR_ZUN.title": "ビールさん",
+  "TOUHOUANCIENTS-MEMORY_PALACE.bronzeDescription": "[gold]『幻想郷縁起』[/gold]を[blue]2[/blue]冊以上所持する。",
+  "TOUHOUANCIENTS-MEMORY_PALACE.bronzeTitle": "複線構造",
+  "TOUHOUANCIENTS-MEMORY_PALACE.silverDescription": "[gold]『幻想郷縁起』[/gold]を[blue]3[/blue]冊以上所持する。",
+  "TOUHOUANCIENTS-MEMORY_PALACE.silverTitle": "三部構成",
+  "TOUHOUANCIENTS-PURE_AND_SPOTLESS.description": "[gold]山札[/gold]、[gold]手札[/gold]、[gold]捨て札[/gold]、[gold]廃棄札[/gold]にある状態異常カードと呪いカード以外のすべてのカードが[purple]純粋[/purple]で[gold]エンチャント[/gold]されている。",
+  "TOUHOUANCIENTS-PURE_AND_SPOTLESS.title": "心の在処"
 }

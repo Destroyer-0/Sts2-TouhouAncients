@@ -25,7 +25,7 @@
   "TOUHOUANCIENTS-THE_EVER_CHANGING_DUO.title": "Ever-Changing Duo",
   "TOUHOUANCIENTS-THREE_SNAKE.description": "Obtain both the real and fake [gold]Snecko Eye[/gold] and [gold]Snecko's True Gaze[/gold].",
   "TOUHOUANCIENTS-THREE_SNAKE.title": "Triple Snecko",
-  "TOUHOUANCIENTS-HEALTH_CONSCIOUS.description": "Clear Act 1 while carrying [blue]2[/blue] [gold]Wellness Tonic[/gold].",
+  "TOUHOUANCIENTS-HEALTH_CONSCIOUS.description": "Finish the game while carrying at least [blue]1[/blue] [gold]Wellness Tonic[/gold].",
   "TOUHOUANCIENTS-HEALTH_CONSCIOUS.title": "Health Conscious",
   "TOUHOUANCIENTS-ULTRA_LUCKY.description": "Get at least [blue]4[/blue] zero-cost cards at once with [gold]Bare White Rabbit of Good Fortune[/gold].",
   "TOUHOUANCIENTS-ULTRA_LUCKY.title": "Ultimate Luck",
@@ -37,6 +37,14 @@
   "TOUHOUANCIENTS-TOO_MUCH_SATORI.goldTitle": "Sister Multiplied!",
   "TOUHOUANCIENTS-TOO_MUCH_SATORI.silverDescription": "Encounter [gold]Satori Komeiji[/gold] [blue]3[/blue] times in a single run.",
   "TOUHOUANCIENTS-TOO_MUCH_SATORI.silverTitle": "Third Eye's the Charm",
+  "TOUHOUANCIENTS-SATORI_KOISHI.goldDescription": "Encounter [gold]Satori Komeiji[/gold] [blue]4[/blue] times and [gold]Koishi Komeiji[/gold] [blue]2[/blue] times in a single run.",
+  "TOUHOUANCIENTS-SATORI_KOISHI.goldTitle": "Four Satoris, Two Stones",
   "TOUHOUANCIENTS-MR_ZUN.description": "Drink [blue]12[/blue] [gold]Super ZUN Beer[/gold] in a single run.",
-  "TOUHOUANCIENTS-MR_ZUN.title": "Mr. Beer"
+  "TOUHOUANCIENTS-MR_ZUN.title": "Mr. Beer",
+  "TOUHOUANCIENTS-MEMORY_PALACE.bronzeDescription": "Hold at least [blue]2[/blue] copies of [gold]Gensokyo Chronicles[/gold].",
+  "TOUHOUANCIENTS-MEMORY_PALACE.bronzeTitle": "Dual Narrative",
+  "TOUHOUANCIENTS-MEMORY_PALACE.silverDescription": "Hold at least [blue]3[/blue] copies of [gold]Gensokyo Chronicles[/gold].",
+  "TOUHOUANCIENTS-MEMORY_PALACE.silverTitle": "Three-Act Structure",
+  "TOUHOUANCIENTS-PURE_AND_SPOTLESS.description": "Every non-Status, non-Curse card in your [gold]Draw Pile[/gold], [gold]Hand[/gold], [gold]Discard Pile[/gold], and [gold]Exhaust Pile[/gold] is [gold]Enchanted[/gold] with [purple]Purity[/purple].",
+  "TOUHOUANCIENTS-PURE_AND_SPOTLESS.title": "Whereabouts of the Heart"
 }

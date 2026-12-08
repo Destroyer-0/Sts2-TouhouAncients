@@ -15,6 +15,7 @@ using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using TouhouAncients.Scripts.powers;
+using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.cards;
 
@@ -53,18 +54,30 @@ public class NamelessYoukai : TouhouAncientCards
     {
     }
 
+    // 跳过默认施法前摇，打出后立刻进入黑雾故障变身
+    protected override bool AutoTriggerAnim => false;
+
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var player = base.Owner;
         if (player.Creature.CombatState == null) return;
 
-        // 从手牌中选择任意张牌
-        var selected = (await CardSelectCmd.FromHand(
-            prefs: new CardSelectorPrefs(base.SelectionScreenPrompt, 0, int.MaxValue),
-            context: choiceContext,
-            player: player,
-            filter: card => card.IsTransformable,
-            source: this)).ToList();
+        // 打出立刻启动扭曲变身，在选牌期间持续循环，选牌结束后延时复原并晕开散雾
+        NNamelessYoukaiMorphVfx? morphVfx = NNamelessYoukaiMorphVfx.Start(player.Creature);
+        List<CardModel> selected;
+        try
+        {
+            selected = (await CardSelectCmd.FromHand(
+                prefs: new CardSelectorPrefs(base.SelectionScreenPrompt, 0, int.MaxValue),
+                context: choiceContext,
+                player: player,
+                filter: card => card.IsTransformable,
+                source: this)).ToList();
+        }
+        finally
+        {
+            morphVfx?.Release();
+        }
 
         // 将每张选中的牌变化为相同稀有度的随机颜色的牌（升级后变化为已升级的牌）
         var rng = player.RunState.Rng.CombatCardGeneration;

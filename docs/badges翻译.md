@@ -107,3 +107,30 @@ jpn 与 eng 保持一致（旧工作流下以英文填充，现改为独立日�
 
 - 「残机」首次出现：英文取 `lives`，日文取东方原生「残機」，见术语表第二十七节。
 - 插入位置：按 zhs 顺序放在 `ENDLESS_STOMACH` 与 `GENSOKYO_TRADITION` 之间，eng/jpn 同步。
+
+---
+
+## 增量更新（2026-12-08，同步缺失 8 键 + 修正 1 键）
+
+`zhs/badges.json` 的 `SATORI_KOISHI` / `MEMORY_PALACE` / `PURE_AND_SPOTLESS` 在 `eng/jpn` 完全缺失，随本次补齐；同时修正与 zhs 已不同步的 `HEALTH_CONSCIOUS.description`。
+
+| 键名 | 中文 | English | 日本語 |
+|------|------|---------|--------|
+| `SATORI_KOISHI.goldTitle` | 四五二石 | `Four Satoris, Two Stones` | 四人のさとりと二つの小石 |
+| `SATORI_KOISHI.goldDescription` | 在一局游戏中遇到[blue]4[/blue]次[gold]古明地觉[/gold]与[blue]2[/blue]次[gold]古明地恋[/gold]。 | `Encounter [gold]Satori Komeiji[/gold] [blue]4[/blue] times and [gold]Koishi Komeiji[/gold] [blue]2[/blue] times in a single run.` | 一度のランで[gold]古明地さとり[/gold]に[blue]4[/blue]回、[gold]古明地こいし[/gold]に[blue]2[/blue]回遭遇する。 |
+| `MEMORY_PALACE.bronzeTitle` | 双线叙事 | `Dual Narrative` | 複線構造 |
+| `MEMORY_PALACE.bronzeDescription` | 持有至少[blue]2[/blue]本[gold]《幻想乡缘起》[/gold]。 | `Hold at least [blue]2[/blue] copies of [gold]Gensokyo Chronicles[/gold].` | [gold]『幻想郷縁起』[/gold]を[blue]2[/blue]冊以上所持する。 |
+| `MEMORY_PALACE.silverTitle` | 三段式结构 | `Three-Act Structure` | 三部構成 |
+| `MEMORY_PALACE.silverDescription` | 持有至少[blue]3[/blue]本[gold]《幻想乡缘起》[/gold]。 | `Hold at least [blue]3[/blue] copies of [gold]Gensokyo Chronicles[/gold].` | [gold]『幻想郷縁起』[/gold]を[blue]3[/blue]冊以上所持する。 |
+| `PURE_AND_SPOTLESS.title` | 心之所在 | `Whereabouts of the Heart` | 心の在処 |
+| `PURE_AND_SPOTLESS.description` | [gold]抽牌堆[/gold]、[gold]手牌[/gold]、[gold]弃牌堆[/gold]与[gold]消耗堆[/gold]中的所有非状态、非诅咒牌都带有[purple]纯粹[/purple][gold]附魔[/gold]。 | `Every non-Status, non-Curse card in your [gold]Draw Pile[/gold], [gold]Hand[/gold], [gold]Discard Pile[/gold], and [gold]Exhaust Pile[/gold] is [gold]Enchanted[/gold] with [purple]Purity[/purple].` | [gold]山札[/gold]、[gold]手札[/gold]、[gold]捨て札[/gold]、[gold]廃棄札[/gold]にある状態異常カードと呪いカード以外のすべてのカードが[purple]純粋[/purple]で[gold]エンチャント[/gold]されている。 |
+| `HEALTH_CONSCIOUS.description`（修改） | 带着至少[blue]1[/blue]份[gold]养生药汤[/gold]完成游戏。 | `Finish the game while carrying at least [blue]1[/blue] [gold]Wellness Tonic[/gold].` | [gold]養生薬湯[/gold]を[blue]1[/blue]本以上持ったままゲームをクリアする。 |
+
+### 说明
+- **`SATORI_KOISHI.goldTitle`「四五二石」**：中文谐音梗——「四五二十」（乘法口诀）→「四五二石」，`石` 取「こいし＝小石」。英文改取 `stones`（Koishi 即「小石」）：`Four Satoris, Two Stones`，数字与双关都能落地。日文无法复现数字梗，改译「四人のさとりと二つの小石」，保留 `小石`（こいし）的双关。
+- **`MEMORY_PALACE` 标题**：「双线叙事 / 三段式结构」是叙事结构术语，英文取 `Dual Narrative` / `Three-Act Structure`（后者的英文对应三幕剧结构），日文取「複線構造 / 三部構成」，两档构成同一套术语系。
+- **`PURE_AND_SPOTLESS.title`「心之所在」**：纯狐主题曲 `Pure Furies ～ 心の在処` 的官方副标题，英文取官方英文译名 `Whereabouts of the Heart`，日文直接用官方日文 `心の在処`。
+- **书名号约定**：英文**不加** `《》` 与斜体（`[i]` 仅用于对话/引言），书名直接写 `[gold]Gensokyo Chronicles[/gold]`；日文用日式书名号 `『』`，先例为 `rest_site_ui.json` 的 `『文々。新聞』`。
+- **`HEALTH_CONSCIOUS.description`**：zhs 已改为「1 份 / 完成游戏」，与代码 `HealthConscious.cs`（`requiresWin: true` + 药水栏仍有 1 瓶）一致，旧 eng/jpn（`Act 1` / 2 瓶）为过时文案，本次改齐。
+- **待办**：`REVENGE_FIRE.title` 的 zhs 已由「复仇之火」改为「仇火无休」，eng/jpn 仍为旧译 `Flames of Revenge` / `復讐の炎`，等用户给出新文案后再改。
+- 插入位置：三组键严格对齐 zhs 顺序（`SATORI_KOISHI` 在 `TOO_MUCH_SATORI` 之后、`MR_ZUN` 之前；`MEMORY_PALACE`、`PURE_AND_SPOTLESS` 在 `MR_ZUN` 之后）。
