@@ -45,22 +45,26 @@ public class PhotoFilm() : TouhouAncientCards(0, CardType.Skill, CardRarity.Even
     public override bool CanBeGeneratedByModifiers => false;
     public override bool CanBeGeneratedInCombat => false;
     public override int MaxUpgradeLevel => 0;
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     public override bool GainsBlock => true;
     public override bool DontUsePortraitBorderAndTitleBanner => HasRealPhoto;
     public override string? Author => HasRealPhoto ? null : "-不死蓬萊-"; 
-    public override string Title => PhotoFilm_IsPerfect
-        ? new LocString("cards", Id.Entry + ".perfectTitle").GetFormattedText()
-        : base.Title;
+    public override string Title
+    {
+        get
+        {
+            string normal = PhotoFilm_IsPerfect ? PublishLoc("perfectTitle").GetFormattedText() : base.Title;
+            if (!PhotoFilm_IsPublished) return normal;
+            string key = PhotoFilm_IsPerfect ? "perfectNewsTitle" : "newsTitle";
+            // eng/jpn 未补键时回退到写真底片标题
+            return LocString.GetIfExists("cards", Id.Entry + "." + key)?.GetFormattedText() ?? normal;
+        }
+    }
 
     /// <summary>图鉴/悬停预览（canonical）或拍不到怪物时回落 PhotoFilm.png，否则用拍立得底图 + 怪物拓印。</summary>
     public override Texture2D? CustomPortrait => PhotoFilmPhoto.Get(this);
 
     public override IEnumerable<string> AllPortraitPaths => [PortraitPath, PhotoFilmPhoto.BasePath];
-
-    protected override CardLocation GetResultLocationForCardPlay() =>
-        PhotoFilm_RemainingCount <= 1
-            ? new CardLocation(Owner, PileType.Exhaust, CardPilePosition.Bottom)
-            : base.GetResultLocationForCardPlay();
 
     [SavedProperty]
     public int PhotoFilm_RemainingCount
@@ -138,14 +142,14 @@ public class PhotoFilm() : TouhouAncientCards(0, CardType.Skill, CardRarity.Even
     /// <summary>拍到过怪物才算真照片。不能用 IsCanonical：图鉴/衍生预览里的模型是可变克隆，那里 IsCanonical 为 false。</summary>
     internal bool HasRealPhoto => _monsterEntry.Length > 0;
 
-    /// <summary>登报可得的金币：拍摄效果 ×10，完美底片 ×20。</summary>
-    internal int PublishGold => PhotoFilm_Value * (PhotoFilm_IsPerfect ? 20 : 10);
+    /// <summary>登报可得的金币：拍摄效果 ×10。</summary>
+    internal int PublishGold => PhotoFilm_Value *  10;
 
     /// <summary>只在真底片上给登报提示，否则图鉴/衍生预览会显示 0 金币。</summary>
     protected override IEnumerable<IHoverTip> ExtraHoverTips => PhotoFilm_IsPublished
         ? [new HoverTip(PublishLoc("publishedTitle"), PublishedTipLoc())]
         : HasRealPhoto
-            ? [new HoverTip(PublishGoldLoc())]
+            ? [new HoverTip(PublishGoldLoc()), new HoverTip(PublishPhotoOption.Loc("name"), PublishPhotoOption.Loc("description"))]
             : [];
 
     /// <summary>牌组里有底片就能登报，不必留着相机（没有相机时选项不闪）。</summary>
@@ -181,8 +185,8 @@ public class PhotoFilm() : TouhouAncientCards(0, CardType.Skill, CardRarity.Even
     protected override void AddExtraArgsToDescription(LocString description)
     {
         description.Add("ShowValue", HasRealPhoto);
-        description.Add("IfPerfect", PhotoFilm_IsPerfect);
         description.Add("Published", PhotoFilm_IsPublished);
+        description.Add("IfPerfect", PhotoFilm_IsPerfect);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -192,8 +196,9 @@ public class PhotoFilm() : TouhouAncientCards(0, CardType.Skill, CardRarity.Even
         await CreatureCmd.TriggerAnim(base.Owner.Creature, "Attack", base.Owner.Character.AttackAnimDelay);
 
         var original = DeckVersion as PhotoFilm;
-        // 从消耗堆取回的底片次数已是 0，仍要结算效果，只跳过递减
-        if (PhotoFilm_RemainingCount > 0)
+        bool published = PhotoFilm_IsPublished || original?.PhotoFilm_IsPublished == true;
+        // 登报后不再递减（也不再从牌组移除）；从消耗堆取回的底片次数已是 0，仍要结算效果
+        if (!published && PhotoFilm_RemainingCount > 0)
         {
             PhotoFilm_RemainingCount = Math.Max(0, (original?.PhotoFilm_RemainingCount ?? PhotoFilm_RemainingCount) - 1);
             if (original?.Pile?.Type == PileType.Deck)
@@ -203,8 +208,7 @@ public class PhotoFilm() : TouhouAncientCards(0, CardType.Skill, CardRarity.Even
         await CreatureCmd.Damage(choiceContext, cardPlay.Target, DynamicVars.Damage, (CardModel)this, cardPlay);
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
 
-        if (PhotoFilm_RemainingCount > 0) return;
-        ExhaustOnNextPlay = true;
+        if (published || PhotoFilm_RemainingCount > 0) return;
         if (original?.Pile?.Type == PileType.Deck)
             await CardPileCmd.RemoveFromDeck(original, showPreview: false);
     }
