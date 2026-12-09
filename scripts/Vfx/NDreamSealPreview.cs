@@ -24,7 +24,7 @@ public partial class NDreamSealPreview : Node2D
     private Marker2D? _target;
     private Texture2D? _orbTexture;
     private Label? _hint;
-    private NReimuOrbBarrageVfx? _current;
+    private NReimuOrbBarrageVfxPreview? _current;
     private bool _paused;
 
     public override void _Ready()
@@ -71,7 +71,7 @@ public partial class NDreamSealPreview : Node2D
             return;
         }
 
-        NReimuOrbBarrageVfx? vfx = NReimuOrbBarrageVfx.Create(
+        NReimuOrbBarrageVfxPreview? vfx = NReimuOrbBarrageVfxPreview.Create(
             _caster.GlobalPosition, _target.GlobalPosition,
             SpreadX, SpreadY, CurveAmplitude, StaggerSeconds, OrbitSeconds);
         if (vfx == null)
@@ -86,7 +86,7 @@ public partial class NDreamSealPreview : Node2D
         TaskHelper.RunSafely(PlayAndLoopAsync(vfx));
     }
 
-    private async Task PlayAndLoopAsync(NReimuOrbBarrageVfx vfx)
+    private async Task PlayAndLoopAsync(NReimuOrbBarrageVfxPreview vfx)
     {
         try
         {

@@ -30,8 +30,8 @@ public partial class NReimuOrbBarrageVfx : Node2D
     /// <summary>纵向压扁系数，让六边形看起来是斜躺的环。</summary>
     private const float OrbitSquash = 1f;
 
-    private const float GrowSeconds = 0.4f;
-    private const float SpinSeconds = 1.25f;
+    protected const float GrowSeconds = 0.4f;
+    protected const float SpinSeconds = 1.25f;
     private const float FlySeconds = 0.25f;
     private const float SpinSpeedDegrees = 220f;
 
@@ -107,11 +107,7 @@ public partial class NReimuOrbBarrageVfx : Node2D
     /// <summary>光球开始齐射（发射瞬间）的回调，供施术者切施法姿态。</summary>
     public Action? VolleyStarting { get; set; }
 
-    /// <summary>每颗光球落点爆炸的回调（全局坐标），供战斗外预览播放爆炸。</summary>
-    public Action<Vector2>? OrbImpacted { get; set; }
-
-    /// <summary>暂停推进（仅有预览用）；暂停期间两个阶段只等帧不前进。</summary>
-    public bool Paused { get; set; }
+    protected virtual bool IsPlaybackPaused => false;
 
     /// <summary>
     /// 创建光球轰炸特效，起点为施术者、终点为受击目标位置。
@@ -133,14 +129,26 @@ public partial class NReimuOrbBarrageVfx : Node2D
 
         NReimuOrbBarrageVfx vfx = PreloadManager.Cache.GetScene(ScenePath)
             .Instantiate<NReimuOrbBarrageVfx>(PackedScene.GenEditState.Disabled);
-        vfx._source = source;
-        vfx._target = target;
-        vfx._spreadX = spreadX;
-        vfx._spreadY = spreadY;
-        vfx._curveAmplitude = curveAmplitude;
-        vfx._staggerSeconds = staggerSeconds;
-        vfx._orbitSeconds = Mathf.Max(0f, orbitSeconds);
+        vfx.Initialize(source, target, spreadX, spreadY, curveAmplitude, staggerSeconds, orbitSeconds);
         return vfx;
+    }
+
+    protected void Initialize(
+        Vector2 source,
+        Vector2 target,
+        float spreadX,
+        float spreadY,
+        float curveAmplitude,
+        float staggerSeconds,
+        float orbitSeconds)
+    {
+        _source = source;
+        _target = target;
+        _spreadX = spreadX;
+        _spreadY = spreadY;
+        _curveAmplitude = curveAmplitude;
+        _staggerSeconds = staggerSeconds;
+        _orbitSeconds = Mathf.Max(0f, orbitSeconds);
     }
 
     /// <summary>等待第 index 颗光球落地；索引越界时立即完成。</summary>
@@ -239,7 +247,7 @@ public partial class NReimuOrbBarrageVfx : Node2D
         while (elapsed < total && !token.IsCancellationRequested)
         {
             float delta = await this.AwaitProcessFrame();
-            if (Paused)
+            if (IsPlaybackPaused)
             {
                 continue;
             }
@@ -283,7 +291,7 @@ public partial class NReimuOrbBarrageVfx : Node2D
         while (elapsed < total && !token.IsCancellationRequested)
         {
             float delta = await this.AwaitProcessFrame();
-            if (Paused)
+            if (IsPlaybackPaused)
             {
                 continue;
             }
@@ -355,7 +363,7 @@ public partial class NReimuOrbBarrageVfx : Node2D
     /// <summary>命中后：光球停住并与拖尾同步淡出，拖尾尾端逐帧前推，追上头部即消失。</summary>
     public override void _Process(double doubleDelta)
     {
-        if (Paused || _orbs.Count == 0)
+        if (IsPlaybackPaused || _orbs.Count == 0)
         {
             return;
         }
@@ -424,13 +432,17 @@ public partial class NReimuOrbBarrageVfx : Node2D
             return;
         }
 
-        OrbImpacted?.Invoke(globalPosition);
+        OnOrbExploded(globalPosition);
 
         NCombatRoom? room = NCombatRoom.Instance;
         if (room?.CombatVfxContainer != null)
         {
             VfxCmd.PlayVfx(globalPosition, "vfx/vfx_fire_burst", room.CombatVfxContainer);
         }
+    }
+
+    protected virtual void OnOrbExploded(Vector2 globalPosition)
+    {
     }
 
     /// <summary>放行所有等待方；没来得及命中的球直接标记完成，避免渐隐等待卡死。</summary>

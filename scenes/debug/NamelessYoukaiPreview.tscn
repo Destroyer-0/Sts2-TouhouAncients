@@ -14,12 +14,11 @@ color = Color(0.06, 0.06, 0.1, 1)
 [node name="Hint" type="Label" parent="."]
 offset_left = 40.0
 offset_top = 24.0
-offset_right = 1520.0
-offset_bottom = 130.0
+offset_right = 1760.0
+offset_bottom = 150.0
 mouse_filter = 2
 theme_override_font_sizes/font_size = 24
-text = "未名妖魔 变身特效预览（自动循环，以本地角色立绘替代战斗内随机角色）
-空格 / R 重播　P 暂停定格　B 切换深/浅背景"
+text = "未名妖魔 变身与 UFO 发光预览"
 
 [node name="FloorLine" type="ColorRect" parent="."]
 offset_left = 360.0
@@ -29,10 +28,12 @@ offset_bottom = 724.0
 mouse_filter = 2
 color = Color(0.35, 0.35, 0.45, 0.35)
 
-[node name="PlayerRoot" type="Node2D" parent="."]
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="PlayerRoot" type="Node2D" parent="Stage"]
 position = Vector2(960, 720)
 
-[node name="MockHealthBar" type="ColorRect" parent="PlayerRoot"]
+[node name="MockHealthBar" type="ColorRect" parent="Stage/PlayerRoot"]
 z_index = 10
 offset_left = -100.0
 offset_top = 18.0
@@ -41,7 +42,7 @@ offset_bottom = 36.0
 mouse_filter = 2
 color = Color(0.76, 0.18, 0.22, 0.9)
 
-[node name="PlayerLabel" type="Label" parent="PlayerRoot"]
+[node name="PlayerLabel" type="Label" parent="Stage/PlayerRoot"]
 z_index = 10
 offset_left = -80.0
 offset_top = 44.0
