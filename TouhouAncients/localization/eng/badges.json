@@ -46,5 +46,7 @@
   "TOUHOUANCIENTS-MEMORY_PALACE.silverDescription": "Hold at least [blue]3[/blue] copies of [gold]Gensokyo Chronicles[/gold].",
   "TOUHOUANCIENTS-MEMORY_PALACE.silverTitle": "Three-Act Structure",
   "TOUHOUANCIENTS-PURE_AND_SPOTLESS.description": "Every non-Status, non-Curse card in your [gold]Draw Pile[/gold], [gold]Hand[/gold], [gold]Discard Pile[/gold], and [gold]Exhaust Pile[/gold] is [gold]Enchanted[/gold] with [purple]Purity[/purple].",
-  "TOUHOUANCIENTS-PURE_AND_SPOTLESS.title": "Whereabouts of the Heart"
+  "TOUHOUANCIENTS-PURE_AND_SPOTLESS.title": "Whereabouts of the Heart",
+  "TOUHOUANCIENTS-WAR_CORRESPONDENT.description": "Hold at least [blue]3[/blue] copies of [gold]Perfect Photo Film[/gold] in your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-WAR_CORRESPONDENT.title": "War Correspondent"
 }

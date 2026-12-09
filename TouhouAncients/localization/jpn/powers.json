@@ -4,8 +4,8 @@
   "TOUHOUANCIENTS-VIGOR_ON_BLOCK_POWER.smartDescription": "このターン、[gold]ブロック[/gold]で防いだアタックダメージの[blue]{Amount}%[/blue]に等しい[gold]活力[/gold]を得る。",
 
   "TOUHOUANCIENTS-KEYSTONE_POWER.title": "要石",
-  "TOUHOUANCIENTS-KEYSTONE_POWER.description": "スキルを使用するたび、要石を突き立てる。アタックを使用するたび、要石を引き抜き、敵全体にダメージを与える。",
-  "TOUHOUANCIENTS-KEYSTONE_POWER.smartDescription": "スキルを使用するたび、要石を突き立てる。アタックを使用するたび、要石を引き抜き、敵全体に[blue]{Amount}[/blue]ダメージを与える。",
+  "TOUHOUANCIENTS-KEYSTONE_POWER.description": "[orange]スキル[/orange]を使用するたび、要石を突き立てる。[orange]アタック[/orange]を使用するたび、要石を引き抜き、敵全体にダメージを与える。",
+  "TOUHOUANCIENTS-KEYSTONE_POWER.smartDescription": "[orange]スキル[/orange]を使用するたび、要石を突き立てる。[orange]アタック[/orange]を使用するたび、要石を引き抜き、敵全体に[blue]{Amount}[/blue]ダメージを与える。",
 
   "TOUHOUANCIENTS-MAGIC_WALLET_POWER.title": "魔力暴走",
   "TOUHOUANCIENTS-MAGIC_WALLET_POWER.description": "次にプレイするカードのコストは[blue]0[/blue]{Energy:energyIcons()}。",

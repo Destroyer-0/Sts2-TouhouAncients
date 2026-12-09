@@ -4,8 +4,8 @@
   "TOUHOUANCIENTS-VIGOR_ON_BLOCK_POWER.smartDescription": "This turn, gain [gold]Vigor[/gold] equal to [blue]{Amount}%[/blue] of Attack damage prevented by [gold]Block[/gold].",
 
   "TOUHOUANCIENTS-KEYSTONE_POWER.title": "Keystone",
-  "TOUHOUANCIENTS-KEYSTONE_POWER.description": "Whenever you play a Skill, plant the Keystone. Whenever you play an Attack, pull it out and deal damage to ALL enemies.",
-  "TOUHOUANCIENTS-KEYSTONE_POWER.smartDescription": "Whenever you play a Skill, plant the Keystone. Whenever you play an Attack, pull it out and deal [blue]{Amount}[/blue] damage to ALL enemies.",
+  "TOUHOUANCIENTS-KEYSTONE_POWER.description": "Whenever you play a [orange]Skill[/orange], plant the Keystone. Whenever you play an [orange]Attack[/orange], pull it out and deal damage to ALL enemies.",
+  "TOUHOUANCIENTS-KEYSTONE_POWER.smartDescription": "Whenever you play a [orange]Skill[/orange], plant the Keystone. Whenever you play an [orange]Attack[/orange], pull it out and deal [blue]{Amount}[/blue] damage to ALL enemies.",
 
   "TOUHOUANCIENTS-MAGIC_WALLET_POWER.title": "Arcane Overload",
   "TOUHOUANCIENTS-MAGIC_WALLET_POWER.description": "The next card you play cost 0 {Energy:energyIcons()}.",

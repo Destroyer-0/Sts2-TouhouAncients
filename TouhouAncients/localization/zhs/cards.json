@@ -7,7 +7,9 @@
     
     "TOUHOUANCIENTS-PHOTO_FILM.title": "写真底片",
     "TOUHOUANCIENTS-PHOTO_FILM.perfectTitle": "完美的写真底片",
-    "TOUHOUANCIENTS-PHOTO_FILM.description": "{ShowValue:获得{Block:diff()}点[gold]格挡[/gold]。\n目标失去{Damage:diff()}点生命。\n|获得等同于拍摄效果点[gold]格挡[/gold]。\n目标失去等同于拍摄效果点生命。\n}打出[blue]{RemainingCount}[/blue]次后，[gold]消耗[/gold]并从你的[gold]牌组[/gold]中移除。{IfPerfect:\n[jitter]这下可会有大新闻了！！[/jitter]|}{Published:\n[orange]已登报[/orange]|}",
+    "TOUHOUANCIENTS-PHOTO_FILM.newsTitle": "新闻特刊",
+    "TOUHOUANCIENTS-PHOTO_FILM.perfectNewsTitle": "完美的新闻特刊",
+    "TOUHOUANCIENTS-PHOTO_FILM.description": "{ShowValue:获得{Block:diff()}点[gold]格挡[/gold]。\n目标失去{Damage:diff()}点生命。|获得等同于拍摄效果点[gold]格挡[/gold]。\n目标失去等同于拍摄效果点生命。}{Published:|\n打出[blue]{RemainingCount}[/blue]次后，从你的[gold]牌组[/gold]中移除。}{IfPerfect:{Published:\n[jitter][orange]关注大新闻尽在本刊！[/orange][/jitter]|\n[jitter][orange]这下可会有大新闻了！！[/orange][/jitter]}|}",
     "TOUHOUANCIENTS-PHOTO_FILM.publishGoldTip": "在休息处[orange]登报[/orange]可获得[blue]{Gold}[/blue][gold]金币[/gold]。",
     "TOUHOUANCIENTS-PHOTO_FILM.publishedTitle": "已登报",
     "TOUHOUANCIENTS-PHOTO_FILM.publishedTip": "[orange]{MonsterName}[/orange]的恶行已经[jitter]暴露无遗[/jitter]！\n[right]——《文文。新闻》[/right]",

@@ -46,5 +46,7 @@
   "TOUHOUANCIENTS-MEMORY_PALACE.silverDescription": "持有至少[blue]3[/blue]本[gold]《幻想乡缘起》[/gold]。",
   "TOUHOUANCIENTS-MEMORY_PALACE.silverTitle": "三段式结构",
   "TOUHOUANCIENTS-PURE_AND_SPOTLESS.description": "[gold]抽牌堆[/gold]、[gold]手牌[/gold]、[gold]弃牌堆[/gold]与[gold]消耗堆[/gold]中的所有非状态、非诅咒牌都带有[purple]纯粹[/purple][gold]附魔[/gold]。",
-  "TOUHOUANCIENTS-PURE_AND_SPOTLESS.title": "心之所在"
+  "TOUHOUANCIENTS-PURE_AND_SPOTLESS.title": "心之所在",
+  "TOUHOUANCIENTS-WAR_CORRESPONDENT.description": "牌组中持有至少[blue]3[/blue]张[gold]完美的写真底片[/gold]。",
+  "TOUHOUANCIENTS-WAR_CORRESPONDENT.title": "战地记者"
 }
