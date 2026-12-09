@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Godot;
+using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Extensions;
@@ -50,6 +51,7 @@ public partial class NNamelessYoukaiMorphVfx : Node2D
 
     private Node2D? _hostVisual;
     private bool _hostHidden;
+    private bool _restoredNotified;
     private bool _released;
     private bool _cancelled;
 
@@ -65,8 +67,14 @@ public partial class NNamelessYoukaiMorphVfx : Node2D
     /// <summary>演出完成（含收尾晕开）后触发。</summary>
     public Task Finished => _finished.Task;
 
-    /// <summary>预览场景用暂停开关。</summary>
-    public bool Paused { get; set; }
+    /// <summary>切回玩家本体时触发（仅一次），参数为残留黑雾预计消散秒数。</summary>
+    public event Action<float>? HostVisualRestored;
+
+    protected virtual bool IsPlaybackPaused => false;
+
+    protected CanvasGroup MorphGroup => _morphGroup;
+
+    protected const string MorphNodeName = NodeName;
 
     /// <summary>在战斗内对指定玩家生物立刻启动持续变身演出，待选牌结束后调用 <see cref="Release"/>。</summary>
     public static NNamelessYoukaiMorphVfx? Start(Creature creature)
@@ -127,26 +135,6 @@ public partial class NNamelessYoukaiMorphVfx : Node2D
         return vfx;
     }
 
-    /// <summary>供独立预览场景复用同一套持续变身与收尾晕开逻辑。</summary>
-    public static NNamelessYoukaiMorphVfx CreateForPreview(
-        Node2D hostVisual,
-        Node2D? hostClone,
-        IReadOnlyList<Node2D> disguiseVisuals,
-        Vector2 centerOffset,
-        Vector2 visualSize,
-        float scaleFactor = 1f)
-    {
-        float clampedScale = Mathf.Max(scaleFactor, 0.1f);
-        var vfx = new NNamelessYoukaiMorphVfx
-        {
-            Name = NodeName,
-            Position = Vector2.Zero,
-        };
-        vfx.SetupLayers(hostVisual, centerOffset, visualSize, clampedScale, clampedScale, hostVisual.Modulate);
-        vfx.Ready += () => TaskHelper.RunSafely(vfx.RunPreparedSequenceAsync(hostClone, disguiseVisuals));
-        return vfx;
-    }
-
     /// <summary>通知选牌已结束：短暂延续变身后切回玩家本体并将背后黑雾向外晕开。</summary>
     public void Release()
     {
@@ -173,7 +161,7 @@ public partial class NNamelessYoukaiMorphVfx : Node2D
         }
     }
 
-    private void SetupLayers(
+    protected void SetupLayers(
         Node2D hostVisual,
         Vector2 centerOffset,
         Vector2 visualSize,
@@ -203,7 +191,9 @@ public partial class NNamelessYoukaiMorphVfx : Node2D
             Visible = false,
             ZIndex = 0,
         };
-        Shader? morphShader = ResourceLoader.Load<Shader>(MorphShaderPath);
+        Shader? morphShader = ResourceLoader.Exists(MorphShaderPath)
+            ? PreloadManager.Cache.GetAsset<Shader>(MorphShaderPath)
+            : null;
         if (morphShader != null)
         {
             _morphMaterial = new ShaderMaterial { Shader = morphShader };
@@ -220,8 +210,9 @@ public partial class NNamelessYoukaiMorphVfx : Node2D
         Vector2 visualSize,
         Color visualModulate)
     {
-        PackedScene? scene = ResourceLoader.Load<PackedScene>(BackMistScenePath);
-        if (scene?.Instantiate() is not GpuParticles2D particles) return null;
+        if (!ResourceLoader.Exists(BackMistScenePath)) return null;
+        PackedScene scene = PreloadManager.Cache.GetScene(BackMistScenePath);
+        if (scene.Instantiate(PackedScene.GenEditState.Disabled) is not GpuParticles2D particles) return null;
 
         float refSide = Mathf.Max(Mathf.Max(visualSize.X, visualSize.Y), 40f);
         float scaleRatio = refSide / ReferenceVisualHeight;
@@ -276,50 +267,21 @@ public partial class NNamelessYoukaiMorphVfx : Node2D
         }
         finally
         {
-            RestoreHostVisual();
-            _finished.TrySetResult();
-            if (GodotObject.IsInstanceValid(this))
-            {
-                QueueFree();
-            }
+            FinishAndCleanup();
         }
     }
 
-    private async Task RunPreparedSequenceAsync(Node2D? hostClone, IReadOnlyList<Node2D> disguises)
+    protected void FinishAndCleanup()
     {
-        try
+        RestoreHostVisual();
+        _finished.TrySetResult();
+        if (GodotObject.IsInstanceValid(this))
         {
-            if (hostClone != null)
-            {
-                hostClone.Visible = false;
-                _morphGroup.AddChild(hostClone);
-            }
-
-            foreach (Node2D vis in disguises)
-            {
-                vis.Visible = false;
-                _morphGroup.AddChild(vis);
-            }
-
-            if (disguises.Count == 0)
-            {
-                return;
-            }
-
-            await PlayTimelineAsync(hostClone, disguises);
-        }
-        finally
-        {
-            RestoreHostVisual();
-            _finished.TrySetResult();
-            if (GodotObject.IsInstanceValid(this))
-            {
-                QueueFree();
-            }
+            QueueFree();
         }
     }
 
-    private async Task PlayTimelineAsync(Node2D? hostClone, IReadOnlyList<Node2D> disguises)
+    protected async Task PlayTimelineAsync(Node2D? hostClone, IReadOnlyList<Node2D> disguises)
     {
         if (!IsAlive()) return;
 
@@ -428,8 +390,8 @@ public partial class NNamelessYoukaiMorphVfx : Node2D
             await ToSignal(tree, SceneTree.SignalName.ProcessFrame);
             if (!IsAlive()) return;
 
-            if (_backMistParticles != null) _backMistParticles.SpeedScale = Paused ? 0f : 1f;
-            if (Paused) continue;
+            if (_backMistParticles != null) _backMistParticles.SpeedScale = IsPlaybackPaused ? 0f : 1f;
+            if (IsPlaybackPaused) continue;
 
             float dt = (float)GetProcessDeltaTime();
             elapsed += dt;
@@ -510,6 +472,13 @@ public partial class NNamelessYoukaiMorphVfx : Node2D
         }
 
         _hostHidden = false;
+        if (!_restoredNotified)
+        {
+            _restoredNotified = true;
+            float lifetime = _backMistParticles != null ? (float)_backMistParticles.Lifetime : DefaultBackMistLifetime;
+            float tailSeconds = _cancelled ? 0.25f : Mathf.Max(0f, lifetime - ReturnSeconds);
+            HostVisualRestored?.Invoke(tailSeconds);
+        }
     }
 
     private bool IsAlive() => !_cancelled && GodotObject.IsInstanceValid(this) && IsInsideTree();

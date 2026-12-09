@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Godot;
@@ -7,12 +6,14 @@ using MegaCrit.Sts2.Core.Helpers;
 namespace TouhouAncients.Scripts.Vfx;
 
 /// <summary>
-/// 未名妖魔变身特效预览：在 Godot 编辑器里 F6 运行即可循环查看黑雾与故障切片变身效果。
+/// 未名妖魔变身与 UFO 发光特效预览：在 Godot 编辑器里 F6 运行即可循环查看效果。
 /// </summary>
 public partial class NNamelessYoukaiPreview : Node2D
 {
     private const float TargetHeight = 270f;
-    private const string HintBaseText = "未名妖魔 变身特效预览（模拟选牌持续变身 → 选牌结束延时复原并晕开）\n空格 / R 重播　E 模拟选牌结束　P 暂停定格　B 切换深/浅背景　↑ / ↓ 调整角色缩放";
+    private const string HintBaseText =
+        "未名妖魔 变身与 UFO 发光预览（模拟选牌持续变身与发光 → 复原本体时同步按黑雾尾段淡出）\n" +
+        "空格 / R 重播　E 模拟选牌结束　1 红 / 2 蓝 / 3 绿　C 切换飞碟　U 开关飞碟　P 暂停　B 切背景　↑ / ↓ 缩放";
 
     private sealed record PreviewVisualSpec(string Path, int FrameCount, int FrameWidth, int FrameHeight, float Fps);
 
@@ -31,25 +32,43 @@ public partial class NNamelessYoukaiPreview : Node2D
     [Export] public float HoldSeconds { get; set; } = 1.2f;
     [Export] public float LoopDelaySeconds { get; set; } = 0.85f;
     [Export] public float PreviewScale { get; set; } = 1f;
+    [Export] public bool ShowUfoPet { get; set; } = true;
 
     private ColorRect? _background;
     private Label? _hint;
+    private Node2D? _stage;
     private Node2D? _playerRoot;
     private Node2D? _hostVisual;
-    private NNamelessYoukaiMorphVfx? _current;
+    private UfoPetVisualsPreview? _ufoVisuals;
+    private NNamelessYoukaiMorphVfxPreview? _current;
+
+    private int _skinIndex;
     private bool _paused;
     private bool _lightBg;
     private int _playGeneration;
+
+    private string CurrentSkin => UfoPetVisuals.SkinOptions[_skinIndex];
 
     public override void _Ready()
     {
         _background = GetNode<ColorRect>("Background");
         _hint = GetNode<Label>("Hint");
-        _playerRoot = GetNode<Node2D>("PlayerRoot");
+        _stage = GetNode<Node2D>("Stage");
+        _playerRoot = GetNode<Node2D>("Stage/PlayerRoot");
         _hostVisual = BuildVisualNode(HostSpec, PreviewScale);
         if (_hostVisual != null)
         {
             _playerRoot.AddChild(_hostVisual);
+        }
+
+        if (UfoPetVisualsPreview.CreateFromScene() is { } ufo)
+        {
+            _ufoVisuals = ufo;
+            // 与 PlayerRoot 同属 Stage 子节点，环绕前后遮挡不会越过背景层
+            _stage.AddChild(ufo);
+            ufo.SetSkin(CurrentSkin);
+            ufo.Visible = ShowUfoPet;
+            UpdateUfoOrbit();
         }
 
         UpdateHintText();
@@ -64,18 +83,38 @@ public partial class NNamelessYoukaiPreview : Node2D
         {
             case Key.Space or Key.R:
                 _paused = false;
+                ApplyPausedState();
                 UpdateHintText();
                 StartPlay();
                 break;
             case Key.E:
                 _current?.Release();
                 break;
+            case Key.Key1:
+                SelectSkin(0);
+                break;
+            case Key.Key2:
+                SelectSkin(1);
+                break;
+            case Key.Key3:
+                SelectSkin(2);
+                break;
+            case Key.C:
+                SelectSkin((_skinIndex + 1) % UfoPetVisuals.SkinOptions.Length);
+                break;
+            case Key.U:
+                ShowUfoPet = !ShowUfoPet;
+                if (_ufoVisuals != null && GodotObject.IsInstanceValid(_ufoVisuals))
+                {
+                    _ufoVisuals.Visible = ShowUfoPet;
+                    if (!ShowUfoPet) _ufoVisuals.StopGlowImmediate();
+                }
+                UpdateHintText();
+                StartPlay();
+                break;
             case Key.P:
                 _paused = !_paused;
-                if (_current != null && GodotObject.IsInstanceValid(_current))
-                {
-                    _current.Paused = _paused;
-                }
+                ApplyPausedState();
                 UpdateHintText();
                 break;
             case Key.B:
@@ -97,6 +136,47 @@ public partial class NNamelessYoukaiPreview : Node2D
         }
     }
 
+    private void SelectSkin(int index)
+    {
+        _skinIndex = Mathf.PosMod(index, UfoPetVisuals.SkinOptions.Length);
+        ShowUfoPet = true;
+        if (_ufoVisuals != null && GodotObject.IsInstanceValid(_ufoVisuals))
+        {
+            _ufoVisuals.Visible = true;
+            _ufoVisuals.SetSkin(CurrentSkin);
+        }
+        _paused = false;
+        ApplyPausedState();
+        UpdateHintText();
+        StartPlay();
+    }
+
+    private void ApplyPausedState()
+    {
+        if (_current != null && GodotObject.IsInstanceValid(_current))
+        {
+            _current.Paused = _paused;
+        }
+        if (_ufoVisuals != null && GodotObject.IsInstanceValid(_ufoVisuals))
+        {
+            _ufoVisuals.Paused = _paused;
+        }
+    }
+
+    private void UpdateUfoOrbit()
+    {
+        if (_playerRoot == null || _ufoVisuals == null || !GodotObject.IsInstanceValid(_ufoVisuals))
+        {
+            return;
+        }
+
+        float scaledHeight = TargetHeight * PreviewScale;
+        _ufoVisuals.ConfigurePreviewOrbit(
+            _playerRoot,
+            new Vector2(0f, -scaledHeight * 0.5f),
+            radiusX: Mathf.Max(115f, 130f * PreviewScale));
+    }
+
     private void AdjustPreviewScale(float delta)
     {
         PreviewScale = Mathf.Clamp(PreviewScale + delta, 0.5f, 2.0f);
@@ -110,6 +190,7 @@ public partial class NNamelessYoukaiPreview : Node2D
             }
         }
 
+        UpdateUfoOrbit();
         UpdateHintText();
         StartPlay();
     }
@@ -130,7 +211,7 @@ public partial class NNamelessYoukaiPreview : Node2D
         if (disguises.Count == 0) return;
 
         float scaledHeight = TargetHeight * PreviewScale;
-        var vfx = NNamelessYoukaiMorphVfx.CreateForPreview(
+        var vfx = NNamelessYoukaiMorphVfxPreview.Create(
             hostVisual: _hostVisual,
             hostClone: hostClone,
             disguiseVisuals: disguises,
@@ -141,6 +222,24 @@ public partial class NNamelessYoukaiPreview : Node2D
         _current = vfx;
         _playerRoot.AddChild(vfx);
         _playerRoot.MoveChild(vfx, 0);
+
+        if (_ufoVisuals != null && GodotObject.IsInstanceValid(_ufoVisuals))
+        {
+            _ufoVisuals.StopGlowImmediate();
+            if (ShowUfoPet)
+            {
+                _ufoVisuals.SetSkin(CurrentSkin);
+                _ufoVisuals.StartGlow();
+                UfoPetVisualsPreview ufo = _ufoVisuals;
+                vfx.HostVisualRestored += fadeSeconds =>
+                {
+                    if (gen == _playGeneration && GodotObject.IsInstanceValid(ufo))
+                    {
+                        ufo.StartFadeOut(fadeSeconds);
+                    }
+                };
+            }
+        }
 
         TaskHelper.RunSafely(HoldReleaseAndLoopAsync(vfx, gen));
     }
@@ -252,7 +351,15 @@ public partial class NNamelessYoukaiPreview : Node2D
     {
         if (_hint == null) return;
 
-        string status = $"\n当前缩放：{PreviewScale:0.00}x" + (_paused ? "　[已暂停]" : string.Empty);
+        string ufoLabel = !ShowUfoPet
+            ? "隐藏"
+            : CurrentSkin switch
+            {
+                "blue" => "蓝（blue）",
+                "green" => "绿（green）",
+                _ => "红（red）",
+            };
+        string status = $"\n当前缩放：{PreviewScale:0.00}x　UFO：{ufoLabel}" + (_paused ? "　[已暂停]" : string.Empty);
         _hint.Text = HintBaseText + status;
         _hint.AddThemeColorOverride("font_color", _lightBg ? new Color(0.12f, 0.12f, 0.16f) : Colors.White);
     }

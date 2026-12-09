@@ -2,11 +2,15 @@
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.CardPools;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using TouhouAncients.Scripts.badges;
+using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.cards;
 
@@ -46,6 +50,8 @@ public class LuckyRabbit : TouhouAncientCards
         var player = base.Owner;
         if (player?.PlayerCombatState == null) return;
 
+        PlayCloverVfx(player.Creature);
+
         // 抽牌
         await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, player);
 
@@ -77,5 +83,14 @@ public class LuckyRabbit : TouhouAncientCards
     protected override void OnUpgrade()
     {
         RemoveKeyword(CardKeyword.Exhaust);
+    }
+
+    /// <summary>与「狡兔三窟」同款四叶草印记；纯视觉，不阻塞卡牌结算。</summary>
+    private void PlayCloverVfx(Creature creature)
+    {
+        if (creature.GetCreatureNode() is not { } node) return;
+        if (NTewiLuckyCloverVfx.Create(node.VfxSpawnPosition) is not { } clover) return;
+
+        creature.GetVfxContainer()?.AddChildSafely(clover);
     }
 }
