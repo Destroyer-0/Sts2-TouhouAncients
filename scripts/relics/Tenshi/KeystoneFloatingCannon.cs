@@ -15,6 +15,7 @@ using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
 using TouhouAncients.Scripts.powers;
+using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.relics;
 
@@ -39,6 +40,7 @@ public class KeystoneFloatingCannon : TouhouAncientRelics
     {
         var creature = base.Owner.Creature;
         _keystoneInserted = false;
+        NKeystoneFloatingCannonVfx.EnsureAttached(creature, inserted: false);
         await PowerCmd.Apply<KeystonePower>(new ThrowingPlayerChoiceContext(),creature, base.DynamicVars.Damage.BaseValue, creature, null);
     }
 
@@ -54,13 +56,18 @@ public class KeystoneFloatingCannon : TouhouAncientRelics
             base.Status = RelicStatus.Active;
             _keystoneInserted = true;
             InvokeDisplayAmountChanged();
-            VfxCmd.PlayOnCreature(Owner.Creature, VfxCmd.sandyImpactPath);
+            var keystoneVfx = NKeystoneFloatingCannonVfx.EnsureAttached(base.Owner.Creature, inserted: false);
+            if (keystoneVfx != null)
+            {
+                await keystoneVfx.PlayInsertAsync();
+            }
         }
         else if (cardPlay.Card.Type == CardType.Attack && _keystoneInserted)
         {
             // 使用攻击牌且要石已插下 → 拔出要石，造成伤害
             _keystoneInserted = false;
-//
+            NKeystoneFloatingCannonVfx.EnsureAttached(base.Owner.Creature, inserted: true)?.PlayPullOut();
+
             var buffs = Owner.Creature.Powers.Where(p => p is KeystonePower).ToList();
             if (buffs.Count <= 0) return;
             var keystonePower = buffs[0];
@@ -70,8 +77,7 @@ public class KeystoneFloatingCannon : TouhouAncientRelics
                 .Where(c => c.IsAlive)
                 .ToList();
 
-            VfxCmd.PlayOnCreature(Owner.Creature, VfxCmd.sandyImpactPath);
-            VfxCmd.PlayOnCreatures(enemies, VfxCmd.rockShatterPath );
+            VfxCmd.PlayOnCreatures(enemies, VfxCmd.rockShatterPath);
             foreach (var enemy in enemies)
             {
                 if (enemy.HasPower<BurrowedPower>())
@@ -99,6 +105,7 @@ public class KeystoneFloatingCannon : TouhouAncientRelics
     public override Task AfterCombatEnd(CombatRoom room)
     {
         _keystoneInserted = false;
+        NKeystoneFloatingCannonVfx.Detach(base.Owner.Creature);
         return Task.CompletedTask;
     }
 
