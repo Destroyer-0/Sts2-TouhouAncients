@@ -134,3 +134,18 @@ jpn 与 eng 保持一致（旧工作流下以英文填充，现改为独立日�
 - **`HEALTH_CONSCIOUS.description`**：zhs 已改为「1 份 / 完成游戏」，与代码 `HealthConscious.cs`（`requiresWin: true` + 药水栏仍有 1 瓶）一致，旧 eng/jpn（`Act 1` / 2 瓶）为过时文案，本次改齐。
 - **待办**：`REVENGE_FIRE.title` 的 zhs 已由「复仇之火」改为「仇火无休」，eng/jpn 仍为旧译 `Flames of Revenge` / `復讐の炎`，等用户给出新文案后再改。
 - 插入位置：三组键严格对齐 zhs 顺序（`SATORI_KOISHI` 在 `TOO_MUCH_SATORI` 之后、`MR_ZUN` 之前；`MEMORY_PALACE`、`PURE_AND_SPOTLESS` 在 `MR_ZUN` 之后）。
+
+---
+
+## 增量更新（2026-12-09，新增徽章「战地记者」）
+
+| 键名 | 中文 | English | 日本語 |
+|------|------|---------|--------|
+| `WAR_CORRESPONDENT.title` | 战地记者 | `War Correspondent` | 従軍記者 |
+| `WAR_CORRESPONDENT.description` | 牌组中持有至少[blue]3[/blue]张[gold]完美的写真底片[/gold]。 | `Hold at least [blue]3[/blue] copies of [gold]Perfect Photo Film[/gold] in your [gold]Deck[/gold].` | デッキ内に[gold]完璧な写真フィルム[/gold]を[blue]3[/blue]枚以上所持する。 |
+
+### 说明
+- **卡名**：「完美的写真底片」按规则 6 取 `cards.json` 的 `PHOTO_FILM.perfectTitle` 英译 `Perfect Photo Film` / 日译 `完璧な写真フィルム`。
+- **句式**：英文沿用 `MEMORY_PALACE` 的 `Hold at least [blue]N[/blue] copies of ...`，并补上 `in your [gold]Deck[/gold]`；日文沿用原版徽章 `HIGHLANDER` 的「デッキ内に…」句式与 `MEMORY_PALACE` 的「…枚以上所持する」。
+- **`WAR_CORRESPONDENT.title`「战地记者」**：日文取「従軍記者」（战争报道记者的标准日文称谓）；英文直译 `War Correspondent`。
+- 插入位置：`WAR_CORRESPONDENT` 在 zhs 位于文件末（`PURE_AND_SPOTLESS` 之后），eng/jpn 同样追加在末尾，三份文件键序一致。
