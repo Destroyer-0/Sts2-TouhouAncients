@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3 uid="uid://be58eqwq3vw6a"]
+
+[ext_resource type="Script" path="res://scripts/Vfx/NKeystoneSeismicWaveVfx.cs" id="1_script"]
+[ext_resource type="Shader" path="res://shaders/keystone_seismic_wave.gdshader" id="2_seismic_shader"]
+[ext_resource type="Shader" path="res://shaders/keystone_floor_gust.gdshader" id="3_gust_shader"]
+[ext_resource type="Texture2D" uid="uid://xvefy05s5yp3" path="res://images/sprite/tenshi/vfx_noise_1.png" id="4_noise_streak"]
+[ext_resource type="Texture2D" uid="uid://b8u3xdbvq1r30" path="res://images/sprite/tenshi/vfx_noise_3.png" id="5_noise_cloud"]
+[ext_resource type="Texture2D" uid="uid://dmv1kund3dhh8" path="res://images/sprite/tenshi/heavy_blunt_hit_floor_smoke.png" id="6_floor_smoke"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_seismic"]
+resource_local_to_scene = true
+shader = ExtResource("2_seismic_shader")
+shader_parameter/noise_streak_tex = ExtResource("4_noise_streak")
+shader_parameter/noise_cloud_tex = ExtResource("5_noise_cloud")
+shader_parameter/progress = 0.0
+shader_parameter/distortion_strength = 0.015
+shader_parameter/wave_intensity = 0.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gust"]
+resource_local_to_scene = true
+shader = ExtResource("3_gust_shader")
+shader_parameter/erosion = 0.05
+shader_parameter/erosion_offset = 0.22
+shader_parameter/dark_color = Color(0.62, 0.5, 0.34, 1)
+shader_parameter/bright_color = Color(1, 0.95, 0.82, 1)
+shader_parameter/alpha_scale = 0.78
+
+[node name="KeystoneSeismicWaveVfx" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="."]
+copy_mode = 2
+
+[node name="SeismicWaveRect" type="ColorRect" parent="BackBufferCopy"]
+material = SubResource("ShaderMaterial_seismic")
+offset_left = -1700.0
+offset_top = -360.0
+offset_right = 1700.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="FloorGustLeft" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_gust")
+position = Vector2(-65, -18)
+scale = Vector2(0.55, 1.05)
+texture = ExtResource("6_floor_smoke")
+
+[node name="FloorGustRight" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_gust")
+position = Vector2(65, -18)
+scale = Vector2(0.55, 1.05)
+texture = ExtResource("6_floor_smoke")
+flip_h = true
