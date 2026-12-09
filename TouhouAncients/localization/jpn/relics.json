@@ -933,7 +933,7 @@
   "TOUHOUANCIENTS-CAMELLIA_HAIRPIN.flavor": "次に会う時には、お互いのことがもう分からなくなっているかもしれないね。",
 
   "TOUHOUANCIENTS-HARDCOVER_BINDING.title": "上製本の表紙",
-  "TOUHOUANCIENTS-HARDCOVER_BINDING.description": "戦闘以外の部屋で得たカードは自動的に[green]アップグレード[/green]される。",
+  "TOUHOUANCIENTS-HARDCOVER_BINDING.description": "戦闘以外の部屋で得たカードは、次の[blue]{Cards}[/blue]枚まで自動的に[green]アップグレード[/green]される。",
   "TOUHOUANCIENTS-HARDCOVER_BINDING.flavor": "作品の発売前には、やはり丁寧な装丁と推敲が欠かせない。",
 
   "TOUHOUANCIENTS-SAKURA_COMB.title": "桜色の櫛",

@@ -934,7 +934,7 @@
   "TOUHOUANCIENTS-CAMELLIA_HAIRPIN.flavor": "By the time we meet again, we may no longer recognize each other.",
 
   "TOUHOUANCIENTS-HARDCOVER_BINDING.title": "Hardcover Binding",
-  "TOUHOUANCIENTS-HARDCOVER_BINDING.description": "Cards you obtain in non-combat rooms are automatically [green]Upgraded[/green].",
+  "TOUHOUANCIENTS-HARDCOVER_BINDING.description": "The next [blue]{Cards}[/blue] cards you obtain in non-combat rooms are automatically [green]Upgraded[/green].",
   "TOUHOUANCIENTS-HARDCOVER_BINDING.flavor": "Before a work goes on sale, it always needs some careful packaging and revision.",
 
   "TOUHOUANCIENTS-SAKURA_COMB.title": "Sakura Comb",
