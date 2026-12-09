@@ -13,7 +13,7 @@ public partial class NNamelessYoukaiPreview : Node2D
     private const float TargetHeight = 270f;
     private const string HintBaseText =
         "未名妖魔 变身与 UFO 发光预览（模拟选牌持续变身与发光 → 复原本体时同步按黑雾尾段淡出）\n" +
-        "空格 / R 重播　E 模拟选牌结束　1 红 / 2 蓝 / 3 绿　C 切换飞碟　U 开关飞碟　P 暂停　B 切背景　↑ / ↓ 缩放";
+        "空格 / R 重播　G 重闪边缘花屏　E 模拟选牌结束　1 红 / 2 蓝 / 3 绿　C 切换飞碟　U 开关飞碟　P 暂停　B 切背景　↑ / ↓ 缩放";
 
     private sealed record PreviewVisualSpec(string Path, int FrameCount, int FrameWidth, int FrameHeight, float Fps);
 
@@ -41,6 +41,7 @@ public partial class NNamelessYoukaiPreview : Node2D
     private Node2D? _hostVisual;
     private UfoPetVisualsPreview? _ufoVisuals;
     private NNamelessYoukaiMorphVfxPreview? _current;
+    private NNamelessYoukaiEdgeGlitchVfx? _edgeGlitch;
 
     private int _skinIndex;
     private bool _paused;
@@ -89,6 +90,9 @@ public partial class NNamelessYoukaiPreview : Node2D
                 break;
             case Key.E:
                 _current?.Release();
+                break;
+            case Key.G:
+                TriggerEdgeGlitch();
                 break;
             case Key.Key1:
                 SelectSkin(0);
@@ -161,6 +165,10 @@ public partial class NNamelessYoukaiPreview : Node2D
         {
             _ufoVisuals.Paused = _paused;
         }
+        if (_edgeGlitch != null && GodotObject.IsInstanceValid(_edgeGlitch))
+        {
+            _edgeGlitch.Paused = _paused;
+        }
     }
 
     private void UpdateUfoOrbit()
@@ -222,6 +230,7 @@ public partial class NNamelessYoukaiPreview : Node2D
         _current = vfx;
         _playerRoot.AddChild(vfx);
         _playerRoot.MoveChild(vfx, 0);
+        TriggerEdgeGlitch();
 
         if (_ufoVisuals != null && GodotObject.IsInstanceValid(_ufoVisuals))
         {
@@ -242,6 +251,15 @@ public partial class NNamelessYoukaiPreview : Node2D
         }
 
         TaskHelper.RunSafely(HoldReleaseAndLoopAsync(vfx, gen));
+    }
+
+    private void TriggerEdgeGlitch()
+    {
+        _edgeGlitch = NNamelessYoukaiEdgeGlitchVfx.PlayOn(this);
+        if (_edgeGlitch != null)
+        {
+            _edgeGlitch.Paused = _paused;
+        }
     }
 
     private async Task HoldReleaseAndLoopAsync(NNamelessYoukaiMorphVfx vfx, int generation)
