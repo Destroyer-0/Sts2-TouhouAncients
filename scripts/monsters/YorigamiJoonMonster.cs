@@ -288,7 +288,7 @@ public sealed class YorigamiJoonMonster : TouhouAncientMonsterBase
         await DamageCmd.Attack(GoldenTornadoDamage)
             .FromMonster(this)
             .WithHitCount(GoldenTornadoHits)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_attack_blunt")
             .Execute(null);
         
         await Cmd.Wait(0.5f);
@@ -334,8 +334,8 @@ public sealed class YorigamiJoonMonster : TouhouAncientMonsterBase
         NCombatRoom.Instance?.RadialBlur(VfxPosition.Left);
         await DamageCmd.Attack(ScatterWealthUppercutDamage)
             .FromMonster(this)
-            .WithAttackerFx(null, AttackSfx)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithAttackerFx(sfx: "event:/sfx/enemy/enemy_attacks/punch_construct/punch_construct_attack_single")
+            .WithHitFx("vfx/vfx_attack_blunt")
             .Execute(null);
         await Cmd.Wait(0.8f);
         Anim.TriggerIdleLoop();
