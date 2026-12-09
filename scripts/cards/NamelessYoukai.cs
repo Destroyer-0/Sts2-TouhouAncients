@@ -2,9 +2,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using BaseLib.Utils;
+using Godot;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -13,7 +15,13 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Settings;
+using MegaCrit.Sts2.Core.TestSupport;
+using TouhouAncients.Scripts.monsters;
 using TouhouAncients.Scripts.powers;
 using TouhouAncients.Scripts.Vfx;
 
@@ -62,8 +70,23 @@ public class NamelessYoukai : TouhouAncientCards
         var player = base.Owner;
         if (player.Creature.CombatState == null) return;
 
-        // 打出立刻启动扭曲变身，在选牌期间持续循环，选牌结束后延时复原并晕开散雾
+        // 打出立刻启动扭曲变身，并在玩家持有 UFO 宠物时点亮其对应颜色光芒
         NNamelessYoukaiMorphVfx? morphVfx = NNamelessYoukaiMorphVfx.Start(player.Creature);
+        List<UfoPetVisuals> ufoVisuals = StartUfoPetGlow(player);
+        if (morphVfx != null && ufoVisuals.Count > 0)
+        {
+            morphVfx.HostVisualRestored += fadeSeconds =>
+            {
+                foreach (UfoPetVisuals ufo in ufoVisuals)
+                {
+                    if (GodotObject.IsInstanceValid(ufo))
+                    {
+                        ufo.StartFadeOut(fadeSeconds);
+                    }
+                }
+            };
+        }
+
         List<CardModel> selected;
         try
         {
@@ -77,6 +100,16 @@ public class NamelessYoukai : TouhouAncientCards
         finally
         {
             morphVfx?.Release();
+            if (morphVfx == null)
+            {
+                foreach (UfoPetVisuals ufo in ufoVisuals)
+                {
+                    if (GodotObject.IsInstanceValid(ufo))
+                    {
+                        ufo.ReleaseGlow();
+                    }
+                }
+            }
         }
 
         // 将每张选中的牌变化为相同稀有度的随机颜色的牌（升级后变化为已升级的牌）
@@ -146,5 +179,40 @@ public class NamelessYoukai : TouhouAncientCards
             .OrderBy(c => c.Id)
             .ToList();
 
+    }
+
+    private static List<UfoPetVisuals> StartUfoPetGlow(Player player)
+    {
+        var active = new List<UfoPetVisuals>();
+        if (TestMode.IsOn || SaveManager.Instance.PrefsSave.FastMode == FastModeType.Instant)
+        {
+            return active;
+        }
+
+        IReadOnlyList<Creature>? pets = player.PlayerCombatState?.Pets;
+        if (pets == null)
+        {
+            return active;
+        }
+
+        foreach (Creature pet in pets)
+        {
+            if (!pet.IsAlive || pet.Monster is not UfoPetMonster)
+            {
+                continue;
+            }
+
+            NCreature? petNode = NCombatRoom.Instance?.GetCreatureNode(pet) ?? pet.GetCreatureNode();
+            if (petNode != null
+                && GodotObject.IsInstanceValid(petNode)
+                && petNode.Visuals is UfoPetVisuals visuals
+                && GodotObject.IsInstanceValid(visuals))
+            {
+                visuals.StartGlow();
+                active.Add(visuals);
+            }
+        }
+
+        return active;
     }
 }
