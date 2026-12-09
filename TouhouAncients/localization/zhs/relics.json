@@ -930,7 +930,7 @@
   "TOUHOUANCIENTS-CAMELLIA_HAIRPIN.flavor": "下次见面之时，你我之间也许再也认不出彼此了吧。",
 
   "TOUHOUANCIENTS-HARDCOVER_BINDING.title": "精装封皮",
-  "TOUHOUANCIENTS-HARDCOVER_BINDING.description": "你在非战斗房间中获得的卡牌将自动[green]升级[/green]。",
+  "TOUHOUANCIENTS-HARDCOVER_BINDING.description": "你下[blue]{Cards}[/blue]次在非战斗房间中获得的卡牌会自动[green]升级[/green]。",
   "TOUHOUANCIENTS-HARDCOVER_BINDING.flavor": "作品发售前，总是还需要精心包装与修订一番。",
 
   "TOUHOUANCIENTS-SAKURA_COMB.title": "樱色发梳",
