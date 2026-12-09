@@ -276,7 +276,7 @@
   "TOUHOUANCIENTS-HISOU_SWORD.flavor": "足以洞察对方气质，只有天人才能完全掌握的武器。",
 
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.title": "天罚石柱",
-  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "打出技能牌时插下[gold]要石[/gold]，打出攻击牌时拔出[gold]要石[/gold]，对所有敌人造成[blue]{Damage}[/blue]点伤害，并使[gold]要石[/gold]在本场战斗伤害提高[blue]{ExtraDamage}[/blue]。",
+  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "打出[orange]技能牌[/orange]时插下[gold]要石[/gold]，打出[orange]攻击牌[/orange]时拔出[gold]要石[/gold]，对所有敌人造成[blue]{Damage}[/blue]点伤害，并使[gold]要石[/gold]在本场战斗伤害提高[blue]{ExtraDamage}[/blue]。",
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.flavor": "用来镇压引发地震的大鲶鱼……虽然先子星并没有这种东西。",
   
   "TOUHOUANCIENTS-HOLY_ARMOR.title": "天赐甲胄",
@@ -923,7 +923,7 @@
 
   "TOUHOUANCIENTS-SIGNED_SHIKISHI.title": "签名色纸",
   "TOUHOUANCIENTS-SIGNED_SHIKISHI.description": "每次卡牌奖励中，都会有随机一张牌被[gold]附魔[/gold]：[purple]{EnchantmentName}[/purple]。你可以在[gold]休息处[/gold][pink]签售[/pink]。",
-  "TOUHOUANCIENTS-SIGNED_SHIKISHI.flavor": "阿加莎·克里斯Q的新书《M因M而死》签售会正火热举办中！",
+  "TOUHOUANCIENTS-SIGNED_SHIKISHI.flavor": "阿加莎·克里斯Q的新书《A因N而死》签售会正火热举办中！",
 
   "TOUHOUANCIENTS-CAMELLIA_HAIRPIN.title": "山茶花发饰",
   "TOUHOUANCIENTS-CAMELLIA_HAIRPIN.description": "每当你在[gold]休息处[/gold]休息时，你可以[gold]变化[/gold]一张牌。",

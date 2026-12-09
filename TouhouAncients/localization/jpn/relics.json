@@ -276,7 +276,7 @@
   "TOUHOUANCIENTS-HISOU_SWORD.flavor": "相手の気質さえ見抜く、天人にしか扱いきれない武器。",
 
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.title": "天罰の石柱",
-  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "スキルをプレイするたび[gold]要石[/gold]を突き立て、アタックをプレイするたび[gold]要石[/gold]を引き抜いて敵全体に[blue]{Damage}[/blue]ダメージを与え、この戦闘中[gold]要石[/gold]のダメージを[blue]{ExtraDamage}[/blue]増加させる。",
+  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "[orange]スキル[/orange]をプレイするたび[gold]要石[/gold]を突き立て、[orange]アタック[/orange]をプレイするたび[gold]要石[/gold]を引き抜いて敵全体に[blue]{Damage}[/blue]ダメージを与え、この戦闘中[gold]要石[/gold]のダメージを[blue]{ExtraDamage}[/blue]増加させる。",
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.flavor": "地震を起こす大鯰を抑え込むためのもの……もっとも、プレオンにそんなものは存在しないが。",
   
   "TOUHOUANCIENTS-HOLY_ARMOR.title": "天賜の甲冑",
@@ -926,7 +926,7 @@
 
   "TOUHOUANCIENTS-SIGNED_SHIKISHI.title": "サイン色紙",
   "TOUHOUANCIENTS-SIGNED_SHIKISHI.description": "各カード報酬で、ランダムなカード1枚が[purple]{EnchantmentName}[/purple]で[gold]エンチャント[/gold]される。[gold]休憩所[/gold]で[pink]サイン会[/pink]を開ける。",
-  "TOUHOUANCIENTS-SIGNED_SHIKISHI.flavor": "アガサ・クリスQの新刊『ＭはＭで死ぬ』のサイン会が大盛況開催中！",
+  "TOUHOUANCIENTS-SIGNED_SHIKISHI.flavor": "アガサ・クリスQの新刊『ＡはＮで死ぬ』のサイン会が大盛況開催中！",
 
   "TOUHOUANCIENTS-CAMELLIA_HAIRPIN.title": "椿の髪飾り",
   "TOUHOUANCIENTS-CAMELLIA_HAIRPIN.description": "[gold]休憩所[/gold]で休憩するたび、カードを1枚[gold]変化[/gold]させることができる。",

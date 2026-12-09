@@ -276,7 +276,7 @@
   "TOUHOUANCIENTS-HISOU_SWORD.flavor": "A weapon capable of reading an opponent's temperament, one that only a celestial can fully master.",
 
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.title": "Heavenly Punishment Pillar",
-  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "Whenever you play a Skill, plant a [gold]Keystone[/gold]. Whenever you play an Attack, uproot the [gold]Keystone[/gold], dealing [blue]{Damage}[/blue] damage to ALL enemies and increasing the [gold]Keystone[/gold]'s damage by [blue]{ExtraDamage}[/blue] this combat.",
+  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "Whenever you play a [orange]Skill[/orange], plant a [gold]Keystone[/gold]. Whenever you play an [orange]Attack[/orange], uproot the [gold]Keystone[/gold], dealing [blue]{Damage}[/blue] damage to ALL enemies and increasing the [gold]Keystone[/gold]'s damage by [blue]{ExtraDamage}[/blue] this combat.",
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.flavor": "Used to suppress the Oo-Namazu that causes earthquakes... not that Preon has any of those.",
   
   "TOUHOUANCIENTS-HOLY_ARMOR.title": "Heavenly Armor",
@@ -927,7 +927,7 @@
 
   "TOUHOUANCIENTS-SIGNED_SHIKISHI.title": "Signed Shikishi",
   "TOUHOUANCIENTS-SIGNED_SHIKISHI.description": "A random card in each card reward is [gold]Enchanted[/gold] with [purple]{EnchantmentName}[/purple]. You may hold a [pink]Signing Session[/pink] at [gold]Rest Sites[/gold].",
-  "TOUHOUANCIENTS-SIGNED_SHIKISHI.flavor": "The signing session for Agatha Chris Q's new book M Dies of M is in full swing!",
+  "TOUHOUANCIENTS-SIGNED_SHIKISHI.flavor": "The signing session for Agatha Chris Q's new book A Dies of N is in full swing!",
 
   "TOUHOUANCIENTS-CAMELLIA_HAIRPIN.title": "Camellia Hairpin",
   "TOUHOUANCIENTS-CAMELLIA_HAIRPIN.description": "Whenever you rest at a [gold]Rest Site[/gold], you may [gold]Transform[/gold] a card.",

@@ -46,5 +46,7 @@
   "TOUHOUANCIENTS-MEMORY_PALACE.silverDescription": "[gold]『幻想郷縁起』[/gold]を[blue]3[/blue]冊以上所持する。",
   "TOUHOUANCIENTS-MEMORY_PALACE.silverTitle": "三部構成",
   "TOUHOUANCIENTS-PURE_AND_SPOTLESS.description": "[gold]山札[/gold]、[gold]手札[/gold]、[gold]捨て札[/gold]、[gold]廃棄札[/gold]にある状態異常カードと呪いカード以外のすべてのカードが[purple]純粋[/purple]で[gold]エンチャント[/gold]されている。",
-  "TOUHOUANCIENTS-PURE_AND_SPOTLESS.title": "心の在処"
+  "TOUHOUANCIENTS-PURE_AND_SPOTLESS.title": "心の在処",
+  "TOUHOUANCIENTS-WAR_CORRESPONDENT.description": "デッキ内に[gold]完璧な写真フィルム[/gold]を[blue]3[/blue]枚以上所持する。",
+  "TOUHOUANCIENTS-WAR_CORRESPONDENT.title": "従軍記者"
 }
