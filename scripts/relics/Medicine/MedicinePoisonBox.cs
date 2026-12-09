@@ -21,7 +21,8 @@ namespace TouhouAncients.Scripts.relics;
 [Pool(typeof(EventRelicPool))]
 public class MedicinePoisonBox : TouhouAncientRelics
 {
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => HoverTipFactory.FromCardWithCardHoverTips<Snakebite>().Concat(HoverTipFactory.FromEnchantment<MedicinePoison>(3));
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => HoverTipFactory.FromCardWithCardHoverTips<Snakebite>()
+        .Concat(HoverTipFactory.FromEnchantment<MedicinePoison>(3));
 
     public override bool HasUponPickupEffect => true;
 
@@ -30,7 +31,7 @@ public class MedicinePoisonBox : TouhouAncientRelics
     {
         if (player?.Creature == null) return false;
 
-        return player.Deck.Cards.Any(c => c.Tags.Contains(CardTag.Strike));
+        return player.Deck.Cards.Any(c => c.Rarity == CardRarity.Basic && c.Tags.Contains(CardTag.Strike));
     }
 
     public override async Task AfterObtained()
@@ -40,7 +41,7 @@ public class MedicinePoisonBox : TouhouAncientRelics
 
         // 找出牌组中所有的"打击"牌
         var strikes = deck.Cards
-            .Where(c => c.Tags.Contains(CardTag.Strike))
+            .Where(c => c.Rarity == CardRarity.Basic && c.Tags.Contains(CardTag.Strike))
             .ToList();
 
         if (strikes.Count == 0) return;
@@ -55,7 +56,7 @@ public class MedicinePoisonBox : TouhouAncientRelics
 
         await CardCmd.Transform(addResults, null, CardPreviewStyle.GridLayout);
     }
-    
+
     private CardModel CreateMaulFromOriginal(CardModel original)
     {
         CardModel cardModel = (base.Owner.RunState.CreateCard<Snakebite>(base.Owner));

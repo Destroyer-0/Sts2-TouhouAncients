@@ -11,13 +11,16 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Monsters;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.ValueProps;
 using TouhouAncients.Scripts.cards;
 using TouhouAncients.Scripts.powers;
+using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.monsters;
 
@@ -106,25 +109,43 @@ public sealed class InabaTewiMonster : TouhouAncientMonsterBase
     private async Task GreatFortuneCrestMove(IReadOnlyList<Creature> targets)
     {
         SwitchVisual(NormalSprite);
+
+        // 每位玩家头顶各落一颗萝卜，落地（击中帧）那一刻才结算伤害
+        List<Task> landings = new();
+        foreach (Creature target in targets)
+        {
+            if (target.GetCreatureNode() is not { } node) continue;
+            if (NTewiCarrotDropVfx.Create(node.VfxSpawnPosition) is not { } carrot) continue;
+
+            target.GetVfxContainer()?.AddChildSafely(carrot);
+            landings.Add(carrot.Landed);
+        }
+
         await DamageCmd.Attack(GreatFortuneCrestDamage)
             .FromMonster(this)
             .WithAttackerFx(null, AttackSfx)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx(null, null, "blunt_attack.mp3")
+            .AfterAttackerAnim(() => Task.WhenAll(landings))
             .Execute(null);
+        NCombatRoom.Instance?.RadialBlur(VfxPosition.Left);
     }
 
-    /// <summary>狡兔三窟：获得格挡与胆小，给每位玩家塞牌。</summary>
+    /// <summary>狡兔三窟：给每位玩家塞牌，四叶草渐隐结束后自己获得格挡与胆小。</summary>
     private async Task ThreeBurrowsMove(IReadOnlyList<Creature> targets)
     {
         SwitchVisual(BurrowsSprite);
-        await CreatureCmd.GainBlock(base.Creature, ThreeBurrowsBlock, ValueProp.Move, null);
 
-        if (!CurseThresholdReached)
+        // 四叶草与塞牌并行，格挡/胆小等印记完全隐去再结算
+        List<Task> clovers = new();
+        foreach (Creature target in targets)
         {
-            await PowerCmd.Apply<SkittishPower>(
-                new ThrowingPlayerChoiceContext(), base.Creature, NextSkittishAmount(), base.Creature, null);
-        }
+            if (target.GetCreatureNode() is not { } node) continue;
+            if (NTewiLuckyCloverVfx.Create(node.VfxSpawnPosition) is not { } clover) continue;
 
+            target.GetVfxContainer()?.AddChildSafely(clover);
+            clovers.Add(clover.Finished);
+        }
+        
         foreach (Creature target in targets)
         {
             Player? player = target.Player;
@@ -132,6 +153,17 @@ public sealed class InabaTewiMonster : TouhouAncientMonsterBase
 
             await CardPileCmd.AddToCombatAndPreview<LuckyTrick>(
                 player.Creature, PileType.Hand, LuckyTrickCardsPerMove, null, CardPilePosition.Top);
+        }
+
+        await Task.WhenAll(clovers);
+        await Cmd.Wait(0.35f);
+
+        await CreatureCmd.GainBlock(base.Creature, ThreeBurrowsBlock, ValueProp.Move, null);
+
+        if (!CurseThresholdReached)
+        {
+            await PowerCmd.Apply<SkittishPower>(
+                new ThrowingPlayerChoiceContext(), base.Creature, NextSkittishAmount(), base.Creature, null);
         }
     }
 
@@ -141,7 +173,7 @@ public sealed class InabaTewiMonster : TouhouAncientMonsterBase
         await DamageCmd.Attack(IntoTheTrapDamage)
             .WithHitCount(IntoTheTrapHits)
             .FromMonster(this)
-            .WithAttackerFx(null, AttackSfx)
+            .WithAttackerFx(null, $"event:/sfx/enemy/enemy_attacks/turret_operator/turret_operator_attack")
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(null);
 

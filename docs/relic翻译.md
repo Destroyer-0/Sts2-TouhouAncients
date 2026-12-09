@@ -2563,8 +2563,8 @@ jpn 与 eng 保持一致（旧工作流下以英文填充，现改为独立日�
 | 字段 | 翻译 |
 |------|------|
 | `.title` | `Bloodbath Dream` |
-| `.description` | `Upon pickup, add [blue]{Cards}[/blue] [gold]Maul[/gold] to your [gold]Deck[/gold].\nIf you did not play any Attacks during your turn, lose [blue]{HpLoss}[/blue] [red]HP[/red].` |
-| `.eventDescription` | `Add [blue]{Cards}[/blue] [gold]Maul[/gold] to your [gold]Deck[/gold]. If you did not play any Attacks during your turn, lose [blue]{HpLoss}[/blue] [red]HP[/red].` |
+| `.description` | `Upon pickup, add [blue]{Cards}[/blue] [gold]Maul[/gold] and [blue]1[/blue] [red]Injury[/red] to your [gold]Deck[/gold].` |
+| `.eventDescription` | `Add [blue]{Cards}[/blue] [gold]Maul[/gold] and [blue]1[/blue] [red]Injury[/red] to your [gold]Deck[/gold].` |
 | `.flavor` | `""`（留空） |
 
 #### 至高之梦 `SUPREME_DREAM`
@@ -2694,6 +2694,7 @@ jpn 与 eng 保持一致（旧工作流下以英文填充，现改为独立日�
 | `eng` `BLAZING_FLAME_DREAM.description` | `[gold]Blazing Flame[/gold]` | `[gold]Brightest Flame[/gold]` | 该遗物创建原版卡 `BrightestFlame`（`BlazingFlameDream.cs:42`），原版英文标题 `Brightest Flame` |
 | `jpn` `BLAZING_FLAME_DREAM.description` | `[gold]至亮の焰[/gold]` | `[gold]極光の炎[/gold]` | 原版日文 `BRIGHTEST_FLAME.title` |
 | `jpn` `BLOODBATH_DREAM.description` / `.eventDescription` | `[gold]撕咬[/gold]` | `[gold]引き裂き[/gold]` | 原版日文 `MAUL.title` |
+| `jpn` `BLOODBATH_DREAM.description` / `.eventDescription`（重做后新增的诅咒） | 「受伤」 | `[red]怪我[/red]` | 原版日文 `INJURY.title` |
 | `jpn` `FLOWING_SPLENDOR_DREAM.*` | `ディフェンド` / `華彩` | `防御` / `魅惑` | 原版日文 `DEFEND_*.title` / `GLAM.title` |
 | `jpn` `DUSTY_ROSE.description` | 英文整句 + `The Closed Eye` | 日文 `[gold]閉じた瞳[/gold]` | 本模组 `jpn/cards.json` 的 `THE_KOISHI_EYE.title` |
 | `jpn` 梦境遗物各条 | `先古` / `拾得時` | `エンシェント` / `取得時` | 原版日文 relic 用词（`TOUCH_OF_OROBAS`、`ARCHAIC_TOOTH`）；本模组 `jpn/settings_ui.json` 也用 `エンシェント` |

@@ -407,8 +407,8 @@
   "TOUHOUANCIENTS-STAGE_DEVICE.flavor": "九个无名小人偶，邀约上台共起舞。魔音癫狂无止休，九个只剩八。",
 
   "TOUHOUANCIENTS-MEDICINE_POISON_BOX.title": "蛊毒魔盒",
-  "TOUHOUANCIENTS-MEDICINE_POISON_BOX.description": "拾起时，将你[gold]牌组[/gold]中的所有[gold]打击[/gold]变化为[gold]蛇咬[/gold]并[gold]附魔[/gold]：[purple]蛊毒3[/purple]。",
-  "TOUHOUANCIENTS-MEDICINE_POISON_BOX.eventDescription": "将你[gold]牌组[/gold]中的所有[gold]打击[/gold]变化为[gold]蛇咬[/gold]并[gold]附魔[/gold]：[purple]蛊毒3[/purple]。",
+  "TOUHOUANCIENTS-MEDICINE_POISON_BOX.description": "拾起时，将你[gold]牌组[/gold]中的所有“[gold]打击[/gold]”变化为[gold]蛇咬[/gold]并[gold]附魔[/gold]：[purple]蛊毒3[/purple]。",
+  "TOUHOUANCIENTS-MEDICINE_POISON_BOX.eventDescription": "将你[gold]牌组[/gold]中的所有“[gold]打击[/gold]”变化为[gold]蛇咬[/gold]并[gold]附魔[/gold]：[purple]蛊毒3[/purple]。",
   "TOUHOUANCIENTS-MEDICINE_POISON_BOX.flavor": "八个无名小人偶，竹林偶遇大宝箱。机关隐秘毒蛇藏，八个只剩七。",
 
   "TOUHOUANCIENTS-LILY_BELL_DIARY.title": "铃色的日记本",
@@ -820,8 +820,8 @@
   "TOUHOUANCIENTS-FLOWING_SPLENDOR_DREAM.flavor": "“梦境使者，我会向你展示我的梦境，那自然是最上等与华美的。”",
 
   "TOUHOUANCIENTS-BLOODBATH_DREAM.title": "浴血之梦",
-  "TOUHOUANCIENTS-BLOODBATH_DREAM.description": "拾起时，将[blue]{Cards}[/blue]张[gold]撕咬[/gold]加入你的[gold]牌组[/gold]。\n回合结束时，如果你在本回合中没有打出过攻击牌，失去[blue]{HpLoss}[/blue]点[red]生命[/red]。",
-  "TOUHOUANCIENTS-BLOODBATH_DREAM.eventDescription": "将[blue]{Cards}[/blue]张[gold]撕咬[/gold]加入你的[gold]牌组[/gold]。回合结束时，如果你在本回合中没有打出过攻击牌，失去[blue]{HpLoss}[/blue]点[red]生命[/red]。",
+  "TOUHOUANCIENTS-BLOODBATH_DREAM.description": "拾起时，将[blue]{Cards}[/blue]张[gold]撕咬[/gold]和[blue]1[/blue]张[red]受伤[/red]加入你的[gold]牌组[/gold]。",
+  "TOUHOUANCIENTS-BLOODBATH_DREAM.eventDescription": "将[blue]{Cards}[/blue]张[gold]撕咬[/gold]和[blue]1[/blue]张[red]受伤[/red]加入你的[gold]牌组[/gold]。",
   "TOUHOUANCIENTS-BLOODBATH_DREAM.flavor": "“梦境使者，与我一战！！！——……Zzzzz”",
 
   "TOUHOUANCIENTS-BOUNDARY_DREAM.title": "境界之梦",

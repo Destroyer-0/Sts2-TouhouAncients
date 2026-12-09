@@ -260,7 +260,7 @@ public sealed class YorigamiShionMonster : TouhouAncientMonsterBase
         NCombatRoom.Instance?.RadialBlur(VfxPosition.Left);
         await DamageCmd.Attack(FeatherPluckingDamage)
             .FromMonster(this)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_attack_blunt")
             .Execute(null);
         ScatterNegativeGlyphs(targets, count: 8, scatterRadius: 180f);
 
