@@ -1,0 +1,206 @@
+[gd_scene load_steps=35 format=3 uid="uid://bwcrlulv6hafx"]
+
+[ext_resource type="Script" path="res://scripts/Vfx/NKeystoneFloatingCannonVfx.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cblyi73e0eeks" path="res://images/sprite/tenshi/objectBg000.png" id="2_g0"]
+[ext_resource type="Texture2D" uid="uid://cibvh7o51664j" path="res://images/sprite/tenshi/objectBg001.png" id="3_g1"]
+[ext_resource type="Texture2D" uid="uid://baf2lf6qcvql0" path="res://images/sprite/tenshi/objectBg002.png" id="4_g2"]
+[ext_resource type="Texture2D" uid="uid://cnpa53qaum87o" path="res://images/sprite/tenshi/objectBg003.png" id="5_g3"]
+[ext_resource type="Texture2D" uid="uid://b5u2fs3ea7kea" path="res://images/sprite/tenshi/objectBh000.png" id="6_h0"]
+[ext_resource type="Texture2D" uid="uid://57p0vhmcr81" path="res://images/sprite/tenshi/objectBh001.png" id="7_h1"]
+[ext_resource type="Texture2D" uid="uid://dpf7pmmpm5pgp" path="res://images/sprite/tenshi/objectBh002.png" id="8_h2"]
+[ext_resource type="Texture2D" uid="uid://dti0r6t2yu5yg" path="res://images/sprite/tenshi/objectBh003.png" id="9_h3"]
+[ext_resource type="Texture2D" uid="uid://dtevkvg8govuq" path="res://images/sprite/tenshi/objectBi000.png" id="10_i0"]
+[ext_resource type="Texture2D" uid="uid://bd7hsucjp5rpt" path="res://images/sprite/tenshi/objectBi001.png" id="11_i1"]
+[ext_resource type="Texture2D" uid="uid://ma2yrbvxog7" path="res://images/sprite/tenshi/objectBi002.png" id="12_i2"]
+[ext_resource type="Texture2D" uid="uid://c63e5dk0lr1q7" path="res://images/sprite/tenshi/objectBi003.png" id="13_i3"]
+[ext_resource type="Texture2D" uid="uid://baeli2fdd6hrh" path="res://images/sprite/tenshi/objectBj000.png" id="14_j0"]
+[ext_resource type="Texture2D" uid="uid://d0g5wjayw3jaj" path="res://images/sprite/tenshi/objectBj001.png" id="15_j1"]
+[ext_resource type="Texture2D" uid="uid://bca3u6kudialw" path="res://images/sprite/tenshi/objectBj002.png" id="16_j2"]
+[ext_resource type="Texture2D" uid="uid://karq6fbcxxk8" path="res://images/sprite/tenshi/objectBj003.png" id="17_j3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0"]
+atlas = ExtResource("10_i0")
+region = Rect2(0, 0, 76, 50)
+margin = Rect2(0, 13, 6, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1"]
+atlas = ExtResource("11_i1")
+region = Rect2(0, 0, 68, 62)
+margin = Rect2(0, 1, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2"]
+atlas = ExtResource("12_i2")
+region = Rect2(0, 0, 70, 56)
+margin = Rect2(0, 7, 12, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3"]
+atlas = ExtResource("13_i3")
+region = Rect2(0, 0, 68, 56)
+margin = Rect2(6, 7, 14, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0"]
+atlas = ExtResource("6_h0")
+region = Rect2(0, 0, 72, 49)
+margin = Rect2(8, 14, 10, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1"]
+atlas = ExtResource("7_h1")
+region = Rect2(0, 0, 71, 49)
+margin = Rect2(8, 14, 11, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2"]
+atlas = ExtResource("8_h2")
+region = Rect2(0, 0, 76, 50)
+margin = Rect2(6, 13, 6, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3"]
+atlas = ExtResource("9_h3")
+region = Rect2(0, 0, 76, 49)
+margin = Rect2(6, 14, 6, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0"]
+atlas = ExtResource("2_g0")
+region = Rect2(0, 0, 61, 53)
+margin = Rect2(12, 14, 21, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g1"]
+atlas = ExtResource("3_g1")
+region = Rect2(0, 0, 60, 53)
+margin = Rect2(12, 14, 22, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2"]
+atlas = ExtResource("4_g2")
+region = Rect2(0, 0, 65, 53)
+margin = Rect2(12, 14, 17, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g3"]
+atlas = ExtResource("5_g3")
+region = Rect2(0, 0, 62, 51)
+margin = Rect2(10, 14, 20, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0"]
+atlas = ExtResource("14_j0")
+region = Rect2(0, 0, 63, 61)
+margin = Rect2(12, 14, 19, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j1"]
+atlas = ExtResource("15_j1")
+region = Rect2(0, 0, 67, 61)
+margin = Rect2(5, 14, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2"]
+atlas = ExtResource("16_j2")
+region = Rect2(0, 0, 60, 60)
+margin = Rect2(10, 13, 22, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3"]
+atlas = ExtResource("17_j3")
+region = Rect2(0, 0, 59, 60)
+margin = Rect2(12, 14, 23, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_keystone"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h3")
+}],
+"loop": true,
+"name": &"float_idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g3")
+}],
+"loop": true,
+"name": &"ground_idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3")
+}],
+"loop": true,
+"name": &"rise",
+"speed": 16.0
+}]
+
+[node name="KeystoneFloatingCannonVfx" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(2.7, -43.2)
+scale = Vector2(1.8, 1.8)
+sprite_frames = SubResource("SpriteFrames_keystone")
+animation = &"ground_idle"
+autoplay = "float_idle"
+frame_progress = 0.42434466
+
+[node name="Hitbox" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -46.0
+offset_top = -90.0
+offset_right = 46.0
+offset_bottom = 2.0
+
+[node name="DamageLabel" type="Label" parent="."]
+offset_left = -4.0
+offset_top = -34.0
+offset_right = 52.0
+offset_bottom = 2.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.964706, 0.886275, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.25)
+theme_override_colors/font_outline_color = Color(0.12, 0.10208, 0.0816, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 2
+vertical_alignment = 2
