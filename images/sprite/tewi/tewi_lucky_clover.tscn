@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://f1t3cl0v3rva"]
+
+[ext_resource type="Script" uid="uid://d3cl0v3rvfx0" path="res://scripts/Vfx/NTewiLuckyCloverVfx.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://drmdvplufvmu8" path="res://images/sprite/tewi/帝的幸运.png" id="2_tex"]
+
+[node name="TewiLuckyClover" type="Sprite2D"]
+texture_filter = 1
+texture = ExtResource("2_tex")
+script = ExtResource("1_script")
