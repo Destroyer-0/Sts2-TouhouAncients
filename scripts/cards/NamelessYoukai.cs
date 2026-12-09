@@ -5,6 +5,7 @@ using BaseLib.Utils;
 using Godot;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -70,7 +71,12 @@ public class NamelessYoukai : TouhouAncientCards
         var player = base.Owner;
         if (player.Creature.CombatState == null) return;
 
-        // 打出立刻启动扭曲变身，并在玩家持有 UFO 宠物时点亮其对应颜色光芒
+        // 打出立刻启动扭曲变身（本机额外闪过屏幕边缘花屏），并在玩家持有 UFO 宠物时点亮其对应颜色光芒
+        if (LocalContext.IsMe(player))
+        {
+            NNamelessYoukaiEdgeGlitchVfx.Play();
+        }
+
         NNamelessYoukaiMorphVfx? morphVfx = NNamelessYoukaiMorphVfx.Start(player.Creature);
         List<UfoPetVisuals> ufoVisuals = StartUfoPetGlow(player);
         if (morphVfx != null && ufoVisuals.Count > 0)
