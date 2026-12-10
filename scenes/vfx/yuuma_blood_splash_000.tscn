@@ -1,6 +1,6 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=13 format=3 uid="uid://br0m21fnjx22n"]
 
-[ext_resource type="Script" path="res://scripts/Vfx/OneShotAnimatedVfx.cs" id="1_script"]
+[ext_resource type="Script" uid="uid://cqoxv421hcf38" path="res://scripts/Vfx/OneShotAnimatedVfx.cs" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://qply6gr761k3" path="res://images/sprite/map/YuumaMap/blood_splash_000-strip.png" id="2_tex"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0"]
@@ -76,7 +76,7 @@ animations = [{
 
 [node name="YuumaBloodSplash000" type="AnimatedSprite2D"]
 texture_filter = 1
-scale = Vector2(4, 4)
+scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_main")
 autoplay = "default"
 centered = false
