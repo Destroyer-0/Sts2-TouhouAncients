@@ -191,9 +191,9 @@ public sealed class ToutetsuYuumaMonster : TouhouAncientMonsterBase
             }
         }
         
-        await Cmd.Wait(0.5f);
         // 释放无尽贪妄后，激活背景血池远/中/近三层血手序列帧（传入全场角色用于与玩家及 Boss 脚底 Y-Sort）
         (NCombatRoom.Instance?.Background?.FindChild("HandSpawner", true, false) as YuumaBloodHandSpawner)?.StartSpawning(base.CombatState.Creatures);
+        await Cmd.Wait(0.5f);
         Anim.TriggerIdleLoop();
     }
 
@@ -357,6 +357,13 @@ public sealed class ToutetsuYuumaMonster : TouhouAncientMonsterBase
             .WithAttackerFx(null, AttackSfx)
             .WithHitCount(_chaosHellCombo)
             .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitVfxNode(t =>
+            {
+                if (t.GetCreatureNode() is not { } node) return null;
+                Node2D vfx = PreloadManager.Cache.GetScene("res://scenes/vfx/yuuma_blood_splash_000.tscn").Instantiate<Node2D>();
+                vfx.TreeEntered += () => vfx.GlobalPosition = node.GetBottomOfHitbox();
+                return vfx;
+            })
             .Execute(null);
         await Cmd.Wait(0.75f);
 

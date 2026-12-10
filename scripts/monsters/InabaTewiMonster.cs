@@ -174,7 +174,7 @@ public sealed class InabaTewiMonster : TouhouAncientMonsterBase
             .WithHitCount(IntoTheTrapHits)
             .FromMonster(this)
             .WithAttackerFx(null, $"event:/sfx/enemy/enemy_attacks/turret_operator/turret_operator_attack")
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_scratch_impact")
             .Execute(null);
 
         await PowerCmd.Apply<StrengthPower>(

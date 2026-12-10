@@ -243,12 +243,12 @@ public sealed class YorigamiJoonMonster : TouhouAncientMonsterBase
         StartWealthGlyphs();
         await Cmd.Wait(0.5f);
         var pos = base.Creature.GetCreatureNode().VfxSpawnPosition;
-        VfxCmd.PlayVfx(pos, "vfx/vfx_coin_explosion_regular", NCombatRoom.Instance?.CombatVfxContainer);
+        VfxCmd.PlayVfx(pos, "vfx/vfx_coin_explosion_jumbo", NCombatRoom.Instance?.CombatVfxContainer);
         SfxCmd.Play("event:/sfx/ui/gold/gold_2");
 
         await PowerCmd.Apply<RoyaltiesPower>(new ThrowingPlayerChoiceContext(), targets, BubbleQueenRoyalties, base.Creature, null);
         await Cmd.Wait(1.1f);
-        VfxCmd.PlayVfx(pos, "vfx/vfx_coin_explosion_regular", NCombatRoom.Instance?.CombatVfxContainer);
+        VfxCmd.PlayVfx(pos, "vfx/vfx_coin_explosion_jumbo", NCombatRoom.Instance?.CombatVfxContainer);
         SfxCmd.Play("event:/sfx/ui/gold/gold_2");
         await Cmd.Wait(0.6f);
         StopWealthGlyphs();

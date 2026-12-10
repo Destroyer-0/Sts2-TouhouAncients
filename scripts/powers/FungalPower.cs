@@ -30,7 +30,10 @@ public class FungalPower : TouhouAncientPowerModel
     public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source, bool wasRemovalPrevented, float deathAnimLength)
     {
         if (creature != base.Owner) return;
-        
+
+        // 死亡时才触发，forceIfDead 否则被 IsDead 拦掉
+        VfxCmd.PlayOnCreatureCenter(base.Owner, "vfx/vfx_spore_impact", forceIfDead: true);
+
         // 每个玩家的弃牌堆随机位置加入孢子心灵
         foreach (Player player in base.Owner.CombatState!.Players)
         {

@@ -273,25 +273,30 @@ public sealed class YorigamiShionMonster : TouhouAncientMonsterBase
     }
 
     /// <summary>
-    /// 绝对输家：给予场上所有单位灾厄。
+    /// 绝对输家：玩家侧正常灾厄，怪物侧（含紫苑）灾厄层数 × 玩家人数。
     /// </summary>
     private async Task AbsoluteLoserMove(IReadOnlyList<Creature> targets)
     {
         Anim.Trigger("spell");
-        // 给所有敌人（包括女苑如果还活着）施加灾厄
-        var allys = base.CombatState.Allies.Where(c => !c.IsDead).ToList();
-        allys.Add(Creature);
+        var playerSide = base.CombatState.Allies.Where(c => !c.IsDead).ToList();
+        var monsterSide = base.CombatState.Enemies.Where(c => !c.IsDead).ToList();
+
         SfxCmd.Play("event:/sfx/characters/attack_fire");
-        foreach (var target in allys)
-        {
-            NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NGroundFireVfx.Create(Creature, VfxColor.Blue));
-        }
-        ScatterNegativeGlyphs(targets, count: 18, scatterRadius: 280f);
+        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NGroundFireVfx.Create(Creature, VfxColor.Blue));
+
+        // 符文按实际受影响的单位播，否则怪物侧看不到
+        var affected = playerSide.Concat(monsterSide).ToList();
+        ScatterNegativeGlyphs(affected, count: 18, scatterRadius: 280f);
         await Cmd.Wait(0.25f);
-        ScatterNegativeGlyphs(targets, count: 18, scatterRadius: 340f);
+        ScatterNegativeGlyphs(affected, count: 18, scatterRadius: 340f);
         await Cmd.Wait(0.25f);
 
-        await PowerCmd.Apply<DoomPower>(new ThrowingPlayerChoiceContext(), allys, AbsoluteLoserDoom, base.Creature, null);
+        var choiceContext = new ThrowingPlayerChoiceContext();
+        if (playerSide.Count > 0)
+            await PowerCmd.Apply<DoomPower>(choiceContext, playerSide, AbsoluteLoserDoom, base.Creature, null);
+        if (monsterSide.Count > 0)
+            await PowerCmd.Apply<DoomPower>(choiceContext, monsterSide,
+                AbsoluteLoserDoom * base.CombatState.Players.Count, base.Creature, null);
 
         await Cmd.Wait(1f);
     }

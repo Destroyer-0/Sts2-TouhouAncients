@@ -33,6 +33,7 @@ public class YamaPunishment : TouhouAncientCards
         if (origin == null) return;                    // 战斗中生成的副本没有牌组原件
         if (origin.Pile?.Type != PileType.Deck) return;
 
+        VfxCmd.PlayOnCreatureCenter(Owner.Creature, VfxCmd.chainPath);
         await CardPileCmd.RemoveFromDeck(origin, showPreview: false);
     }
 }
