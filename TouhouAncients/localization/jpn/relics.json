@@ -276,7 +276,7 @@
   "TOUHOUANCIENTS-HISOU_SWORD.flavor": "相手の気質さえ見抜く、天人にしか扱いきれない武器。",
 
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.title": "天罰の石柱",
-  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "[orange]スキル[/orange]をプレイするたび[gold]要石[/gold]を突き立て、[orange]アタック[/orange]をプレイするたび[gold]要石[/gold]を引き抜いて敵全体に[blue]{Damage}[/blue]ダメージを与え、この戦闘中[gold]要石[/gold]のダメージを[blue]{ExtraDamage}[/blue]増加させる。",
+  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "スキルをプレイするたび[gold]要石[/gold]を突き立て、アタックをプレイするたび[gold]要石[/gold]を引き抜いて敵全体に[blue]{Damage}[/blue]ダメージを与え、この戦闘中[gold]要石[/gold]のダメージを[blue]{ExtraDamage}[/blue]増加させる。",
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.flavor": "地震を起こす大鯰を抑え込むためのもの……もっとも、プレオンにそんなものは存在しないが。",
   
   "TOUHOUANCIENTS-HOLY_ARMOR.title": "天賜の甲冑",
@@ -776,7 +776,7 @@
   "TOUHOUANCIENTS-ECHO_MICROPHONE.title": "エコーマイク",
   "TOUHOUANCIENTS-ECHO_MICROPHONE.description": "入手時、Xコストでないカードを最大[blue]{Cards}[/blue]枚選び、[purple]{EnchantmentName}[/purple]で[gold]エンチャント[/gold]する。",
   "TOUHOUANCIENTS-ECHO_MICROPHONE.eventDescription": "Xコストでないカードを最大[blue]{Cards}[/blue]枚選び、[purple]{EnchantmentName}[/purple]で[gold]エンチャント[/gold]する。",
-  "TOUHOUANCIENTS-ECHO_MICROPHONE.flavor": "反響化した。反響化だ。",
+  "TOUHOUANCIENTS-ECHO_MICROPHONE.flavor": "「朝早くから山彦と一緒に叫んでみよう。『ヤッホー！！！~~~~』」",
 
   "TOUHOUANCIENTS-IRIDESCENT_DREAM.title": "虹光の夢",
   "TOUHOUANCIENTS-IRIDESCENT_DREAM.description": "入手時、{StarterRelic.StringValue:cond:[gold]{StarterRelic}[/gold]を[gold]{UpgradedRelic}[/gold]に置き換え|初期[gold]遺物[/gold]をその[gold]エンシェント[/gold]版に置き換え}、{StarterCard.StringValue:cond:[gold]{StarterCard}[/gold]|初期カード1枚}を[gold]デッキ[/gold]から取り除く。",

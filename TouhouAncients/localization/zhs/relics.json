@@ -252,8 +252,8 @@
   "TOUHOUANCIENTS-MYSTIC_FORTUNE_PEACH.flavor": "天界的桃子真好吃！",
 
   "TOUHOUANCIENTS-CURSE_BREAKER_QI.title": "天衍苦厄",
-  "TOUHOUANCIENTS-CURSE_BREAKER_QI.description": "拾起时，获得[blue]9[/blue]张随机[red]诅咒[/red]。你可以打出原本不能打出的[red]诅咒牌[/red]。每场战斗每张[red]诅咒牌[/red]首次被打出时，获得[blue]1[/blue][gold]力量[/gold]、{Energy:energyIcons()}并抽[blue]3[/blue]张牌。",
-  "TOUHOUANCIENTS-CURSE_BREAKER_QI.eventDescription": "获得[blue]9[/blue]张随机[red]诅咒[/red]。你可以打出原本不能打出的[red]诅咒牌[/red]。每场战斗每张[red]诅咒牌[/red]首次被打出时，获得[blue]1[/blue][gold]力量[/gold]、{Energy:energyIcons()}并抽[blue]3[/blue]张牌。",
+  "TOUHOUANCIENTS-CURSE_BREAKER_QI.description": "拾起时，获得[blue]9[/blue]张随机[red]诅咒[/red]。你可以打出原本不能打出的[red]诅咒牌[/red]。每场战斗每张[red]诅咒牌[/red]首次被打出时，获得[blue]1[/blue]点[gold]力量[/gold]、{Energy:energyIcons()}并抽[blue]3[/blue]张牌。",
+  "TOUHOUANCIENTS-CURSE_BREAKER_QI.eventDescription": "获得[blue]9[/blue]张随机[red]诅咒[/red]。你可以打出原本不能打出的[red]诅咒牌[/red]。每场战斗每张[red]诅咒牌[/red]首次被打出时，获得[blue]1[/blue][gold]点力量[/gold]、{Energy:energyIcons()}并抽[blue]3[/blue]张牌。",
   "TOUHOUANCIENTS-CURSE_BREAKER_QI.flavor": "天人的强运就连最凶恶的厄神的厄运都能镇压。",
 
   "TOUHOUANCIENTS-FIRMAMENT_SASH.title": "天穹裙带",
@@ -276,7 +276,7 @@
   "TOUHOUANCIENTS-HISOU_SWORD.flavor": "足以洞察对方气质，只有天人才能完全掌握的武器。",
 
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.title": "天罚石柱",
-  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "打出[orange]技能牌[/orange]时插下[gold]要石[/gold]，打出[orange]攻击牌[/orange]时拔出[gold]要石[/gold]，对所有敌人造成[blue]{Damage}[/blue]点伤害，并使[gold]要石[/gold]在本场战斗伤害提高[blue]{ExtraDamage}[/blue]。",
+  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "打出技能牌时插下[gold]要石[/gold]，打出攻击牌时拔出[gold]要石[/gold]，对所有敌人造成[blue]{Damage}[/blue]点伤害，并使[gold]要石[/gold]在本场战斗伤害提高[blue]{ExtraDamage}[/blue]。",
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.flavor": "用来镇压引发地震的大鲶鱼……虽然先子星并没有这种东西。",
   
   "TOUHOUANCIENTS-HOLY_ARMOR.title": "天赐甲胄",
