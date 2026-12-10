@@ -3826,3 +3826,16 @@ zhs 改为：拾起时获得最大生命；受到未被格挡伤害时失去最�
 - 金币数量由 `GoldVar(75)` 提供，三语均用 `{Gold}` 动态变量，不硬编码数值。
 - `金币`→`Gold` / 「ゴールド」沿用既有遗物写法（`YISHIXINGQILE`、`GIFT_FROM_MOUNTAIN`）。
 - `.title` / `.flavor` 未改动。
+
+---
+
+## 回音喇叭 `ECHO_MICROPHONE` flavor 补译（2026-12-10）
+
+zhs 补上 flavor，eng / jpn 随之补译（旧 eng 为空串、旧 jpn `反響化した。反響化だ。` 作废）。
+
+| 字段 | English | 日本語 |
+|------|---------|--------|
+| `.flavor` | `Get up early and shout along with the yamabiko: "Yahoo!!!~~~~"` | `「朝早くから山彦と一緒に叫んでみよう。『ヤッホー！！！~~~~』」` |
+
+> 「山彦」保留 `yamabiko`，与附魔 `ECHO` 的 `YaHoo!!` / 「YeHaa!!」同梗，不意译成 `mountain echo`。
+> 与「回音话筒 → 回音喇叭」的标题校准同属 `ECHO_MICROPHONE` 的后续修正。
