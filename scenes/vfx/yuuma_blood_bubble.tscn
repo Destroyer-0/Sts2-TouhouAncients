@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://6ouo17vuud04"]
+
+[ext_resource type="Script" uid="uid://ckkuggk6f6i66" path="res://scripts/Vfx/NYuumaBloodParticleField.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cn780qq6bp1wh" path="res://images/sprite/yuuma/blood_bubble-strip.png" id="2_bubble"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_bubble"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_817r3"]
+offsets = PackedFloat32Array(0, 0.1, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wr6sv"]
+gradient = SubResource("Gradient_817r3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2awbi"]
+lifetime_randomness = 0.25
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(200, 80, 1)
+direction = Vector3(0, -1, 0)
+spread = 70.0
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 3.0
+color_ramp = SubResource("GradientTexture1D_wr6sv")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="YuumaBloodBubble" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Bubble" type="GPUParticles2D" parent="."]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_bubble")
+amount = 10
+texture = ExtResource("2_bubble")
+lifetime = 0.75
+process_material = SubResource("ParticleProcessMaterial_2awbi")

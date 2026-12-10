@@ -1,0 +1,78 @@
+[gd_scene load_steps=12 format=3 uid="uid://ddk73s6ogq31"]
+
+[ext_resource type="Script" uid="uid://ckkuggk6f6i66" path="res://scripts/Vfx/NYuumaBloodParticleField.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cfwk6b36c8jlb" path="res://images/sprite/yuuma/blood_boiling-strip.png" id="2_boil"]
+[ext_resource type="Texture2D" uid="uid://d2yykog4qjtyg" path="res://images/sprite/yuuma/blood_foaming-strip.png" id="3_foam"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_boil"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_boil"]
+offsets = PackedFloat32Array(0, 0.1, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_boil"]
+gradient = SubResource("Gradient_boil")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_boil"]
+lifetime_randomness = 0.25
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(200, 80, 1)
+direction = Vector3(0, -1, 0)
+spread = 70.0
+gravity = Vector3(0, 0, 0)
+scale_min = 1.4
+scale_max = 2.2
+color_ramp = SubResource("GradientTexture1D_boil")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_foam"]
+particles_animation = true
+particles_anim_h_frames = 9
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_jj2f2"]
+offsets = PackedFloat32Array(0, 0.1, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ffkpf"]
+gradient = SubResource("Gradient_jj2f2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fr43b"]
+lifetime_randomness = 0.25
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(200, 80, 1)
+direction = Vector3(0, -1, 0)
+spread = 70.0
+gravity = Vector3(0, 0, 0)
+scale_min = 1.4
+scale_max = 2.2
+color_ramp = SubResource("GradientTexture1D_ffkpf")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="YuumaBloodGround" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Boiling" type="GPUParticles2D" parent="."]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_boil")
+amount = 4
+texture = ExtResource("2_boil")
+lifetime = 0.75
+process_material = SubResource("ParticleProcessMaterial_boil")
+
+[node name="Foaming" type="GPUParticles2D" parent="."]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_foam")
+amount = 5
+texture = ExtResource("3_foam")
+lifetime = 0.85
+process_material = SubResource("ParticleProcessMaterial_fr43b")

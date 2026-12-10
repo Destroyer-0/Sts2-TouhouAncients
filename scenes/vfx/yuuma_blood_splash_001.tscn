@@ -62,7 +62,7 @@ animations = [{
 
 [node name="YuumaBloodSplash001" type="AnimatedSprite2D"]
 texture_filter = 1
-scale = Vector2(4, 4)
+scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_main")
 autoplay = "default"
 frame = 6

@@ -1,0 +1,126 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/Vfx/NYuumaBloodParticleField.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dgjwtb506jsyy" path="res://images/sprite/yuuma/blood_aura000-strip.png" id="2_aura0"]
+[ext_resource type="Texture2D" uid="uid://c3u2iro6i54jr" path="res://images/sprite/yuuma/blood_aura001-strip.png" id="3_aura1"]
+[ext_resource type="Texture2D" uid="uid://dg3r7g5ee82tk" path="res://images/sprite/yuuma/blood_aura002-strip.png" id="4_aura2"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aura0"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_aura0"]
+offsets = PackedFloat32Array(0, 0.12, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.65, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_aura0"]
+gradient = SubResource("Gradient_aura0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aura0"]
+lifetime_randomness = 0.25
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(55, 45, 1)
+direction = Vector3(0, -1, 0)
+spread = 30.0
+initial_velocity_min = 5.0
+initial_velocity_max = 16.0
+gravity = Vector3(0, -12, 0)
+scale_min = 1.0
+scale_max = 1.5
+color_ramp = SubResource("GradientTexture1D_aura0")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aura1"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_aura1"]
+offsets = PackedFloat32Array(0, 0.12, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.65, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_aura1"]
+gradient = SubResource("Gradient_aura1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aura1"]
+lifetime_randomness = 0.3
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(60, 55, 1)
+direction = Vector3(0, -1, 0)
+spread = 32.0
+initial_velocity_min = 6.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, -14, 0)
+scale_min = 0.95
+scale_max = 1.45
+color_ramp = SubResource("GradientTexture1D_aura1")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aura2"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_aura2"]
+offsets = PackedFloat32Array(0, 0.12, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.65, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_aura2"]
+gradient = SubResource("Gradient_aura2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aura2"]
+lifetime_randomness = 0.25
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(45, 65, 1)
+direction = Vector3(0, -1, 0)
+spread = 26.0
+initial_velocity_min = 5.0
+initial_velocity_max = 18.0
+gravity = Vector3(0, -16, 0)
+scale_min = 1.05
+scale_max = 1.55
+color_ramp = SubResource("GradientTexture1D_aura2")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="YuumaBloodAura" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Aura0" type="GPUParticles2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -105)
+emitting = false
+amount = 2
+texture = ExtResource("2_aura0")
+material = SubResource("CanvasItemMaterial_aura0")
+process_material = SubResource("ParticleProcessMaterial_aura0")
+lifetime = 0.7
+
+[node name="Aura1" type="GPUParticles2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -110)
+emitting = false
+amount = 2
+texture = ExtResource("3_aura1")
+material = SubResource("CanvasItemMaterial_aura1")
+process_material = SubResource("ParticleProcessMaterial_aura1")
+lifetime = 0.8
+
+[node name="Aura2" type="GPUParticles2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -100)
+emitting = false
+amount = 2
+texture = ExtResource("4_aura2")
+material = SubResource("CanvasItemMaterial_aura2")
+process_material = SubResource("ParticleProcessMaterial_aura2")
+lifetime = 0.9
