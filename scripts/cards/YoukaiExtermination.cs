@@ -86,6 +86,7 @@ public class YoukaiExtermination : TouhouAncientCards
             .WithHitCount(DynamicVars.Repeat.IntValue)
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
+            .WithHitFx(VfxCmd.thrashPath)
             .Execute(choiceContext);
 
         int kills = fatalStates.Count(x => x is { Value: true, Key.IsDead: true });

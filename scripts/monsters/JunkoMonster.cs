@@ -140,7 +140,7 @@ public sealed class JunkoMonster : TouhouAncientMonsterBase
     {
         await DamageCmd.Attack(CeaselessCraneDamage)
             .FromMonster(this)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx(VfxCmd.giantHorizontalSlashPath)
             .Execute(null);
         if (_phaseTwo) return;
         await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), base.Creature, CeaselessCraneStrength,

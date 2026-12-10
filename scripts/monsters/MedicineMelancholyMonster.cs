@@ -97,6 +97,7 @@ public sealed class MedicineMelancholyMonster : TouhouAncientMonsterBase
     {
         TalkCmd.Play(_snowAppleLine, base.Creature, VfxColor.Purple, VfxDuration.VeryLong);
 
+        VfxCmd.PlayOnCreatureCenters(targets, "vfx/vfx_spore_impact");
         var choiceContext = new ThrowingPlayerChoiceContext();
         await PowerCmd.Apply<WeakPower>(choiceContext, targets, SnowAppleWeak, base.Creature, null);
         await PowerCmd.Apply<VulnerablePower>(choiceContext, targets, SnowAppleVulnerable, base.Creature, null);
