@@ -27,7 +27,8 @@ public class FakeDreamFantasyPower: TouhouAncientPowerModel
     {
         if (target == null) return 0;
         if (!GetInternalData<Data>().CreatureHpDictionary.TryGetValue(target, out var value)) return 0;
-        return Math.Ceiling(value / 12);
+        // 与 DreamNatureIntent 的显示公式保持一致：向上取整 + 最少 2 点
+        return Math.Max(2m, Math.Ceiling(value / 12m));
     }
 
     public void SetCreatureHp(Creature creature, decimal value)

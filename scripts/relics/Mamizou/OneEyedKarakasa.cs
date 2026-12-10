@@ -12,9 +12,9 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Models.RelicPools;
-using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
+using TouhouAncients.Scripts.CmdUtils;
 using TouhouAncients.Scripts.powers;
 
 namespace TouhouAncients.Scripts.relics;
@@ -99,13 +99,6 @@ public class OneEyedKarakasa : TouhouAncientRelics
         _strengthLostThisTurn.Clear();
     }
 
-    /// <summary>意图总伤害：多段攻击为单段伤害×段数，且已计入当前力量修正。</summary>
-    private static int GetIntentDamage(Creature enemy)
-    {
-        if (enemy.Monster == null || enemy.CombatState == null) return 0;
-
-        var targets = enemy.CombatState.PlayerCreatures;
-        return enemy.Monster.NextMove.Intents.OfType<AttackIntent>()
-            .Sum(intent => intent.GetTotalDamage(targets, enemy));
-    }
+    /// <summary>意图总伤害：多段为单段×段数，已计入力量/虚弱/易伤等修正，受击者取遗物主人。</summary>
+    private int GetIntentDamage(Creature enemy) => IntentDamageCmd.Total(enemy, base.Owner.Creature);
 }

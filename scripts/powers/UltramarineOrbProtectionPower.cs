@@ -7,7 +7,6 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
@@ -17,6 +16,7 @@ using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
+using TouhouAncients.Scripts.CmdUtils;
 using TouhouAncients.Scripts.Ui;
 
 namespace TouhouAncients.Scripts.powers;
@@ -183,7 +183,7 @@ public sealed class UltramarineOrbProtectionPower : TouhouAncientPowerModel
     private bool ComputeLethal(ICombatState combatState)
     {
         Creature creature = base.Owner;
-        if (creature.Player is not { } player) return false;
+        if (creature.Player is null) return false;
 
         int hp = creature.CurrentHp;
         int block = creature.Block;
@@ -200,14 +200,13 @@ public sealed class UltramarineOrbProtectionPower : TouhouAncientPowerModel
             IReadOnlyList<AbstractIntent> intents = monster.NextMove.Intents;
             for (int n = 0; n < intents.Count; n++)
             {
-                if (intents[n] is not AttackIntent { DamageCalc: { } damageCalc } intent) continue;
+                if (intents[n] is not AttackIntent attack) continue;
 
                 // 走完整 Hook 管线：力量/虚弱/易伤/无实体上限都在这里面
-                decimal perHit = Hook.ModifyDamage(player.RunState, combatState, creature, enemy, damageCalc(),
-                    ValueProp.Move, null, null, ModifyDamageHookType.All, CardPreviewMode.None, out _);
+                decimal perHit = IntentDamageCmd.PerHit(attack, enemy, creature);
                 if (perHit <= 0m) continue;
 
-                for (int i = 0, hits = Math.Max(1, intent.Repeats); i < hits; i++)
+                for (int i = 0, hits = Math.Max(1, attack.Repeats); i < hits; i++)
                 {
                     // 与 DamageBlockInternal / LoseHpInternal 的取整方式保持一致
                     decimal blocked = Math.Min(block, perHit);
