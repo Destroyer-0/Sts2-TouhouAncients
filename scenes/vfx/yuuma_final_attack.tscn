@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" uid="uid://cctvmfi82x4ao" path="res://images/sprite/yuuma/final_attack_a-strip.png" id="1_texa"]
+[ext_resource type="Texture2D" uid="uid://bysjvcmupeow" path="res://images/sprite/yuuma/final_attack_b-strip.png" id="2_texb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0"]
+atlas = ExtResource("1_texa")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0"]
+atlas = ExtResource("2_texb")
+region = Rect2(0, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1"]
+atlas = ExtResource("2_texb")
+region = Rect2(192, 0, 192, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_final"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0")
+}],
+"loop": false,
+"name": &"a",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1")
+}],
+"loop": true,
+"name": &"b",
+"speed": 6.0
+}]
+
+[node name="YuumaFinalAttack" type="AnimatedSprite2D"]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_final")
+animation = &"a"
+autoplay = "a"
+offset = Vector2(0, -49)
