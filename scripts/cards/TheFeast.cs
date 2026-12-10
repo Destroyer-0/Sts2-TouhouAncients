@@ -4,11 +4,13 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Powers;
+using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.cards;
 
@@ -72,13 +74,28 @@ public class TheFeast : TouhouAncientCards
         var actualMin = Math.Min(min, eligibleCards.Count);
         var actualMax = Math.Min(max, eligibleCards.Count);
         var prefs = new CardSelectorPrefs(base.SelectionScreenPrompt, actualMin, actualMax);
+
+        // 血海仪式演到巨影+血雾再弹选牌，收牌后自行收尾（尖啸、淡出）
+        NYuumaBloodRitualVfx? ritual = NYuumaBloodRitualVfx.Create(player.Creature);
+        if (ritual != null)
+        {
+            await ritual.StartAsync();
+            await ritual.SummonAsync();
+        }
+
+        await Cmd.Wait(0.5f);
         var selected = (await CardSelectCmd.FromSimpleGrid(
             choiceContext,
             eligibleCards,
             player,
             prefs
             )).ToList();
-        
+
+        if (ritual != null)
+        {
+            _ = TaskHelper.RunSafely(ritual.FinishAsync());
+        }
+
         VfxCmd.PlayOnCreatureCenter(base.Owner.Creature, "vfx/vfx_bloody_impact");
         VfxCmd.PlayOnCreatureCenter(base.Owner.Creature, "vfx/vfx_bite");
         foreach (var card in selected)
