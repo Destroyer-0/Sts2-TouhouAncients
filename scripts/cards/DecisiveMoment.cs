@@ -7,8 +7,8 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
-using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using TouhouAncients.Scripts.CmdUtils;
 using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.cards;
@@ -35,8 +35,7 @@ public class DecisiveMoment() : TouhouAncientCards(1, CardType.Quest, CardRarity
 
             return base.CombatState.HittableEnemies.Any((Creature e) =>
                 e.Monster is { IntendsToAttack: true }
-                && e.Monster?.NextMove.Intents.OfType<AttackIntent>()
-                    .Sum(intent => intent.GetTotalDamage(CombatState.PlayerCreatures, e)) >= Owner.Creature.CurrentHp);
+                && IntentDamageCmd.Total(e, Owner.Creature) >= Owner.Creature.CurrentHp);
         }
     }
 
@@ -47,8 +46,7 @@ public class DecisiveMoment() : TouhouAncientCards(1, CardType.Quest, CardRarity
         if (cardPlay.Target is not { Monster: { } monster } target) return;
 
         bool attacking = monster.IntendsToAttack;
-        int damage = monster.NextMove.Intents.OfType<AttackIntent>()
-            .Sum(intent => intent.GetTotalDamage(CombatState.PlayerCreatures, target));
+        int damage = IntentDamageCmd.Total(target, Owner.Creature);
         bool perfect = damage >= Owner.Creature.CurrentHp;
 
         // 先拍：合焦 → 白闪，闪光瞬间拓印，拓完才把照片发出来
