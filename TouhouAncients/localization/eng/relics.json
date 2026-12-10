@@ -276,7 +276,7 @@
   "TOUHOUANCIENTS-HISOU_SWORD.flavor": "A weapon capable of reading an opponent's temperament, one that only a celestial can fully master.",
 
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.title": "Heavenly Punishment Pillar",
-  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "Whenever you play a [orange]Skill[/orange], plant a [gold]Keystone[/gold]. Whenever you play an [orange]Attack[/orange], uproot the [gold]Keystone[/gold], dealing [blue]{Damage}[/blue] damage to ALL enemies and increasing the [gold]Keystone[/gold]'s damage by [blue]{ExtraDamage}[/blue] this combat.",
+  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "Whenever you play a Skill, plant a [gold]Keystone[/gold]. Whenever you play an Attack, uproot the [gold]Keystone[/gold], dealing [blue]{Damage}[/blue] damage to ALL enemies and increasing the [gold]Keystone[/gold]'s damage by [blue]{ExtraDamage}[/blue] this combat.",
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.flavor": "Used to suppress the Oo-Namazu that causes earthquakes... not that Preon has any of those.",
   
   "TOUHOUANCIENTS-HOLY_ARMOR.title": "Heavenly Armor",
@@ -776,7 +776,7 @@
   "TOUHOUANCIENTS-ECHO_MICROPHONE.title": "Echo Microphone",
   "TOUHOUANCIENTS-ECHO_MICROPHONE.description": "Upon pickup, choose up to [blue]{Cards}[/blue] non-X-cost cards and [gold]enchant[/gold] them with [purple]{EnchantmentName}[/purple].",
   "TOUHOUANCIENTS-ECHO_MICROPHONE.eventDescription": "Choose up to [blue]{Cards}[/blue] non-X-cost cards and [gold]enchant[/gold] them with [purple]{EnchantmentName}[/purple].",
-  "TOUHOUANCIENTS-ECHO_MICROPHONE.flavor": "",
+  "TOUHOUANCIENTS-ECHO_MICROPHONE.flavor": "Get up early and shout along with the yamabiko: \"Yahoo!!!~~~~\"",
 
   "TOUHOUANCIENTS-IRIDESCENT_DREAM.title": "Iridescent Dream",
   "TOUHOUANCIENTS-IRIDESCENT_DREAM.description": "Upon pickup, {StarterRelic.StringValue:cond:replace [gold]{StarterRelic}[/gold] with [gold]{UpgradedRelic}[/gold]|replace your Starter [gold]Relic[/gold] with its [gold]Ancient[/gold] version}, and remove {StarterCard.StringValue:cond:[gold]{StarterCard}[/gold]|a Starter card} from your [gold]Deck[/gold].",
