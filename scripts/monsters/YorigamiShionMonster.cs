@@ -191,7 +191,7 @@ public sealed class YorigamiShionMonster : TouhouAncientMonsterBase
                 return;
             }
 
-            TalkCmd.Play(_joonDefeatedLine, base.Creature, VfxColor.Purple, VfxDuration.VeryLong);
+            TalkCmd.Play(_joonDefeatedLine, base.Creature, VfxColor.Purple, VfxDuration.Standard);
             SetMoveImmediate(StunnedState, forceTransition: true);
         }
     }
@@ -307,7 +307,7 @@ public sealed class YorigamiShionMonster : TouhouAncientMonsterBase
     private async Task StunnedMove(IReadOnlyList<Creature> targets)
     {
         await Cmd.Wait(0.1f);
-        TalkCmd.Play(_absoluteLoserLine, base.Creature, VfxColor.Purple, VfxDuration.VeryLong);
+        TalkCmd.Play(_absoluteLoserLine, base.Creature, VfxColor.Purple);
         VfxCmd.PlayOnCreatureCenter(Creature, "vfx/vfx_scream");
         float scale = 2f;
         NGroundFireVfx nGroundFireVfx = NGroundFireVfx.Create(Creature,VfxColor.Blue);

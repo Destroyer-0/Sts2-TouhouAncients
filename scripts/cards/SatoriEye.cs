@@ -45,8 +45,6 @@ public class SatoriEye : TouhouAncientCards
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        // 卡牌没有图标闪光，改让给它发牌的第三只眼遗物闪一下做反馈
-        Owner.GetRelic<TheThirdEye>()?.Flash();
         await SatoriScryCmd.SatoriScry(Owner, 5, choiceContext);
         EnergyCost.AddThisTurn(DynamicVars.Energy.IntValue);
     }

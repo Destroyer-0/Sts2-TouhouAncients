@@ -24,7 +24,7 @@ public sealed class ToutetsuYuumaEncounter : TouhouAncientEncounter
 
     public override float GetCameraScaling()
     {
-        return 0.8f;
+        return 0.85f;
     }
 
     public override string? BgmFileName => "Yuuma.mp3";

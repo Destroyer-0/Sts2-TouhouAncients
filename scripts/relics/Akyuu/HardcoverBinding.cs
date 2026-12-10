@@ -18,7 +18,7 @@ namespace TouhouAncients.Scripts.relics.Akyuu;
 [Pool(typeof(EventRelicPool))]
 public class HardcoverBinding : TouhouAncientRelics
 {
-    private const int MaxCards = 4;
+    private const int MaxCards = 5;
 
     private int _timesUsed;
 
