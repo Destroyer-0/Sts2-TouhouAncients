@@ -30,18 +30,18 @@ public partial class NYuumaBloodRitualVfx : Node2D
     private const string FinalAttackAnimLoop = "b";
 
     /// <summary>打出 → 血柱爆发。</summary>
-    private const float PoleDelay = 0.25f;
+    private const float PoleDelay = 0.15f;
 
-    private const float PoleGrowDuration = 0.25f;
+    private const float PoleGrowDuration = 0.15f;
 
-    /// <summary>血柱满宽保持，快速模式 1 秒。</summary>
-    private const float PoleHoldFast = 1f;
-    private const float PoleHoldStandard = 1.25f;
+    /// <summary>血柱满宽保持时长。</summary>
+    private const float PoleHoldFast = 0.5f;
+    private const float PoleHoldStandard = 0.65f;
 
-    private const float PoleShrinkDuration = 0.25f;
+    private const float PoleShrinkDuration = 0.15f;
 
     /// <summary>血柱消失 → 巨影切换到循环帧并起血雾。</summary>
-    private const float AuraDelay = 0.25f;
+    private const float AuraDelay = 0.15f;
 
     private const float FadeOutDuration = 1f;
 
@@ -51,12 +51,18 @@ public partial class NYuumaBloodRitualVfx : Node2D
     /// <summary>vfx_scream 在巨影贴图本地的嘴巴位置（格内坐标 95,51 → 相对脚底锚点）。</summary>
     private static readonly Vector2 ScreamLocalOffset = new(-1f, -62f);
 
+    // 按贴图可见底边与缩放范围补偿，保证后排底边 <= 0、前排底边 >= 0（血柱底部为 y = 0）
+    private const float BubbleBackOffsetY = -49f;
+    private const float BubbleFrontOffsetY = 40f;
+    private const float BoilingFrontOffsetY = 15f;
+
     private AnimatedSprite2D? _pole;
     private AnimatedSprite2D? _finalAttack;
     private NYuumaBloodParticleField? _ground;
     private NYuumaBloodParticleField? _aura;
     private NYuumaBloodParticleField? _bubbleBack;
     private NYuumaBloodParticleField? _bubbleFront;
+    private GpuParticles2D? _boilingFront;
 
     /// <summary>血海：位于后排最底层，低于玩家与巨影。</summary>
     private NYuumaBloodParticleField? _flood;
@@ -101,7 +107,7 @@ public partial class NYuumaBloodRitualVfx : Node2D
     {
         // 后排：血海在最底层（低于玩家与巨影），其上依次是后排血泡、脚底沸腾/泡沫
         _flood = AddChildScene<NYuumaBloodParticleField>(FloodScenePath, this);
-        _bubbleBack = AddChildScene<NYuumaBloodParticleField>(BubbleScenePath, this);
+        _bubbleBack = AddChildScene<NYuumaBloodParticleField>(BubbleScenePath, this, new Vector2(0f, BubbleBackOffsetY));
         _ground = AddChildScene<NYuumaBloodParticleField>(GroundScenePath, this);
     }
 
@@ -138,7 +144,14 @@ public partial class NYuumaBloodRitualVfx : Node2D
 
         _finalAttack = AddChildScene<AnimatedSprite2D>(FinalAttackScenePath, _frontRoot);
         _pole = AddChildScene<AnimatedSprite2D>(PoleScenePath, _frontRoot);
-        _bubbleFront = AddChildScene<NYuumaBloodParticleField>(BubbleScenePath, _frontRoot);
+        _bubbleFront = AddChildScene<NYuumaBloodParticleField>(BubbleScenePath, _frontRoot, new Vector2(0f, BubbleFrontOffsetY));
+        if (_ground?.GetNodeOrNull<GpuParticles2D>("Boiling")?.Duplicate() is GpuParticles2D boilingFront)
+        {
+            boilingFront.Name = "BoilingFront";
+            boilingFront.Position = new Vector2(0f, BoilingFrontOffsetY);
+            _frontRoot.AddChild(boilingFront);
+            _boilingFront = boilingFront;
+        }
         _aura = AddChildScene<NYuumaBloodParticleField>(AuraScenePath, _frontRoot);
 
         if (_finalAttack != null)
@@ -209,6 +222,8 @@ public partial class NYuumaBloodRitualVfx : Node2D
         _aura?.Stop();
         _bubbleBack?.Stop();
         _bubbleFront?.Stop();
+        if (_boilingFront != null && GodotObject.IsInstanceValid(_boilingFront))
+            _boilingFront.Emitting = false;
     }
 
     private async Task FadeOutFinalAttackAsync()
@@ -241,6 +256,8 @@ public partial class NYuumaBloodRitualVfx : Node2D
         _ground?.Start();
         _bubbleBack?.Start();
         _bubbleFront?.Start();
+        if (_boilingFront != null && GodotObject.IsInstanceValid(_boilingFront))
+            _boilingFront.Emitting = true;
 
         await Cmd.Wait(PoleDelay);
 
@@ -302,13 +319,16 @@ public partial class NYuumaBloodRitualVfx : Node2D
             this.QueueFreeSafely();
     }
 
-    private T? AddChildScene<T>(string path, Node parent) where T : Node
+    private T? AddChildScene<T>(string path, Node parent, Vector2? localPosition = null) where T : Node
     {
         if (!ResourceLoader.Exists(path))
             return null;
 
         if (PreloadManager.Cache.GetScene(path).Instantiate<T>(PackedScene.GenEditState.Disabled) is not { } node)
             return null;
+
+        if (localPosition.HasValue && node is Node2D node2D)
+            node2D.Position = localPosition.Value;
 
         // 直接 AddChild：CallDeferred 会推迟到帧末，子场景 _Ready 拿不到发射器
         parent.AddChild(node);

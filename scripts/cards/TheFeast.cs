@@ -83,7 +83,7 @@ public class TheFeast : TouhouAncientCards
             await ritual.SummonAsync();
         }
 
-        await Cmd.Wait(0.5f);
+        await Cmd.Wait(0.25f);
         var selected = (await CardSelectCmd.FromSimpleGrid(
             choiceContext,
             eligibleCards,
@@ -101,7 +101,7 @@ public class TheFeast : TouhouAncientCards
         foreach (var card in selected)
         {
             // 消耗牌并移至消耗堆
-            await CardCmd.Exhaust(choiceContext,card);
+            await CardCmd.Exhaust(choiceContext, card);
             // 获得2力量与1费
             await PowerCmd.Apply<StrengthPower>(choiceContext, player.Creature, DynamicVars["Strength"].BaseValue, player.Creature, null);
             await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, player);

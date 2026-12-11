@@ -208,7 +208,6 @@ public sealed class ToutetsuYuumaMonster : TouhouAncientMonsterBase
 
         Anim.Trigger("attack_2b");
         await Cmd.Wait(0.2f);
-
         NCombatRoom.Instance?.RadialBlur(VfxPosition.Right);
         await DamageCmd.Attack(CutHeartDamage)
             .FromMonster(this)
