@@ -54,13 +54,20 @@ texture = ExtResource("5_0xs5t")
 [node name="KokoroWorkshopButton" parent="." instance=ExtResource("4_41d2p")]
 layout_mode = 0
 anchors_preset = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 126.66699
-offset_bottom = 80.0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -36.0
+offset_top = 2.0
+offset_right = 141.45454
+offset_bottom = 124.0
+grow_horizontal = 1
+grow_vertical = 1
 pivot_offset = Vector2(88, 80)
 texture_normal = ExtResource("6_imb3e")
 ignore_texture_size = true
+stretch_mode = 0
 LocKey = "TOUHOUANCIENTS-HATA_NO_KOKORO_RECOMMEND"
 WorkshopId = "3815391933"
 
@@ -71,18 +78,25 @@ expand_mode = 1
 [node name="KogasaWorkshopButton" parent="." instance=ExtResource("4_41d2p")]
 layout_mode = 0
 anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = 0.0
 offset_top = 0.0
-offset_right = 320.0
-offset_bottom = 324.0
-scale = Vector2(0.3, 0.3)
-pivot_offset = Vector2(20, 20)
+offset_right = 127.0
+offset_bottom = 128.58751
+grow_horizontal = 1
+grow_vertical = 1
 texture_normal = ExtResource("7_1f1yt")
+ignore_texture_size = true
+stretch_mode = 0
 LocKey = "TOUHOUANCIENTS-TATARA_KOGASA_RECOMMEND"
 WorkshopId = "3748281484"
 
 [node name="TextureRect" parent="KogasaWorkshopButton" index="0"]
 texture = ExtResource("7_1f1yt")
+expand_mode = 1
 
 [editable path="TextureButton"]
 [editable path="KokoroWorkshopButton"]
