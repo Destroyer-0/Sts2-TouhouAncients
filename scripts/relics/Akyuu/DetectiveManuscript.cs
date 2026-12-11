@@ -69,7 +69,7 @@ public class DetectiveManuscript : TouhouAncientRelics
 
     // 照缓冲：排在 Late，让其它减伤先结算，已减到 0 时不白吃一次
     public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props,
-        Creature? dealer, CardModel? cardSource)
+        Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
         if (target != base.Owner.Creature || !IsArmed) return amount;
         return 0m;

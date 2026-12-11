@@ -52,13 +52,11 @@ public static class AncientMultiplayerVotePatch
         private static readonly FieldInfo PageIndex = AccessTools.Field(typeof(EventSynchronizer), "_pageIndex");
         private static readonly FieldInfo MessageBuffer = AccessTools.Field(typeof(EventSynchronizer), "_messageBuffer");
         private static readonly FieldInfo NetService = AccessTools.Field(typeof(EventSynchronizer), "_netService");
-        private static readonly FieldInfo Events = AccessTools.Field(typeof(EventSynchronizer), "_events");
         private static readonly MethodInfo ChooseOptionForEvent = AccessTools.Method(typeof(EventSynchronizer), "ChooseOptionForEvent")!;
 
         public static EventModel? GetCanonicalEvent(EventSynchronizer sync) => (EventModel?)CanonicalEvent.GetValue(sync);
         public static List<uint?> GetPlayerVotes(EventSynchronizer sync) => (List<uint?>)PlayerVotes.GetValue(sync)!;
         public static IPlayerCollection GetPlayerCollection(EventSynchronizer sync) => (IPlayerCollection)PlayerCollection.GetValue(sync)!;
-        public static List<EventModel> GetEvents(EventSynchronizer sync) => (List<EventModel>)Events.GetValue(sync)!;
         public static uint GetPageIndex(EventSynchronizer sync) => (uint)PageIndex.GetValue(sync)!;
         public static void SetPageIndex(EventSynchronizer sync, uint value) => PageIndex.SetValue(sync, value);
         public static RunLocationTargetedMessageBuffer GetMessageBuffer(EventSynchronizer sync) => (RunLocationTargetedMessageBuffer)MessageBuffer.GetValue(sync)!;
@@ -136,7 +134,7 @@ public static class AncientMultiplayerVotePatch
 
         // 标记"按玩家分别结算"：让 UI 跳过"随机选择"的投票动画/音效（此时没有随机抽取，
         // 每个玩家拿到的是自己投的遗物）。必须在执行任何选项前对所有实例置位。
-        foreach (var eventModel in SyncAccess.GetEvents(sync))
+        foreach (var eventModel in sync.Events)
         {
             if (eventModel is TouhouAncientBase ancient)
             {
@@ -181,10 +179,9 @@ public static class AncientMultiplayerVotePatch
     /// </summary>
     private static int GetCombatOptionIndex(EventSynchronizer sync)
     {
-        var events = SyncAccess.GetEvents(sync);
-        if (events == null || events.Count == 0) return -1;
-
-        var options = events[0].CurrentOptions;
+        // 0.115 起 Events 只是 IEnumerable，不再支持索引与 Count
+        var options = sync.Events.FirstOrDefault()?.CurrentOptions;
+        if (options == null) return -1;
         for (int i = 0; i < options.Count; i++)
         {
             if (options[i].TextKey.EndsWith(".fight"))
