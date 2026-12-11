@@ -276,7 +276,7 @@
   "TOUHOUANCIENTS-HISOU_SWORD.flavor": "A weapon capable of reading an opponent's temperament, one that only a celestial can fully master.",
 
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.title": "Heavenly Punishment Pillar",
-  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "Whenever you play a Skill, plant a [gold]Keystone[/gold]. Whenever you play an Attack, uproot the [gold]Keystone[/gold], dealing [blue]{Damage}[/blue] damage to ALL enemies and increasing the [gold]Keystone[/gold]'s damage by [blue]{ExtraDamage}[/blue] this combat.",
+  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "Whenever you play a [orange]Skill[/orange], plant a [gold]Keystone[/gold]. Whenever you play an [orange]Attack[/orange], uproot the [gold]Keystone[/gold], dealing [blue]{Damage}[/blue] damage to ALL enemies and increasing the [gold]Keystone[/gold]'s damage by [blue]{ExtraDamage}[/blue] this combat.",
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.flavor": "Used to suppress the Oo-Namazu that causes earthquakes... not that Preon has any of those.",
   
   "TOUHOUANCIENTS-HOLY_ARMOR.title": "Heavenly Armor",

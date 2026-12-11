@@ -276,7 +276,7 @@
   "TOUHOUANCIENTS-HISOU_SWORD.flavor": "相手の気質さえ見抜く、天人にしか扱いきれない武器。",
 
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.title": "天罰の石柱",
-  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "スキルをプレイするたび[gold]要石[/gold]を突き立て、アタックをプレイするたび[gold]要石[/gold]を引き抜いて敵全体に[blue]{Damage}[/blue]ダメージを与え、この戦闘中[gold]要石[/gold]のダメージを[blue]{ExtraDamage}[/blue]増加させる。",
+  "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.description": "[orange]スキル[/orange]をプレイするたび[gold]要石[/gold]を突き立て、[orange]アタック[/orange]をプレイするたび[gold]要石[/gold]を引き抜いて敵全体に[blue]{Damage}[/blue]ダメージを与え、この戦闘中[gold]要石[/gold]のダメージを[blue]{ExtraDamage}[/blue]増加させる。",
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.flavor": "地震を起こす大鯰を抑え込むためのもの……もっとも、プレオンにそんなものは存在しないが。",
   
   "TOUHOUANCIENTS-HOLY_ARMOR.title": "天賜の甲冑",
