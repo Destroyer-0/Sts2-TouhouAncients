@@ -68,13 +68,13 @@ internal static class LeaveDreamSequence
 
         var line = new AncientDialogueLine("")
         {
-            LineText = new LocString("ancients", LeaveDreamReentry.DialogueLineKey(ancientEntry, optionName)),
-            NextButtonText = new LocString("ancients", LeaveDreamReentry.DialogueNextKey(ancientEntry, optionName)),
+            LineText = new LocString("ancients", GiveupTouhouAncientAndMeetNeow.DialogueLineKey(ancientEntry, optionName)),
+            NextButtonText = new LocString("ancients", GiveupTouhouAncientAndMeetNeow.DialogueNextKey(ancientEntry, optionName)),
             Speaker = AncientDialogueSpeaker.Ancient,
         };
         var caption = new AncientDialogueLine("")
         {
-            LineText = new LocString("ancients", LeaveDreamReentry.DialogueSentinelKey(ancientEntry, optionName)),
+            LineText = new LocString("ancients", GiveupTouhouAncientAndMeetNeow.DialogueSentinelKey(ancientEntry, optionName)),
             Speaker = AncientDialogueSpeaker.Ancient,
         };
 
@@ -176,7 +176,7 @@ internal static class LeaveDreamSequence
         container.AddChildSafely(newRoom);
         container.MoveChild(newRoom, 0);
 
-        if (optionName == LeaveDreamReentry.MeetNeowOptionName)
+        if (optionName == GiveupTouhouAncientAndMeetNeow.MeetNeowOptionName)
         {
             await NAkyuuScrollTransition.Play(oldRoom, newRoom);
         }

@@ -17,7 +17,7 @@ namespace TouhouAncients.Scripts;
 /// 仅出现在第一幕（<see cref="ShowAct"/> == 1），与涅奥、哆来咪同池均匀抽取，
 /// 相关注入逻辑见 <c>scripts/Patches/Act1AncientPoolPatch.cs</c>。
 /// 第 4 个选项「前去面见涅奥」与哆来咪的「离开梦境」共用一套实现
-/// （<see cref="LeaveDreamReentry"/>，按 <c>{Id.Entry}.pages.INITIAL.options.{选项名}</c> 取文案）。
+/// （<see cref="GiveupTouhouAncientAndMeetNeow"/>，按 <c>{Id.Entry}.pages.INITIAL.options.{选项名}</c> 取文案）。
 /// </summary>
 public class HiedaNoAkyuuAncient : TouhouAncientBase
 {
@@ -82,10 +82,10 @@ public class HiedaNoAkyuuAncient : TouhouAncientBase
 
     /// <summary>
     /// 追加在三个遗物选项之后的第 4 个选项「前去面见涅奥」：放弃阿求的遗物，改为进入涅奥的房间。
-    /// 逐玩家独立，语义与实现见 <see cref="LeaveDreamReentry"/>。
+    /// 逐玩家独立，语义与实现见 <see cref="GiveupTouhouAncientAndMeetNeow"/>。
     /// </summary>
     protected override IEnumerable<EventOption> ExtraOptions =>
     [
-        LeaveDreamReentry.CreateOption(this, LeaveDreamReentry.MeetNeowOptionName)
+        GiveupTouhouAncientAndMeetNeow.CreateOption(this, GiveupTouhouAncientAndMeetNeow.MeetNeowOptionName)
     ];
 }

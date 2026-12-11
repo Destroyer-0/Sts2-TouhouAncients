@@ -68,10 +68,10 @@ public class DoremySweetAncient : TouhouAncientBase
     /// <summary>
     /// 追加在三个遗物选项之后的第 4 个选项「离开梦境」：放弃哆来咪的遗物，改为进入涅奥的房间。
     /// 逐玩家独立（只替换选择者自己在事件同步器里的那一份实例），其他玩家仍留在本页选自己的遗物，
-    /// 互不影响；实现与存档语义见 <see cref="LeaveDreamReentry"/>。
+    /// 互不影响；实现与存档语义见 <see cref="GiveupTouhouAncientAndMeetNeow"/>。
     /// </summary>
     protected override IEnumerable<EventOption> ExtraOptions =>
     [
-        LeaveDreamReentry.CreateOption(this, LeaveDreamReentry.LeaveDreamOptionName)
+        GiveupTouhouAncientAndMeetNeow.CreateOption(this, GiveupTouhouAncientAndMeetNeow.LeaveDreamOptionName)
     ];
 }
