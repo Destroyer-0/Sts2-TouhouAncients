@@ -82,7 +82,7 @@ internal static class LeaveDreamSaveGuardPatch
         try
         {
             if (manager.EventSynchronizer.GetLocalEvent() is Neow neow
-                && LeaveDreamReentry.IsReentryNeowRoom(neow))
+                && GiveupTouhouAncientAndMeetNeow.IsReentryNeowRoom(neow))
             {
                 var neowRoom = new EventRoom(ModelDb.Event<Neow>());
                 if (neow.IsFinished)

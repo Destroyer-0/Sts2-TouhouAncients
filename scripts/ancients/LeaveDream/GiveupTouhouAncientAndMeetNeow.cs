@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -47,7 +48,7 @@ namespace TouhouAncients.Scripts;
 ///     读档回来是 DONE 页，所有人的选项都只剩"继续"。
 /// 因此这里不需要任何"已触发过"的持久标记或选项隐藏逻辑。
 /// </summary>
-internal static class LeaveDreamReentry
+internal static class GiveupTouhouAncientAndMeetNeow
 {
     /// <summary>哆来咪的选项名（本地化键为 <c>{AncientId}.pages.INITIAL.options.{选项名}</c>）。</summary>
     public const string LeaveDreamOptionName = "LEAVE_DREAM";
@@ -112,16 +113,16 @@ internal static class LeaveDreamReentry
         //    各端执行顺序、随机派生（Rng 由 run seed + 玩家槽位 + "NEOW" 派生）都一致，
         //    所以各端生成的涅奥选项完全相同，后续按索引广播不会错位。
         var neow = (Neow)ModelDb.Event<Neow>().ToMutable();
-        var events = SyncAccess.GetEvents(sync);
         var slot = runState.GetPlayerSlotIndex(player);
-        if (slot < 0 || slot >= events.Count)
+        var states = SyncAccess.PlayerEventList?.GetValue(sync) as IList;
+        if (states == null || slot < 0 || slot >= states.Count
+            || SyncAccess.PlayerEventModel?.GetValue(states[slot]) is not EventModel replaced)
         {
             Log.Error($"[TouhouAncients] 离开梦境：找不到玩家 {player.NetId} 的事件槽位（{slot}），已跳过。");
             return;
         }
 
-        var replaced = events[slot];
-        events[slot] = neow;
+        SyncAccess.PlayerEventModel!.SetValue(states[slot], neow);
 
         // 房间的"全员完成 → 标记房间 pre-finished + 自动存档"逻辑只订阅了进房时那批实例，
         // 换入的新实例必须补上订阅，否则该玩家是最后一个完成时不会触发存档
@@ -216,16 +217,19 @@ internal static class LeaveDreamReentry
     /// <summary>反射访问 <c>EventSynchronizer</c> 私有成员（事件频率低，反射开销可忽略）。</summary>
     private static class SyncAccess
     {
-        private static readonly FieldInfo Events =
-            AccessTools.Field(typeof(EventSynchronizer), "_events");
+        public static readonly FieldInfo? PlayerEventList =
+            AccessTools.Field(typeof(EventSynchronizer), "_playerEvents");
 
-        private static readonly FieldInfo CombatSynchronizer =
+        /// <summary>0.115 起列表元素是私有嵌套的 PlayerEventState，事件本体在它的 eventModel 字段上。</summary>
+        public static readonly FieldInfo? PlayerEventModel =
+            PlayerEventList == null
+                ? null
+                : AccessTools.Field(PlayerEventList.FieldType.GetGenericArguments()[0], "eventModel");
+
+        private static readonly FieldInfo? CombatSynchronizer =
             AccessTools.Field(typeof(EventSynchronizer), "_combatSynchronizer");
 
-        public static List<EventModel> GetEvents(EventSynchronizer sync) =>
-            (List<EventModel>)Events.GetValue(sync)!;
-
         public static EventCombatSynchronizer? GetCombatSynchronizer(EventSynchronizer sync) =>
-            (EventCombatSynchronizer?)CombatSynchronizer.GetValue(sync);
+            (EventCombatSynchronizer?)CombatSynchronizer?.GetValue(sync);
     }
 }

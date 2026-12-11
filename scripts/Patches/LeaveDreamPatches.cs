@@ -24,7 +24,7 @@ namespace TouhouAncients.Scripts.Patches;
 /// 但本功能是"从哆来咪的房间中途走进涅奥的房间"，此时玩家本就是满血，再走一遍回血
 /// 既没有意义、也会给"先扣血/扣最大生命换强度，再去涅奥回满"留下口子，所以这里跳过。
 ///
-/// 判定条件（<see cref="LeaveDreamReentry.IsReentryNeowRoom"/>）：
+/// 判定条件（<see cref="GiveupTouhouAncientAndMeetNeow.IsReentryNeowRoom"/>）：
 /// 正在进入的是涅奥，且**本幕抽中的先古之民是本 Mod 的一层先古之民**（<c>ShowAct == 1</c>）。
 /// 一层先古之民房里只会出现哆来咪，所以"本幕先古是哆来咪、进的却是涅奥"只可能是本功能造成的；
 /// 该条件不依赖任何运行期标记，因此读档重建涅奥房间时同样生效。
@@ -38,7 +38,7 @@ internal static class LeaveDreamHealSuppressPatch
     /// </summary>
     private static bool Prefix(AncientEventModel __instance, ref Task __result)
     {
-        if (!LeaveDreamReentry.IsReentryNeowRoom(__instance))
+        if (!GiveupTouhouAncientAndMeetNeow.IsReentryNeowRoom(__instance))
         {
             return true;
         }
@@ -78,7 +78,7 @@ internal static class LeaveDreamCompletionSavePatch
 {
     private static void Postfix(AncientEventModel __instance)
     {
-        if (!LeaveDreamReentry.IsReentryNeowRoom(__instance))
+        if (!GiveupTouhouAncientAndMeetNeow.IsReentryNeowRoom(__instance))
         {
             return;
         }
@@ -144,7 +144,7 @@ internal static class LeaveDreamNeowOptionsPatch
             return; // 原版已经给了选项（含 modifier 自己提供的那个），不要动
         }
 
-        if (!LeaveDreamReentry.IsReentryNeowRoom(__instance))
+        if (!GiveupTouhouAncientAndMeetNeow.IsReentryNeowRoom(__instance))
         {
             return; // 只处理「离开梦境」重进出来的涅奥；正常涅奥不归本功能管
         }
