@@ -5,10 +5,10 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Logging;
+using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Events;
 using MegaCrit.Sts2.Core.Nodes.HoverTips;
-using MegaCrit.Sts2.Core.Platform;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Runs;
 
@@ -156,8 +156,8 @@ public partial class HoverTipTextureButton : TextureButton
             return;
         }
 
-        // 走 PlatformUtil：Steam 下用客户端覆盖层浏览器打开，非 Steam 退回系统默认浏览器
-        PlatformUtil.OpenUrl($"https://steamcommunity.com/sharedfiles/filedetails/?id={WorkshopId}");
+        // 0.115 起平台策略的 OpenUrl 已删，统一走 ModHelper.OpenLink（Steam 覆盖层 / 系统浏览器）
+        ModHelper.OpenLink($"https://steamcommunity.com/sharedfiles/filedetails/?id={WorkshopId}");
     }
 
     /// <summary>装饰子节点盖在按钮上会连悬停一起吃掉，只报不改（可能是有意为之的交互层）。</summary>
@@ -254,7 +254,7 @@ public partial class HoverTipTextureButton : TextureButton
         }
         catch (Exception ex)
         {
-            // 不在事件房里时同步器的 _events 为空，GetLocalEvent 会越界
+            // 不在事件房里时同步器没有事件实例，GetLocalEvent 会越界
             Log.Warn($"[TouhouAncients] {Name}：推荐抽签取种子失败，退回固定人选（{ex.Message}）");
         }
 

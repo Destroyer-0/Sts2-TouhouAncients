@@ -61,7 +61,7 @@ public class MikoRibbon : TouhouAncientRelics
     /// <summary>
     /// 受到的 HP 损失不高于当前阈值时，将伤害降低至 1，并减少 1 点触发阈值（最低 5）。
     /// </summary>
-    public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
         if (target != base.Owner?.Creature) return amount;
         if (!CombatManager.Instance.IsInProgress) return amount;
