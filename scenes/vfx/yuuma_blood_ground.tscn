@@ -21,7 +21,7 @@ gradient = SubResource("Gradient_boil")
 lifetime_randomness = 0.25
 particle_flag_disable_z = true
 emission_shape = 3
-emission_box_extents = Vector3(200, 80, 1)
+emission_box_extents = Vector3(200, 40, 1)
 direction = Vector3(0, -1, 0)
 spread = 70.0
 gravity = Vector3(0, 0, 0)
@@ -64,7 +64,8 @@ script = ExtResource("1_script")
 [node name="Boiling" type="GPUParticles2D" parent="."]
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_boil")
-amount = 4
+position = Vector2(0, -92)
+amount = 3
 texture = ExtResource("2_boil")
 lifetime = 0.75
 process_material = SubResource("ParticleProcessMaterial_boil")
@@ -72,7 +73,7 @@ process_material = SubResource("ParticleProcessMaterial_boil")
 [node name="Foaming" type="GPUParticles2D" parent="."]
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_foam")
-amount = 5
+amount = 3
 texture = ExtResource("3_foam")
 lifetime = 0.85
 process_material = SubResource("ParticleProcessMaterial_fr43b")
