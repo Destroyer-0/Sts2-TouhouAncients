@@ -18,7 +18,7 @@ public partial class YuumaBloodHandSpawner : Node
     [Export] public bool Active { get; set; } = false;
     [Export] public bool YSortWithCreatures { get; set; } = true;
     [Export] public float CreatureFootYOffset { get; set; } = 0f;
-    [Export] public Vector2 SpawnXRange { get; set; } = new(-300f, 260f);
+    [Export] public Vector2 SpawnXRange { get; set; } = new(-280f, 280f);
 
     [ExportGroup("Far (远景)")]
     [Export] public SpriteFrames? FarFrames { get; set; }
