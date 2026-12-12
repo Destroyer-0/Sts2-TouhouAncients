@@ -183,5 +183,9 @@
 
   "TOUHOUANCIENTS-ULTRAMARINE_ORB_PROTECTION_POWER.title": "绀珠悯悼",
   "TOUHOUANCIENTS-ULTRAMARINE_ORB_PROTECTION_POWER.description": "当你的生命值下[blue]4[/blue]次将被减少至[blue]0[/blue]或以下时，改为临时失去最大生命值的[blue]50%[/blue]并恢复全部生命值。\n以此方式失去的临时最大生命在战斗结束后返还。（[blue]0[/blue]）\n当你打出[gold]孤注一掷[/gold]时，其会在下回合开始时返回你的手牌。\n[red][i]{Amount:cond:>0?聆听吧，汝等生命的倒计时。|此即终焉。}[/i][/red]",
-  "TOUHOUANCIENTS-ULTRAMARINE_ORB_PROTECTION_POWER.smartDescription": "{Amount:cond:>0?当你的生命值下[blue]{}[/blue]次将被减少至[blue]0[/blue]或以下时，改为临时失去最大生命值的[blue]50%[/blue]并恢复全部生命值。\n以此方式失去的临时最大生命在战斗结束后返还。（[blue]{LostMaxHp}[/blue]）|战斗结束后返还[blue]{LostMaxHp}[/blue]点最大生命。}\n当你打出[gold]孤注一掷[/gold]时，其会在下回合开始时返回你的手牌。\n[red][i]{Amount:cond:>0?聆听吧，汝等生命的倒计时。|此即终焉。}[/i][/red]"
+  "TOUHOUANCIENTS-ULTRAMARINE_ORB_PROTECTION_POWER.smartDescription": "{Amount:cond:>0?当你的生命值下[blue]{}[/blue]次将被减少至[blue]0[/blue]或以下时，改为临时失去最大生命值的[blue]50%[/blue]并恢复全部生命值。\n以此方式失去的临时最大生命在战斗结束后返还。（[blue]{LostMaxHp}[/blue]）|战斗结束后返还[blue]{LostMaxHp}[/blue]点最大生命。}\n当你打出[gold]孤注一掷[/gold]时，其会在下回合开始时返回你的手牌。\n[red][i]{Amount:cond:>0?聆听吧，汝等生命的倒计时。|此即终焉。}[/i][/red]",
+
+  "TOUHOUANCIENTS-SERVANT_SAKUYA_MARK_POWER.title": "银刃幻葬",
+  "TOUHOUANCIENTS-SERVANT_SAKUYA_MARK_POWER.remoteDescription": "回合结束时，[gold]{Applier}[/gold]在本回合每[gold]消耗[/gold]过一张牌，[gold]{Applier}[/gold]就对目标造成[blue]{Amount}[/blue]点伤害一次。\n（[gold]{Applier}[/gold]在本回合已消耗了[blue]{Exhausted}[/blue]张牌）\n[blue][i]「The World」[/i][/blue]",
+  "TOUHOUANCIENTS-SERVANT_SAKUYA_MARK_POWER.smartDescription": "回合结束时，你在本回合每[gold]消耗[/gold]过一张牌，就对目标造成[blue]{Amount}[/blue]点伤害一次。\n（你在本回合已消耗了[blue]{Exhausted}[/blue]张牌）\n[blue][i]「The World」[/i][/blue]"
 }
