@@ -1,20 +1,14 @@
-using System.Linq;
 using System.Threading.Tasks;
 using BaseLib.Utils;
-using Godot;
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.ValueProps;
+using TouhouAncients.Scripts.powers;
 
 namespace TouhouAncients.Scripts.cards;
 
@@ -34,20 +28,13 @@ public class ServantSakuya : TouhouAncientCards
     
     protected override HashSet<CardTag> CanonicalTags => new HashSet<CardTag> { CardTag.Minion };
 
+    protected override bool AutoTriggerAnim => true;
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromCard<Shiv>(),
         HoverTipFactory.FromKeyword(CardKeyword.Exhaust)
     ];
-
-    /// <summary>记录打出时选择的目标，供回合结束时造成伤害。</summary>
-    private List<(CardPlay, Creature?)> _target = new();
-
-    protected override void AfterCloned()
-    {
-        base.AfterCloned();
-        _target = new List<(CardPlay, Creature?)>();
-    }
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -61,54 +48,24 @@ public class ServantSakuya : TouhouAncientCards
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        await CreatureCmd.TriggerAnim(this.Owner.Creature, "Cast", this.Owner.Character.CastAnimDelay);
         // 1. 生成2把小刀
         await Shiv.CreateInHand(base.Owner, DynamicVars.Cards.IntValue, base.Owner.Creature.CombatState);
 
-        // 2. 记录目标，供回合结束时使用
-        _target.Add((cardPlay, cardPlay.Target));
-    }
-
-    /// <summary>
-    /// 在 BeforeFlush 之后、AfterTurnEnd 之前，根据本回合消耗牌数造成伤害。
-    /// BeforeFlush 在虚无消耗之后触发，故用 BeforeFlush 确保时机正确。
-    /// </summary>
-    public override async Task BeforeFlush(PlayerChoiceContext choiceContext, Player player)
-    {
-        try
+        // 2. 记录指定：每次打出独立生成一个标记实例，Amount = 那一次的基础伤害（不吃易伤/力量等预览修正）
+        int damage = (int)DynamicVars.Damage.BaseValue;
+        if (damage > 0 && cardPlay.Target is { IsEnemy: true } target)
         {
-            if (base.Owner != player) return;
-            if (base.CombatState == null) return;
-            if (_target.Count == 0) return;
-
-            // 统计本回合消耗过的牌数
-            var combatState = player.Creature.CombatState;
-            int exhaustedCount = CombatManager.Instance.History.Entries
-                .OfType<CardExhaustedEntry>()
-                .Count(e => e.HappenedThisTurn(combatState) && e.Card.Owner == player);
-
-            if (exhaustedCount <= 0) return;
-            if (!Owner.Creature.IsAlive) return;
-
-            foreach (var (card,target) in _target)
+            if (await PowerCmd.Apply<ServantSakuyaMarkPower>(choiceContext, target, damage,
+                    base.Owner.Creature, this) is { } mark)
             {
-                if (CombatManager.Instance.IsOverOrEnding) return;
-                if (target == null || !target.IsEnemy || !target.IsAlive) continue;
-                await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue)
-                    .WithHitCount(exhaustedCount)
-                    .FromCard(this, card)
-                    .Targeting(target)
-                    .Execute(choiceContext);
+                mark.Play = cardPlay;
             }
-
-            _target.Clear();
         }
 
-        // 享受活力与力量加成（ValueProp.Attack | ValueProp.Powered 自带力量加成）
-        catch (Exception ex)
-        {
-            GD.PrintErr($"ServantSakuya BeforeFlush error: {ex}\n{ex.StackTrace}");
-            throw;
-        }
+        // 3. 回合结束的结算交给隐藏 Power：Power 每个实例只派发一次 hook，多张副本不会重复结算
+        await PowerCmd.Apply<ServantSakuyaPower>(choiceContext, base.Owner.Creature, 1m,
+            base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
