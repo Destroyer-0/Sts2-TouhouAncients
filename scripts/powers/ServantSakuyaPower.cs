@@ -97,33 +97,45 @@ public sealed class ServantSakuyaPower : TouhouAncientPowerModel
             if (vfx != null)
             {
                 await vfx.ExpandAsync();
-            }
-
-            await using AttackContext context = await AttackCommand.CreateContextAsync(combatState, choiceContext, anchor);
-
-            foreach (var (target, mark) in marks)
-            {
-                if (vfx != null)
+                foreach (var (target, mark) in marks)
                 {
-                    if (player.Character is not Silent)
+                    for (int i = 0; i < exhaustedCount; i++)
                     {
-                        await CreatureCmd.TriggerAnim(player.Creature, "Attack", player.Character.AttackAnimDelay);
+                        if (CombatManager.Instance.IsOverOrEnding) return;
+                        if (!target.IsAlive) break;
+
+                        // 复用终结技的表现
+                        if (player.Character is Silent)
+                        {
+                            await CreatureCmd.TriggerAnim(player.Creature, "Shiv", 0.1f);
+                        }
+                        else
+                        {
+                            await CreatureCmd.TriggerAnim(player.Creature, "Attack", player.Character.AttackAnimDelay / 2);
+                        }
+
+                        target.GetVfxContainer()?.AddChildSafely(NShivThrowVfx.Create(player.Creature, target, Colors.Silver));
                     }
                 }
-
+            }
+        }
+        finally
+        {
+            if (vfx != null)
+            {
+                await vfx.ReleaseAsync();
+            }
+            await using AttackContext context = await AttackCommand.CreateContextAsync(combatState, choiceContext, anchor);
+            foreach (var (target, mark) in marks)
+            {
                 // 这一层标记的 Amount 就是那一次指定的伤害，打「消耗数」段
                 int damage = mark.Amount;
                 for (int i = 0; i < exhaustedCount; i++)
                 {
-                    if (CombatManager.Instance.IsOverOrEnding) return;
+                    if (CombatManager.Instance.IsOverOrEnding) goto end;
                     if (!target.IsAlive) break;
 
-                    // 复用终结技的表现
-                    if (player.Character is Silent)
-                    {
-                        await CreatureCmd.TriggerAnim(player.Creature, "Shiv", 0.1f);
-                    }
-                    target.GetVfxContainer()?.AddChildSafely(NShivThrowVfx.Create(player.Creature, target, Colors.Silver));
+                    //target.GetVfxContainer()?.AddChildSafely(NShivThrowVfx.Create(player.Creature, target, Colors.Silver));
                     target.GetVfxContainer()?.AddChildSafely(NStabVfx.Create(target, facingEnemies: true));
                     NDebugAudioManager.Instance?.Play("blunt_attack.mp3");
 
@@ -132,10 +144,7 @@ public sealed class ServantSakuyaPower : TouhouAncientPowerModel
                     context.AddHit(results);
                 }
             }
-        }
-        finally
-        {
-            if (vfx != null) await vfx.ReleaseAsync();
+            end:
             await ConsumeMarksAsync(marks);
         }
     }
