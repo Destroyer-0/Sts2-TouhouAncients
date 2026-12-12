@@ -66,7 +66,7 @@ The user will provide a monster design in Chinese with this structure:
 | 壁垒 | 壁垒 | `BarricadePower` |
 | 领地意识 N | 领地意识 | `TerritorialPower` |
 
-> 如果 buff 名称不在表中，标记为 TODO 询问具体的 Power 类型。你也可以在 `<sts2-src>\localization\zhs\powers.json` 中按中文名搜索验证（`<sts2-src>` 取 `.agents/local.md` 的 `sts2-src`，即工作区里的原版0.114 源码文件夹）。
+> 如果 buff 名称不在表中，标记为 TODO 询问具体的 Power 类型。你也可以在 `<sts2-src>\localization\zhs\powers.json` 中按中文名搜索验证（`<sts2-src>` 取 `.agents/local.md` 的 `sts2-src`，即 0.115 源码树根）。
 
 生成初始化代码：
 ```csharp

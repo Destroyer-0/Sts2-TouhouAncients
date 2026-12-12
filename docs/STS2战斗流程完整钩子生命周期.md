@@ -1,6 +1,6 @@
 # STS2 战斗流程完整钩子(Hook)生命周期
 
-> 基于 `e:\STS2` 源码分析
+> 基于 `<sts2-src>`（0.115 反编译源码，路径见 `.agents/local.md`）分析
 > 核心文件: `Hook.cs`, `CombatManager.cs`, `RunManager.cs`, `CombatRoom.cs`
 
 ---

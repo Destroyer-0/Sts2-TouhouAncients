@@ -95,7 +95,7 @@ sts2-src（.agents/local.md）──┘  （原版关键词/苦痛/卡牌/附魔
 | 不建 GitHub Actions 工作流 | 多一层 CI 且**内容会变**：runner 上没有 `.agents/local.md` → 拿不到 `sts2-src`，原版关键词会退化成英文名、苦痛/原版卡牌附魔条目消失。手动 exe 触发能让「未发版内容不上线」。 |
 | 发布靠手动 commit + push `data.js` | 更新 wiki = 点 exe 生成 `data.js`；何时提交由用户决定。 |
 | 站点放 `Tools/wiki/` | 用户指定。URL 形如 `https://destroyer-0.github.io/Sts2-TouhouAncients/Tools/wiki/`。 |
-| 富文本颜色映射到游戏实际色值 | 取自 `E:\Sts2New\src\Core\Helpers\StsColors.cs`：gold `#efc851`、blue `#87ceeb`、red `#ff5555`、green `#7fff00`、orange `#ffa518`、pink `#ff78a0`、purple `#ee82ee`、aqua `#2aebbe`。 |
+| 富文本颜色映射到游戏实际色值 | 取自 `<sts2-src>\sts2_decompiled\MegaCrit.Sts2.Core.Helpers\StsColors.cs`（`<sts2-src>` 见 `.agents/local.md`）：gold `#efc851`、blue `#87ceeb`、red `#ff5555`、green `#7fff00`、orange `#ffa518`、pink `#ff78a0`、purple `#ee82ee`、aqua `#2aebbe`。 |
 | 苦痛（侵蚀）**只看代码** | `HoverTipFactory.FromAffliction<T>` / `ModelDb.Affliction<T>()` / `CardCmd.Afflict<T>(card, n)`；文案里的同名字会骗人（饕餮尤魔的「吞噬遗物」是动词）。`{Amount}` 只取代码实参（流电 6、沉重 1、抵押物 2 回合）。 |
 | 原版卡牌 / 原版附魔也列为衍生条目 | 用户要求；正文取本体 `cards.json` / `enchantments.json`，类型费用关键词取本体源码，**网页端不给卡图**。原版能力/药水不列，避免噪音。 |
 | 衍生卡自身的 hover 也算 | 例：仆从牌 → 原版「小刀」「晕眩」；心之瞳 → 原版附魔「本能」。 |
@@ -185,7 +185,7 @@ python ".agents/skills/ancient-relic-list/scripts/relic_list.py" --list
 2. **本地化 JSON 带 UTF-8 BOM**，一律用 `encoding="utf-8-sig"` 读。
 3. **`TARelicOptionPools` 的 `(池, N)` 语义**：同一个池产出 N 个选项 = 占 N 行。辉夜的 5 件遗物池 `count = 2`，标签是 `第一行/第二行`；其余多池角色是 `第一行` `第二行` …。单池角色（猯藏 / 阿求 / 帝 / 正邪 / 贝子）**平铺不标行**。网页多池才显示行标签（与旧 markdown 同口径）。
 4. **注释掉的选项不算**：解析前会剥掉 `//` 与 `/* */`。已排除 `NohMask`、`OneEyedKarakasa`、`HakureiCharm`；`HakureiAmulet` 在池里，**必须保留**。
-5. **`.agents/local.md` 的 `sts2-src` 是内容来源之一**（原版关键词中文名、苦痛、原版卡牌/附魔文案）。它被 gitignore，**换机器要改这个路径**；文件缺失或路径失效时脚本只打一行 stderr 警告并**静默退化**（原版关键词变英文名、苦痛/原版卡牌附魔条目消失），退出码仍是 0。换到另一版本的反编译源码（如 `E:\STS20.107`）也会让原版文案变化。
+5. **`.agents/local.md` 的 `sts2-src` 是内容来源之一**（原版关键词中文名、苦痛、原版卡牌/附魔文案）。它被 gitignore，**换机器要改这个路径**；文件缺失或路径失效时脚本只打一行 stderr 警告并**静默退化**（原版关键词变英文名、苦痛/原版卡牌附魔条目消失），退出码仍是 0。换到另一版本的反编译源码（如 `.agents/local.md` 里列的 0.107 旧树）也会让原版文案变化。
 6. **苦痛只认代码**：`HoverTipFactory.FromAffliction<T>` / `ModelDb.Affliction<T>()` / `CardCmd.Afflict<T>(card, n)`；**不要**再用文案里的名字匹配（饕餮尤魔的「吞噬遗物」是动词，会造成假条目）。
 7. **苦痛 `{Amount}` 只取代码实参**：`FromAffliction<Galvanized>(GalvanizedDamage)` → 6、`CardCmd.Afflict<Weighted>(card, DynamicVars.Energy.IntValue)` → 1。绝不能回落到遗物自己的同名 `Amount`（伪灵异珠 `Amount=2` 就是坑）。
 8. **嵌套颜色标签必须用栈解析**：旧哨兵写法会把 `[red]第[blue]{X}[/blue]回合[/red]` 渲染成外层丢色、漏出字面 `red`。
