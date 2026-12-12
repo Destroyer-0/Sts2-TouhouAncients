@@ -148,16 +148,15 @@ public static class CardGlowPatch
     /// </summary>
     private static bool IsNamelessYoukaiEligible(CardModel card)
     {
-        if (card.Owner?.Creature == null) return false;
-        if (!card.CanPlay()) return false;
+        NamelessYoukaiPower? power = card.Owner?.Creature?.GetPower<NamelessYoukaiPower>();
+        CardModel? previous = power?.PreviousCard;
+        if (previous == null || previous == card || card.Pool == previous.Pool)
+        {
+            return false;
+        }
 
-        NamelessYoukaiPower? power = card.Owner.Creature.GetPowerInstances<NamelessYoukaiPower>().FirstOrDefault();
-        if (power == null) return false;
-
-        CardModel? previous = power.PreviousCard;
-        if (previous == null) return false;
-        if (previous == card) return false;
-        return card.Pool != previous.Pool;
+        // 放最后，避免未持有该能力时反复走整条 Hook.ShouldPlay 管线
+        return card.CanPlay();
     }
 
     /// <summary>

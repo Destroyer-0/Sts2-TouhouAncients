@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -26,12 +27,17 @@ namespace TouhouAncients.Scripts;
 
 public static class TouhouAncientCmd
 {
-    public static string? CheckPathExists(string path) => ResourceLoader.Exists(path) ? path : null;
+    private static readonly ConcurrentDictionary<string, bool> PathExistsCache = new(StringComparer.Ordinal);
+
+    private static bool ResourceExistsCached(string path) =>
+        PathExistsCache.GetOrAdd(path, static p => ResourceLoader.Exists(p));
+
+    public static string? CheckPathExists(string path) => ResourceExistsCached(path) ? path : null;
 
     public static string CheckPathExistsWithFallback(string path, string alternative) =>
-        ResourceLoader.Exists(path) ? path : alternative;
+        ResourceExistsCached(path) ? path : alternative;
     public static string? CheckPathExistsWithFallback2(string path, string? alternative) =>
-        ResourceLoader.Exists(path) ? path : alternative;
+        ResourceExistsCached(path) ? path : alternative;
 
     /// <summary>从池里随机抽 count 张生成战斗实例，按需静默升级。</summary>
     public static List<CardModel> CreateCombatOptions(Player player, IReadOnlyList<CardModel> pool, int count, bool upgrade)
