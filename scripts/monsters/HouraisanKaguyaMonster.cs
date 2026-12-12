@@ -320,7 +320,7 @@ public sealed class HouraisanKaguyaMonster : TouhouAncientMonsterBase
         await DamageCmd.Attack(PaleWhiteWaterfallDamage)
             .FromMonster(this)
             .WithHitCount(PaleWhiteWaterfallHits)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_starry_impact")
             .Execute(null);
     }
 
@@ -331,7 +331,7 @@ public sealed class HouraisanKaguyaMonster : TouhouAncientMonsterBase
     {
         await DamageCmd.Attack(FalseMoonDamage)
             .FromMonster(this)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_starry_impact")
             .Execute(null);
 
         List<Creature> aliveTargets = targets.Where(t => !t.IsDead).ToList();
