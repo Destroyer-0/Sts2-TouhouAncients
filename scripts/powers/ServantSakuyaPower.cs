@@ -107,11 +107,11 @@ public sealed class ServantSakuyaPower : TouhouAncientPowerModel
                         // 复用终结技的表现
                         if (player.Character is Silent)
                         {
-                            await CreatureCmd.TriggerAnim(player.Creature, "Shiv", 0.1f);
+                            await CreatureCmd.TriggerAnim(player.Creature, "Shiv", 0.2f);
                         }
                         else
                         {
-                            await CreatureCmd.TriggerAnim(player.Creature, "Attack", player.Character.AttackAnimDelay / 2);
+                            await CreatureCmd.TriggerAnim(player.Creature, "Attack", player.Character.AttackAnimDelay);
                         }
 
                         target.GetVfxContainer()?.AddChildSafely(NShivThrowVfx.Create(player.Creature, target, Colors.Silver));
