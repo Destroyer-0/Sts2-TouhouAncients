@@ -19,7 +19,7 @@ For each new entry, translate from Chinese to English following these rules:
 
 ### 0. Golden Rule — Use STS2 Original Phrasings
 **NEVER invent your own phrasing.** Always look up how STS2 vanilla says the same thing first:
-- Reference: `<sts2-src>\localization\eng\relics.json` for relic description patterns（`<sts2-src>` 取 `.agents/local.md` 的 `sts2-src`，即工作区里的原版 0.114 源码文件夹）
+- Reference: `<sts2-src>\localization\eng\relics.json` for relic description patterns（`<sts2-src>` 取 `.agents/local.md` 的 `sts2-src`，即 0.115 源码树根）
 - Reference: `<sts2-src>\localization\eng\card_keywords.json` for keyword translations
 - Reference: `docs/翻译术语表.md` for the TouhouAncients glossary
 

@@ -25,7 +25,7 @@ description: Translate TouhouAncients mod localization files from Chinese (zhs/)
 3. 参考 `<sts2-src>\localization\zhs\card_keywords.json` 与 `eng/` 对照确认术语映射
 4. **日译参考 STS2 原版日文**：同名文件在 `<sts2-src>\localization\jpn\`（`card_keywords.json` 关键字、`relics.json` 遗物、`enchantments.json` 附魔、`cards.json` 卡牌、`powers.json` 状态、`potions.json` 药水、`events.json` 事件）。原版有的功能/句式一律照抄其日文表述
 
-> 原版参考根目录为 `<sts2-src>\localization\`，其中 `<sts2-src>` 取 `.agents/local.md` 的 `sts2-src`（当前为 0.114 源码区），换版本只改那一处。`E:\Sts2New\localization\` 与 `E:\STS20.107\localization\` 是 0.107 时代副本，0.114 的 `relics` / `enchantments` / `cards` / `potions` / `events` / `powers` 已与其不一致，不要拿来当 0.114 参考。游戏安装目录下没有明文 localization（只打包在 .pck 里）。旧文档写的 `d:\STS2Code\localization` 已不存在。
+> 原版参考根目录为 `<sts2-src>\localization\`，其中 `<sts2-src>` 取 `.agents/local.md` 的 `sts2-src`（现为 0.115 源码区），换版本只改那一处。`.agents/local.md` 里列的 0.107 时代旧副本与 0.115 的 `relics` / `enchantments` / `cards` / `potions` / `events` / `powers` 已不一致，不要拿来当 0.115 参考。游戏安装目录下没有明文 localization（只打包在 .pck 里）。旧文档写的 `d:\STS2Code\localization` 已不存在。
 
 ## 核心翻译规则
 
