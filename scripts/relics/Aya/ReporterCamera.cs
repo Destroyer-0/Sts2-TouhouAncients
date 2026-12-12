@@ -49,8 +49,8 @@ internal sealed class PublishPhotoOption(Player owner, RelicModel? source) : Res
     public override bool IsEnabled => Owner.Deck.Cards.Any(CanPublish);
 
     internal static LocString Loc(string suffix) => new("rest_site_ui", $"OPTION_{OptionIdValue}.{suffix}");
-    private bool CanPublish(CardModel card) =>
-        card is PhotoFilm { PhotoFilm_IsPublished: false } film && film.IsRemovable;
+    public static bool CanPublish(CardModel card) =>
+        card is PhotoFilm { PhotoFilm_IsPublished: false } ;
 
     public override async Task<bool> OnSelect()
     {

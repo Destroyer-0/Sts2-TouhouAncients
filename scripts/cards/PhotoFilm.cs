@@ -48,7 +48,8 @@ public class PhotoFilm() : TouhouAncientCards(0, CardType.Skill, CardRarity.Even
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     public override bool GainsBlock => true;
     public override bool DontUsePortraitBorderAndTitleBanner => HasRealPhoto;
-    public override string? Author => HasRealPhoto ? null : "-不死蓬萊-"; 
+    public override string? Author => HasRealPhoto ? null : "-不死蓬萊-";
+
     public override string Title
     {
         get
@@ -143,7 +144,7 @@ public class PhotoFilm() : TouhouAncientCards(0, CardType.Skill, CardRarity.Even
     internal bool HasRealPhoto => _monsterEntry.Length > 0;
 
     /// <summary>登报可得的金币：拍摄效果 ×10。</summary>
-    internal int PublishGold => PhotoFilm_Value *  10;
+    internal int PublishGold => PhotoFilm_Value * 10;
 
     /// <summary>只在真底片上给登报提示，否则图鉴/衍生预览会显示 0 金币。</summary>
     protected override IEnumerable<IHoverTip> ExtraHoverTips => PhotoFilm_IsPublished
@@ -156,6 +157,7 @@ public class PhotoFilm() : TouhouAncientCards(0, CardType.Skill, CardRarity.Even
     public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
     {
         if (player != Owner || options.Any(o => o.OptionId == PublishPhotoOption.OptionIdValue)) return false;
+        if (!Owner.Deck.Cards.Any(PublishPhotoOption.CanPublish)) return false;
         options.Add(new PublishPhotoOption(player, player.Relics.OfType<ReporterCamera>().FirstOrDefault()));
         return true;
     }
@@ -327,18 +329,45 @@ internal static class PhotoFilmPhoto
     /// <summary>先拍照再发牌：确保拓印开始并等怪物真画进底图；拍过则立即返回。</summary>
     internal static Task Capture(ModelId monsterId) => Wait(Start(monsterId.Entry));
 
-    /// <summary>读档一开始就把牌组里所有照片的拓印跑起来，等 LoadRun 结束时它们已经画完。</summary>
+    /// <summary>读档一开始先清掉旧局残留再把牌组里所有照片的拓印跑起来。</summary>
     internal static void PrepareRun(RunState runState)
     {
+        HashSet<string> keep = new(StringComparer.Ordinal);
         foreach (var player in runState.Players)
         {
             foreach (var card in player.Deck.Cards)
             {
                 if (card is PhotoFilm { HasRealPhoto: true } film)
                 {
-                    Start(film.PhotoFilm_MonsterEntry);
+                    keep.Add(film.PhotoFilm_MonsterEntry);
                 }
             }
+        }
+
+        Prune(keep);
+        foreach (string entry in keep)
+        {
+            Start(entry);
+        }
+    }
+
+    /// <summary>释放不再需要的已完成照片缓存；跳过未完成任务以免打断渲染等待。</summary>
+    internal static void Prune(ISet<string>? keepEntries = null)
+    {
+        if (Jobs.Count == 0) return;
+
+        List<string>? toRemove = null;
+        foreach (var (entry, job) in Jobs)
+        {
+            if (!job.Done.Task.IsCompleted) continue;
+            if (keepEntries != null && keepEntries.Contains(entry)) continue;
+            (toRemove ??= []).Add(entry);
+        }
+
+        if (toRemove == null) return;
+        foreach (string entry in toRemove)
+        {
+            Jobs.Remove(entry);
         }
     }
 
@@ -533,4 +562,12 @@ internal static class PhotoFilmLoadPatch
     [HarmonyPostfix]
     private static void Postfix(ref Task __result)
         => __result = HarmonyAsyncTaskBridge.After(__result, PhotoFilmPhoto.WaitAll);
+}
+
+/// <summary>退局或结束对局时释放已完成的拍立得纹理缓存。</summary>
+[HarmonyPatch(typeof(RunManager), nameof(RunManager.CleanUp))]
+internal static class PhotoFilmCleanUpPatch
+{
+    [HarmonyPostfix]
+    private static void Postfix() => PhotoFilmPhoto.Prune();
 }
