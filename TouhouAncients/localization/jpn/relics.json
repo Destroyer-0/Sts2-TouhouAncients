@@ -467,7 +467,7 @@
   "TOUHOUANCIENTS-GHOST_FAN.flavor": "",
 
   "TOUHOUANCIENTS-INK_DYED_CHERRY_BLOSSOMS.title": "墨染の桜",
-  "TOUHOUANCIENTS-INK_DYED_CHERRY_BLOSSOMS.description": "毎ターン開始時、{Energy:energyIcons()}を得て[blue]1[/blue][gold]最大HP[/gold]を失う。[gold]休憩所[/gold]で[pink]花見[/pink]ができる。",
+  "TOUHOUANCIENTS-INK_DYED_CHERRY_BLOSSOMS.description": "毎ターン開始時、{Energy:energyIcons()}を得て[blue]1[/blue]最大HPを失う。[gold]休憩所[/gold]で[pink]花見[/pink]ができる。",
   "TOUHOUANCIENTS-INK_DYED_CHERRY_BLOSSOMS.flavor": "",
 
   "TOUHOUANCIENTS-SOUL_SAKE_CUP.title": "幽魂の酒盃",
@@ -596,7 +596,7 @@
   "TOUHOUANCIENTS-TREMBLING_FROZEN_STAR.flavor": "「ティーシポネー」「アレークトー」「メガイラ」。",
 
   "TOUHOUANCIENTS-ILLUSORY_PROJECTION.title": "幻惑の投影",
-  "TOUHOUANCIENTS-ILLUSORY_PROJECTION.description": "各戦闘開始時、[red]混乱[/red]する。コスト[blue]{CostThreshold}[/blue]以上のカードは[blue]2[/blue]回プレイされる。",
+  "TOUHOUANCIENTS-ILLUSORY_PROJECTION.description": "各戦闘開始時、[red]混乱[/red]する。コスト[blue]{CostThreshold}[/blue]以上のカードは追加でもう1回プレイされる。",
   "TOUHOUANCIENTS-ILLUSORY_PROJECTION.flavor": "足掻け、終わりのない恐怖の中で終末を待つのだ。",
 
   "TOUHOUANCIENTS-OVERFLOWING_DEFILEMENT.title": "溢れ出す穢れ",
@@ -613,7 +613,7 @@
   "TOUHOUANCIENTS-PARE_LIGHT_OF_THE_PALM.flavor": "神は言われた。「光あれ。」",
 
   "TOUHOUANCIENTS-BOTTOMLESS_STOMACH.title": "底なしの胃袋",
-  "TOUHOUANCIENTS-BOTTOMLESS_STOMACH.description": "入手時、初期遺物とエンシェント遺物以外のすべての遺物を[red]捕食[/red]する。1個につき[blue]{MaxHp}[/blue][gold]最大HP[/gold]、[blue]{StrengthTrigger}[/blue]個ごとに[blue]{Strength}[/blue][gold]筋力[/gold]・[blue]{Dexterity}[/blue][gold]敏捷[/gold]・[blue]{Focus}[/blue][gold]集中力[/gold]、[blue]{EnergyTrigger}[/blue]個ごとに毎ターン{Energy:energyIcons()}、[blue]{DrawTrigger}[/blue]個ごとに毎ターン追加でカードを1枚引く効果を得る。",
+  "TOUHOUANCIENTS-BOTTOMLESS_STOMACH.description": "入手時、初期遺物とエンシェント遺物以外のすべての遺物を[red]捕食[/red]する。1個につき[blue]{MaxHp}[/blue]最大HP、[blue]{StrengthTrigger}[/blue]個ごとに[blue]{Strength}[/blue][gold]筋力[/gold]・[blue]{Dexterity}[/blue][gold]敏捷[/gold]・[blue]{Focus}[/blue][gold]集中力[/gold]、[blue]{EnergyTrigger}[/blue]個ごとに毎ターン{Energy:energyIcons()}、[blue]{DrawTrigger}[/blue]個ごとに毎ターン追加でカードを1枚引く効果を得る。",
   "TOUHOUANCIENTS-BOTTOMLESS_STOMACH.flavor": "実体でも霊体でも、有機物でも無機物でも、あらゆるものが彼女の胃袋に丸呑みにされる。",
 
   "TOUHOUANCIENTS-GLUTTONOUS_FANG.title": "暴食の牙",
@@ -622,11 +622,11 @@
   "TOUHOUANCIENTS-GLUTTONOUS_FANG.flavor": "金の林檎以外は、来る者拒まず。",
 
   "TOUHOUANCIENTS-BLOODLICKING_TONGUE.title": "血を舐める舌",
-  "TOUHOUANCIENTS-BLOODLICKING_TONGUE.description": "HPを[blue]{Threshold}[/blue]失うたび、[blue]{MaxHp}[/blue][gold]最大HP[/gold]と[blue]{Strength}[/blue][gold]筋力[/gold]を得る。",
+  "TOUHOUANCIENTS-BLOODLICKING_TONGUE.description": "HPを[blue]{Threshold}[/blue]失うたび、[blue]{MaxHp}[/blue]最大HPと[blue]{Strength}[/blue][gold]筋力[/gold]を得る。",
   "TOUHOUANCIENTS-BLOODLICKING_TONGUE.flavor": "足りない、足りない、足りない！ もっと……！",
 
   "TOUHOUANCIENTS-SKY_SWALLOWING_SPOON.title": "天を掬う匙",
-  "TOUHOUANCIENTS-SKY_SWALLOWING_SPOON.description": "[gold]デッキ[/gold]にカードを加えるたび、そのカードを[purple]{EnchantmentName}[/purple]で[gold]エンチャント[/gold]する。次の戦闘終了後、それを[red]捕食[/red]して[blue]{MaxHp}[/blue][gold]最大HP[/gold]を得る。[red]呪い[/red]なら効果は3倍になる。",
+  "TOUHOUANCIENTS-SKY_SWALLOWING_SPOON.description": "[gold]デッキ[/gold]にカードを加えるたび、そのカードを[purple]{EnchantmentName}[/purple]で[gold]エンチャント[/gold]する。次の戦闘終了後、それを[red]捕食[/red]して[blue]{MaxHp}[/blue]最大HPを得る。[red]呪い[/red]なら効果は3倍になる。",
   "TOUHOUANCIENTS-SKY_SWALLOWING_SPOON.flavor": "掬うのはひと匙だけ。",
 
   "TOUHOUANCIENTS-RIGID_DESIRE_PROOF.title": "剛欲の証",
@@ -834,13 +834,13 @@
   "TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.flavor": "「あら、山海を繋げるとこんな所まで繋がるのね。」",
 
   "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.title": "神詔の夢",
-  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.description": "入手時、[blue]{HpLoss}[/blue][gold]最大HP[/gold]を失い、ランダムな[gold]～化[/gold]カードを[gold]デッキ[/gold]に加える。",
-  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.eventDescription": "[blue]{HpLoss}[/blue][gold]最大HP[/gold]を失い、ランダムな[gold]～化[/gold]カードを[gold]デッキ[/gold]に加える。",
+  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.description": "入手時、[blue]{HpLoss}[/blue]最大HPを失い、[blue]{Cards}[/blue]枚の[gold]～化[/gold]カードから1枚を選んで[gold]デッキ[/gold]に加える。",
+  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.eventDescription": "[blue]{HpLoss}[/blue]最大HPを失い、[blue]{Cards}[/blue]枚の[gold]～化[/gold]カードから1枚を選んで[gold]デッキ[/gold]に加える。",
   "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.flavor": "「お姉ちゃん、サボってないで！早く一緒に帰るのよ！月の使者たちが、あなたを迎えに来るって騒いでるんだから！」",
 
   "TOUHOUANCIENTS-SUPREME_DREAM.title": "至高の夢",
-  "TOUHOUANCIENTS-SUPREME_DREAM.description": "新しい[gold]アクト[/gold]に入るたび：\n[gold]ポーション[/gold]を[blue]{Potions}[/blue]本得る。\n[blue]{Gold}[/blue][gold]ゴールド[/gold]を得る。\n[gold]最大HP[/gold]が[blue]{MaxHpGain}[/blue]増加する。\nカード報酬を[blue]{Cards}[/blue]回得る。\nランダムなカード[blue]{Upgrades}[/blue]枚を[green]アップグレード[/green]する。",
-  "TOUHOUANCIENTS-SUPREME_DREAM.eventDescription": "新しい[gold]アクト[/gold]に入るたび：[gold]ポーション[/gold]を[blue]{Potions}[/blue]本得る。[blue]{Gold}[/blue][gold]ゴールド[/gold]を得る。[gold]最大HP[/gold]が[blue]{MaxHpGain}[/blue]増加する。カード報酬を[blue]{Cards}[/blue]回得る。ランダムなカード[blue]{Upgrades}[/blue]枚を[green]アップグレード[/green]する。",
+  "TOUHOUANCIENTS-SUPREME_DREAM.description": "新しい[gold]アクト[/gold]に入るたび：\n[gold]ポーション[/gold]を[blue]{Potions}[/blue]本得る。\n[blue]{Gold}[/blue][gold]ゴールド[/gold]を得る。\n最大HPが[blue]{MaxHpGain}[/blue]増加する。\nカード報酬を[blue]{Cards}[/blue]回得る。\nランダムなカード[blue]{Upgrades}[/blue]枚を[green]アップグレード[/green]する。",
+  "TOUHOUANCIENTS-SUPREME_DREAM.eventDescription": "新しい[gold]アクト[/gold]に入るたび：[gold]ポーション[/gold]を[blue]{Potions}[/blue]本得る。[blue]{Gold}[/blue][gold]ゴールド[/gold]を得る。最大HPが[blue]{MaxHpGain}[/blue]増加する。カード報酬を[blue]{Cards}[/blue]回得る。ランダムなカード[blue]{Upgrades}[/blue]枚を[green]アップグレード[/green]する。",
   "TOUHOUANCIENTS-SUPREME_DREAM.flavor": "[red]「……我が領域から、出ていけ」[/red]",
 
   "TOUHOUANCIENTS-REVIVAL_DREAM.title": "復甦の夢",
@@ -937,7 +937,7 @@
   "TOUHOUANCIENTS-HARDCOVER_BINDING.flavor": "作品の発売前には、やはり丁寧な装丁と推敲が欠かせない。",
 
   "TOUHOUANCIENTS-SAKURA_COMB.title": "桜色の櫛",
-  "TOUHOUANCIENTS-SAKURA_COMB.description": "[gold]休憩所[/gold]に入るか[gold]エンシェント[/gold]に遭遇するたび、[blue]{MaxHp}[/blue][gold]最大HP[/gold]を得て、[red]閻魔の罪罰[/red]を1枚[gold]デッキ[/gold]に加える。",
+  "TOUHOUANCIENTS-SAKURA_COMB.description": "[gold]休憩所[/gold]に入るか[gold]エンシェント[/gold]に遭遇するたび、[blue]{MaxHp}[/blue]最大HPを得て、[red]閻魔の罪罰[/red]を1枚[gold]デッキ[/gold]に加える。",
   "TOUHOUANCIENTS-SAKURA_COMB.flavor": "さらに言うと転生の術は、生きている内から閻魔様に許しを乞い、転生後の肉体を用意して貰うまでの百年余りの時間は、地獄の閻魔様の下で働く事となる。",
 
   "TOUHOUANCIENTS-ANCIENT_SPECIMEN.title": "古代の標本",
@@ -968,8 +968,8 @@
   "TOUHOUANCIENTS-SCHOLAR_CROWN.flavor": "先生に出された宿題を忘れないでくださいね！",
 
   "TOUHOUANCIENTS-OLD_NEWSPAPER.title": "神事旧聞",
-  "TOUHOUANCIENTS-OLD_NEWSPAPER.description": "入手時、[blue]{MaxHpGain}[/blue][gold]最大HP[/gold]を得る。ブロックされていないダメージを受けるたび、[gold]最大HP[/gold]を[blue]{MaxHpLoss}[/blue]失う。合計で[blue]{MaxHpGain}[/blue][gold]最大HP[/gold]を失うと、この遺物の効果は消滅する。",
-  "TOUHOUANCIENTS-OLD_NEWSPAPER.eventDescription": "[blue]{MaxHpGain}[/blue][gold]最大HP[/gold]を得る。ブロックされていないダメージを受けるたび、[gold]最大HP[/gold]を[blue]{MaxHpLoss}[/blue]失う。合計で[blue]{MaxHpGain}[/blue][gold]最大HP[/gold]を失うと、この遺物の効果は消滅する。",
+  "TOUHOUANCIENTS-OLD_NEWSPAPER.description": "入手時、[blue]{MaxHpGain}[/blue]最大HPを得る。ブロックされていないダメージを受けるたび、最大HPを[blue]{MaxHpLoss}[/blue]失う。合計で[blue]{MaxHpGain}[/blue]最大HPを失うと、この遺物の効果は消滅する。",
+  "TOUHOUANCIENTS-OLD_NEWSPAPER.eventDescription": "[blue]{MaxHpGain}[/blue]最大HPを得る。ブロックされていないダメージを受けるたび、最大HPを[blue]{MaxHpLoss}[/blue]失う。合計で[blue]{MaxHpGain}[/blue]最大HPを失うと、この遺物の効果は消滅する。",
   "TOUHOUANCIENTS-OLD_NEWSPAPER.flavor": "九代目御阿礼の子が生まれた時の新聞。記念として取っておいたもの。",
 
   "TOUHOUANCIENTS-REPORTER_CAMERA.title": "記者のカメラ",
