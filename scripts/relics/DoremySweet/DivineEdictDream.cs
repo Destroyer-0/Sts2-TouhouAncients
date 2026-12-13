@@ -10,13 +10,12 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
-using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Runs;
 
 namespace TouhouAncients.Scripts.relics.DoremySweet;
 
 /// <summary>
-/// 神诏之梦：拾起时，失去 10 最大生命，再以不可跳过的奖励面板把一张随机形态牌加入你的牌组。
+/// 神诏之梦：拾起时，失去 8 最大生命，再从 2 张形态牌中选一张加入牌组。
 /// 「形态牌」= 稀有度为稀有、类型为能力、Entry 以 FORM 结尾的牌（先古形态因稀有度被排除）。
 /// </summary>
 [Pool(typeof(EventRelicPool))]
@@ -25,7 +24,9 @@ public class DivineEdictDream : TouhouAncientRelics
     /// <summary>形态牌的 Entry 后缀。</summary>
     private const string FormEntrySuffix = "FORM";
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new HpLossVar(10m)];
+    private const int OfferCount = 2;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new HpLossVar(8m), new CardsVar(OfferCount)];
 
     public override bool HasUponPickupEffect => true;
 
@@ -47,22 +48,18 @@ public class DivineEdictDream : TouhouAncientRelics
             DynamicVars.HpLoss.BaseValue,
             cardSource: null);
 
-        var template = RollFormCard(player);
-        if (template == null) return;
+        var options = RollFormCards(player);
+        if (options.Count == 0) return;
 
-        var rewards = new List<Reward>
-        {
-            // 拾起时就掷定牌面：SpecialCardReward 自带 SpecialCard 序列化，读档不会丢；
-            // 面板上显示「将{牌名}加入你的牌组」，点一次即入组。
-            new SpecialCardReward(player.RunState.CreateCard(template, player), player)
-        };
+        var selected = await CardSelectCmd.FromChooseACardScreen(
+            new BlockingPlayerChoiceContext(), options, player, canSkip: false);
+        if (selected == null) return;
 
-        // 不可跳过：语义等同「拾起时即获得」，玩家必须把牌拿走
-        await new RewardsSet(player).WithCustomRewards(rewards).WithSkippingDisallowed().Offer();
+        CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(selected, PileType.Deck), 2f);
     }
 
-    /// <summary>从全部卡池（各角色 + 共享池）随机取一张形态牌；按 Entry 排序，保证联机各端抽到同一张。</summary>
-    private CardModel? RollFormCard(Player player)
+    /// <summary>从全部卡池（各角色 + 共享池）不放回抽 2 张形态牌；按 Entry 排序，保证联机各端抽到同一组。</summary>
+    private List<CardModel> RollFormCards(Player player)
     {
         // Uniform 不会掷稀有度，避免筛完没有对应稀有度而抛异常（照御阿礼·砚）
         var options = CardCreationOptions.ForNonCombatWithUniformOdds(ModelDb.AllCardPools, IsFormCard);
@@ -71,7 +68,15 @@ public class DivineEdictDream : TouhouAncientRelics
             .Distinct()
             .OrderBy(card => card.Id.Entry, StringComparer.Ordinal)
             .ToList();
-        if (candidates.Count == 0) return null;
-        return player.PlayerRng.Rewards.NextItem(candidates);
+
+        var rng = player.PlayerRng.Rewards;
+        var result = new List<CardModel>();
+        for (var i = 0; i < OfferCount && candidates.Count > 0; i++)
+        {
+            var picked = candidates[rng.NextInt(candidates.Count)];
+            candidates.Remove(picked);
+            result.Add(player.RunState.CreateCard(picked, player));
+        }
+        return result;
     }
 }
