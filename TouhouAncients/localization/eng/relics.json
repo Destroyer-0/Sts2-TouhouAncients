@@ -467,7 +467,7 @@
   "TOUHOUANCIENTS-GHOST_FAN.flavor": "",
 
   "TOUHOUANCIENTS-INK_DYED_CHERRY_BLOSSOMS.title": "Ink-Dyed Cherry Blossoms",
-  "TOUHOUANCIENTS-INK_DYED_CHERRY_BLOSSOMS.description": "At the start of each turn, gain {Energy:energyIcons()} and lose [blue]1[/blue] [gold]Max HP[/gold]. You may [pink]Hanami[/pink] at [gold]Rest Sites[/gold].",
+  "TOUHOUANCIENTS-INK_DYED_CHERRY_BLOSSOMS.description": "At the start of each turn, gain {Energy:energyIcons()} and lose [blue]1[/blue] Max HP. You may [pink]Hanami[/pink] at [gold]Rest Sites[/gold].",
   "TOUHOUANCIENTS-INK_DYED_CHERRY_BLOSSOMS.flavor": "",
 
   "TOUHOUANCIENTS-SOUL_SAKE_CUP.title": "Sake Cup",
@@ -596,7 +596,7 @@
   "TOUHOUANCIENTS-TREMBLING_FROZEN_STAR.flavor": "\"Tisiphone,\" \"Alecto,\" \"Megaera.\"",
 
   "TOUHOUANCIENTS-ILLUSORY_PROJECTION.title": "Illusory Projection",
-  "TOUHOUANCIENTS-ILLUSORY_PROJECTION.description": "Start each combat [red]Confused[/red]. Cards costing [blue]{CostThreshold}[/blue] or more are played [blue]2[/blue] times.",
+  "TOUHOUANCIENTS-ILLUSORY_PROJECTION.description": "Start each combat [red]Confused[/red]. Cards costing [blue]{CostThreshold}[/blue] or more are played an extra time.",
   "TOUHOUANCIENTS-ILLUSORY_PROJECTION.flavor": "Struggle on, and await the end in endless dread.",
 
   "TOUHOUANCIENTS-OVERFLOWING_DEFILEMENT.title": "Overflowing Defilement",
@@ -613,7 +613,7 @@
   "TOUHOUANCIENTS-PARE_LIGHT_OF_THE_PALM.flavor": "And God said, \"Let there be light.\"",
 
   "TOUHOUANCIENTS-BOTTOMLESS_STOMACH.title": "Bottomless Stomach",
-  "TOUHOUANCIENTS-BOTTOMLESS_STOMACH.description": "Upon pickup, [red]Devour[/red] ALL relics other than your Starter Relic and Ancient Relics. Each grants [blue]{MaxHp}[/blue] [gold]Max HP[/gold]. Every [blue]{StrengthTrigger}[/blue] relics grant [blue]{Strength}[/blue] [gold]Strength[/gold], [blue]{Dexterity}[/blue] [gold]Dexterity[/gold], and [blue]{Focus}[/blue] [gold]Focus[/gold]. Every [blue]{EnergyTrigger}[/blue] relics grant {Energy:energyIcons()} each turn. Every [blue]{DrawTrigger}[/blue] relics grant [blue]{CardsPerTurn}[/blue] additional draw each turn.",
+  "TOUHOUANCIENTS-BOTTOMLESS_STOMACH.description": "Upon pickup, [red]Devour[/red] ALL relics other than your Starter Relic and Ancient Relics. Each grants [blue]{MaxHp}[/blue] Max HP. Every [blue]{StrengthTrigger}[/blue] relics grant [blue]{Strength}[/blue] [gold]Strength[/gold], [blue]{Dexterity}[/blue] [gold]Dexterity[/gold], and [blue]{Focus}[/blue] [gold]Focus[/gold]. Every [blue]{EnergyTrigger}[/blue] relics grant {Energy:energyIcons()} each turn. Every [blue]{DrawTrigger}[/blue] relics grant [blue]{CardsPerTurn}[/blue] additional draw each turn.",
   "TOUHOUANCIENTS-BOTTOMLESS_STOMACH.flavor": "Whether physical or spiritual, organic or inorganic — anything and everything goes straight down her gullet.",
 
   "TOUHOUANCIENTS-GLUTTONOUS_FANG.title": "Gluttonous Jaws",
@@ -622,11 +622,11 @@
   "TOUHOUANCIENTS-GLUTTONOUS_FANG.flavor": "Refuses nothing — except golden apples.",
 
   "TOUHOUANCIENTS-BLOODLICKING_TONGUE.title": "Bloodlicking Tongue",
-  "TOUHOUANCIENTS-BLOODLICKING_TONGUE.description": "Whenever you lose [blue]{Threshold}[/blue] HP, gain [blue]{MaxHp}[/blue] [gold]Max HP[/gold] and [blue]{Strength}[/blue] [gold]Strength[/gold].",
+  "TOUHOUANCIENTS-BLOODLICKING_TONGUE.description": "Whenever you lose [blue]{Threshold}[/blue] HP, gain [blue]{MaxHp}[/blue] Max HP and [blue]{Strength}[/blue] [gold]Strength[/gold].",
   "TOUHOUANCIENTS-BLOODLICKING_TONGUE.flavor": "Not enough, not enough, not enough! I need more...",
 
   "TOUHOUANCIENTS-SKY_SWALLOWING_SPOON.title": "Sky-Crafting Spoon",
-  "TOUHOUANCIENTS-SKY_SWALLOWING_SPOON.description": "Whenever you add a card to your [gold]Deck[/gold], [gold]enchant[/gold] that card with [purple]{EnchantmentName}[/purple]. After the next combat ends, [red]Swallowed[/red] it and gain [blue]{MaxHp}[/blue] [gold]Max HP[/gold]. If it's a [red]Curse[/red], triple effect.",
+  "TOUHOUANCIENTS-SKY_SWALLOWING_SPOON.description": "Whenever you add a card to your [gold]Deck[/gold], [gold]enchant[/gold] that card with [purple]{EnchantmentName}[/purple]. After the next combat ends, [red]Swallowed[/red] it and gain [blue]{MaxHp}[/blue] Max HP. If it's a [red]Curse[/red], triple effect.",
   "TOUHOUANCIENTS-SKY_SWALLOWING_SPOON.flavor": "Just one scoop.",
 
   "TOUHOUANCIENTS-RIGID_DESIRE_PROOF.title": "Gouyoku Proof",
@@ -834,13 +834,13 @@
   "TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.flavor": "\"My, connecting the mountains and seas reaches even a place like this.\"",
 
   "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.title": "Divine Edict Dream",
-  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.description": "Upon pickup, lose [blue]{HpLoss}[/blue] [gold]Max HP[/gold]. Add a random [gold]Form[/gold] card to your [gold]Deck[/gold].",
-  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.eventDescription": "Lose [blue]{HpLoss}[/blue] [gold]Max HP[/gold]. Add a random [gold]Form[/gold] card to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.description": "Upon pickup, lose [blue]{HpLoss}[/blue] Max HP. Choose 1 of [blue]{Cards}[/blue] [gold]Form[/gold] cards to add to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.eventDescription": "Lose [blue]{HpLoss}[/blue] Max HP. Choose 1 of [blue]{Cards}[/blue] [gold]Form[/gold] cards to add to your [gold]Deck[/gold].",
   "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.flavor": "\"Sister, stop slacking off! Hurry back with me! Those lunar envoys are all making a fuss about coming to find you!\"",
 
   "TOUHOUANCIENTS-SUPREME_DREAM.title": "Supreme Dream",
-  "TOUHOUANCIENTS-SUPREME_DREAM.description": "Whenever you enter a new [gold]Act[/gold]:\nGain [blue]{Potions}[/blue] [gold]{Potions:plural:Potion|Potions}[/gold].\nGain [blue]{Gold}[/blue] [gold]Gold[/gold].\nIncrease your [gold]Max HP[/gold] by [blue]{MaxHpGain}[/blue].\nGain [blue]{Cards}[/blue] {Cards:plural:card reward|card rewards}.\nRandomly [green]Upgrade[/green] [blue]{Upgrades}[/blue] {Upgrades:plural:card|cards}.",
-  "TOUHOUANCIENTS-SUPREME_DREAM.eventDescription": "Whenever you enter a new [gold]Act[/gold]: Gain [blue]{Potions}[/blue] [gold]{Potions:plural:Potion|Potions}[/gold]. Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Increase your [gold]Max HP[/gold] by [blue]{MaxHpGain}[/blue]. Gain [blue]{Cards}[/blue] {Cards:plural:card reward|card rewards}. Randomly [green]Upgrade[/green] [blue]{Upgrades}[/blue] {Upgrades:plural:card|cards}.",
+  "TOUHOUANCIENTS-SUPREME_DREAM.description": "Whenever you enter a new [gold]Act[/gold]:\nGain [blue]{Potions}[/blue] [gold]{Potions:plural:Potion|Potions}[/gold].\nGain [blue]{Gold}[/blue] [gold]Gold[/gold].\nIncrease your Max HP by [blue]{MaxHpGain}[/blue].\nGain [blue]{Cards}[/blue] {Cards:plural:card reward|card rewards}.\nRandomly [green]Upgrade[/green] [blue]{Upgrades}[/blue] {Upgrades:plural:card|cards}.",
+  "TOUHOUANCIENTS-SUPREME_DREAM.eventDescription": "Whenever you enter a new [gold]Act[/gold]: Gain [blue]{Potions}[/blue] [gold]{Potions:plural:Potion|Potions}[/gold]. Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Increase your Max HP by [blue]{MaxHpGain}[/blue]. Gain [blue]{Cards}[/blue] {Cards:plural:card reward|card rewards}. Randomly [green]Upgrade[/green] [blue]{Upgrades}[/blue] {Upgrades:plural:card|cards}.",
   "TOUHOUANCIENTS-SUPREME_DREAM.flavor": "[red]\"...LEAVE. MY. DOMAIN.\"[/red]",
 
   "TOUHOUANCIENTS-REVIVAL_DREAM.title": "Revival Dream",
@@ -938,7 +938,7 @@
   "TOUHOUANCIENTS-HARDCOVER_BINDING.flavor": "Before a work goes on sale, it always needs some careful packaging and revision.",
 
   "TOUHOUANCIENTS-SAKURA_COMB.title": "Sakura Comb",
-  "TOUHOUANCIENTS-SAKURA_COMB.description": "Whenever you enter a [gold]Rest Site[/gold] or encounter an [gold]Ancient[/gold], gain [blue]{MaxHp}[/blue] [gold]Max HP[/gold], then add a [red]Yama's Punishment[/red] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-SAKURA_COMB.description": "Whenever you enter a [gold]Rest Site[/gold] or encounter an [gold]Ancient[/gold], gain [blue]{MaxHp}[/blue] Max HP, then add a [red]Yama's Punishment[/red] to your [gold]Deck[/gold].",
   "TOUHOUANCIENTS-SAKURA_COMB.flavor": "The ritual of reincarnation involves petitioning the Yama for permission during my lifetime; then, for over a hundred years during which my body for the next reincarnation is prepared, I work for the Yama in Hell.",
 
   "TOUHOUANCIENTS-ANCIENT_SPECIMEN.title": "Ancient Specimen",
@@ -969,8 +969,8 @@
   "TOUHOUANCIENTS-SCHOLAR_CROWN.flavor": "Please don't forget to do the homework your sensei assigned!",
 
   "TOUHOUANCIENTS-OLD_NEWSPAPER.title": "Old Rites News",
-  "TOUHOUANCIENTS-OLD_NEWSPAPER.description": "Upon pickup, gain [blue]{MaxHpGain}[/blue] [gold]Max HP[/gold]. Whenever you take unblocked damage, lose [blue]{MaxHpLoss}[/blue] [gold]Max HP[/gold]. After you have lost a total of [blue]{MaxHpGain}[/blue] [gold]Max HP[/gold], this relic no longer works.",
-  "TOUHOUANCIENTS-OLD_NEWSPAPER.eventDescription": "Gain [blue]{MaxHpGain}[/blue] [gold]Max HP[/gold]. Whenever you take unblocked damage, lose [blue]{MaxHpLoss}[/blue] [gold]Max HP[/gold]. After you have lost a total of [blue]{MaxHpGain}[/blue] [gold]Max HP[/gold], this relic no longer works.",
+  "TOUHOUANCIENTS-OLD_NEWSPAPER.description": "Upon pickup, gain [blue]{MaxHpGain}[/blue] Max HP. Whenever you take unblocked damage, lose [blue]{MaxHpLoss}[/blue] Max HP. After you have lost a total of [blue]{MaxHpGain}[/blue] Max HP, this relic no longer works.",
+  "TOUHOUANCIENTS-OLD_NEWSPAPER.eventDescription": "Gain [blue]{MaxHpGain}[/blue] Max HP. Whenever you take unblocked damage, lose [blue]{MaxHpLoss}[/blue] Max HP. After you have lost a total of [blue]{MaxHpGain}[/blue] Max HP, this relic no longer works.",
   "TOUHOUANCIENTS-OLD_NEWSPAPER.flavor": "The newspaper article released at the birth of the Ninth Child of Miare. Kept as commemoration.",
 
   "TOUHOUANCIENTS-REPORTER_CAMERA.title": "Reporter's Camera",
