@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://bw2t0cl4q8efw"]
+[gd_scene load_steps=4 format=3 uid="uid://bw2t0cl4q8efw"]
 
 [ext_resource type="Texture2D" uid="uid://4siscmtahak3" path="res://sprite/WatariNina.png" id="1_86woy"]
+[ext_resource type="PackedScene" uid="uid://brwkafgvbvwxs" path="res://scenes/extra/workshopButton.tscn" id="2_fumo"]
+[ext_resource type="Texture2D" uid="uid://305n0diba18r" path="res://images/workshop/fumo.png" id="3_fumo"]
 
 [node name="WatariNinaAncient" type="Control"]
 layout_mode = 3
@@ -13,3 +15,19 @@ offset_top = -170.0
 offset_right = 2211.0
 offset_bottom = 1750.0
 texture = ExtResource("1_86woy")
+
+[node name="FumoSpireWorkshopButton" parent="." instance=ExtResource("2_fumo")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 88.0
+offset_bottom = 88.0
+texture_normal = ExtResource("3_fumo")
+LocKey = "TOUHOUANCIENTS-FUMO_SPIRE_RECOMMEND"
+WorkshopId = "3815677275"
+
+[node name="TextureRect" parent="FumoSpireWorkshopButton" index="0"]
+texture = ExtResource("3_fumo")
+
+[editable path="FumoSpireWorkshopButton"]
