@@ -32,11 +32,12 @@ public class FungalPower : TouhouAncientPowerModel
         if (creature != base.Owner) return;
 
         // 死亡时才触发，forceIfDead 否则被 IsDead 拦掉
-        VfxCmd.PlayOnCreatureCenter(base.Owner, "vfx/vfx_spore_impact", forceIfDead: true);
+       // VfxCmd.PlayOnCreatureCenter(creature, "vfx/vfx_spore_impact", forceIfDead: true);
 
         // 每个玩家的弃牌堆随机位置加入孢子心灵
         foreach (Player player in base.Owner.CombatState!.Players)
         {
+            VfxCmd.PlayOnCreatureCenter(player.Creature, "vfx/vfx_spore_impact");
             await CardPileCmd.AddToCombatAndPreview<SporeMind>(player.Creature, PileType.Discard, Amount, player, CardPilePosition.Random);
         }
     }

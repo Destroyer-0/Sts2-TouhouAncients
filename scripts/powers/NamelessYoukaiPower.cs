@@ -49,7 +49,7 @@ public class NamelessYoukaiPower : TouhouAncientPowerModel
     }
     
     public override int DisplayAmount => base.DynamicVars[StrengthAppliedKey].IntValue;
-
+    
     public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
