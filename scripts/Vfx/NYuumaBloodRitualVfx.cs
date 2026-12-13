@@ -172,6 +172,7 @@ public partial class NYuumaBloodRitualVfx : Node2D
     {
         await StartAsync();
 
+        SfxCmd.Play("event:/sfx/enemy/enemy_attacks/the_insatiable/the_insatiable_liquify_ground");
         if (_finalAttack != null && GodotObject.IsInstanceValid(_finalAttack))
             _finalAttack.Play(FinalAttackAnimLoop);
 
@@ -191,7 +192,7 @@ public partial class NYuumaBloodRitualVfx : Node2D
         //     VfxCmd.PlayVfx(screamPos, VfxCmd.screamVfx, NCombatRoom.Instance?.CombatVfxContainer);
         //     NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Short);
         // }
-
+        await Cmd.Wait(0.25f);
         await FadeOutFinalAttackAsync();
         await FadeOutFloodAsync();
         this.QueueFreeSafely();

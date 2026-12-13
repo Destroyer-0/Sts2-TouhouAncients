@@ -41,7 +41,7 @@ anim_speed_max = 2.0
 script = ExtResource("1_script")
 
 [node name="Flood" type="GPUParticles2D" parent="."]
-texture_filter = 1
+texture_filter = 2
 material = SubResource("CanvasItemMaterial_flood")
 amount = 3
 texture = ExtResource("2_tex")
