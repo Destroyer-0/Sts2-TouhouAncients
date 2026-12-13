@@ -779,3 +779,16 @@ jpn 与 eng 保持一致（旧工作流下以英文填充，现改为独立日�
 
 - 卡牌 `LUCKY_TRICK` 仍为「戏法」→ `"Lucky" Trick` / 「“幸運”の手品」，与能力名区分。
 - `Fraudulent Trick` / 「欺瞞の手品」在本地化中已无残留。
+
+---
+
+## 增量更新（2026-12-14，UFO 宠物名字）
+
+> `UfoPetMonster`（幻灭三叉戟召唤的环绕 UFO 宠物）此前缺 `.name` 键，BaseLib 每次造船/生成意图图都刷 `GetRawText: Key 'TOUHOUANCIENTS-UFO_PET_MONSTER.name' not found in table 'monsters'`。补上即可消警告；该宠物 `IsInteractable = false`、`ShouldShowInCompendium = false`，名字基本不会在界面显示。
+
+### monsters.json
+
+| 键名 | 中文（zhs） | English | 日本語 |
+|---|---|---|---|
+| `TOUHOUANCIENTS-UFO_PET_MONSTER.name` | 神秘UFO | `Mysterious UFO` | 謎のUFO |
+
