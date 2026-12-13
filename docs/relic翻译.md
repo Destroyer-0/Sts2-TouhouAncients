@@ -1183,7 +1183,7 @@
 ### 中文原文
 ```json
 "TOUHOUANCIENTS-ILLUSORY_PROJECTION.title": "迷幻的投影",
-"TOUHOUANCIENTS-ILLUSORY_PROJECTION.description": "在每场战斗开始时，获得[red]混乱[/red]效果。费用为[blue]{CostTwo}[/blue]的卡牌打出[blue]{CostTwo}[/blue]次，费用大于等于[blue]{CostThree}[/blue]的卡牌打出[blue]{CostThree}[/blue]次。",
+"TOUHOUANCIENTS-ILLUSORY_PROJECTION.description": "在每场战斗开始时，获得[red]混乱[/red]效果。耗能大于等于[blue]{CostThreshold}[/blue]的卡牌会多打出一次。",
 "TOUHOUANCIENTS-ILLUSORY_PROJECTION.flavor": ""
 ```
 
@@ -1191,7 +1191,7 @@
 | 字段 | 翻译 |
 |------|------|
 | `.title` | `Illusory Projection` |
-| `.description` | `Start each combat [red]Confused[/red]. Cards costing [blue]{CostTwo}[/blue] are played [blue]{CostTwo}[/blue] times, and cards costing [blue]{CostThree}[/blue] or more are played [blue]{CostThree}[/blue] times.` |
+| `.description` | `Start each combat [red]Confused[/red]. Cards costing [blue]{CostThreshold}[/blue] or more are played an extra time.` |
 | `.flavor` | `""`（留空） |
 
 ---

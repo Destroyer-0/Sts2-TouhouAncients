@@ -286,6 +286,24 @@
 - 更早的 `KIJIN_SEIJA_RECOMMEND.description`（「颠覆卡牌数值、反抗一切」）与 `KOMEJI_KOISHI_RECOMMEND.description`（「无意识的地底蔷薇，世界第一可爱」）两条占位文本已随 zhs 改稿而过时，本批一并替换为新原文的译文。
 - jpn 与 eng 一致（旧工作流下以英文填充，现改为独立日语翻译）。
 
+---
+
+## 增量更新（2026-12-14，创意工坊推荐按钮文案：Fumo尖塔）
+
+挂在渡里贝子背景场景（`touhouancients-watari_nina_ancient.tscn`）的推荐按钮，创意工坊 ID `3815677275`，三语键位均追加在 `ONOZUKA_KOMACHI_RECOMMEND` 之后。
+
+| 字段 | 中文原文 | English | 日本語 |
+|------|---------|---------|--------|
+| `FUMO_SPIRE_RECOMMEND.title` | Fumo尖塔 | `Fumo Spire` | `Fumo尖塔` |
+| `FUMO_SPIRE_RECOMMEND.description` | 把 [gold]Fumo[/gold] 带上尖塔！和效果迥异的东方fumo遗物们一起爬塔，并从怪物手中保护你的Fumo！ | `Bring your [gold]Fumo[/gold] up the Spire! Climb alongside Touhou fumo relics that all work in wildly different ways, and protect your Fumo from the monsters!` | `[gold]Fumo[/gold]を尖塔へ連れて行こう！効果がそれぞれ異なる東方fumoレリックと共に尖塔を登り、モンスターからあなたのFumoを守り抜こう！` |
+
+### 备注
+
+- `Fumo` 是原版商品名（ふもふも系列毛绒玩偶），三语一律保留拉丁写法，不译成「ぬいぐるみ」；`[gold]` 只标首次出现的 mod 指代处，后两处指玩偶本体，不加标记。
+- `尖塔` 日文沿用本仓库既有写法（`GENSOKYO_SPIRE_RECOMMEND.title` 的「幻想尖塔」），不改写成「スパイア」。
+- `遗物` 日文用 `レリック`（与 `relics.json` 一致）。
+- 「效果迥异」英文用 `work in wildly different ways` 以贴合口语化推荐语语气。
+
 
 ---
 
