@@ -190,7 +190,7 @@
 | 死黑的冠冕 | `TOUHOUANCIENTS-DEATH_BLACK_CROWN` | 每回合你打出的前2张牌造成的伤害翻倍。 | — |
 | 弹幕的地狱 | `TOUHOUANCIENTS-HELL_OF_BULLETS` | 拾起时，将1张纯粹的弹幕地狱加入牌组。 | — |
 | 战栗的冻星 | `TOUHOUANCIENTS-TREMBLING_FROZEN_STAR` | 每打出3张攻击牌，生成一个冰霜充能球，并交替将带有虚无的战栗/主宰加入手牌。 | — |
-| 迷幻的投影 | `TOUHOUANCIENTS-ILLUSORY_PROJECTION` | 战斗开始时获得混乱。费用为2的卡牌打出2次，费用大于等于3的卡牌打出3次。 | — |
+| 迷幻的投影 | `TOUHOUANCIENTS-ILLUSORY_PROJECTION` | 战斗开始时获得混乱。耗能大于等于2的卡牌会多打出一次。 | — |
 | 溢出的暇秽 | `TOUHOUANCIENTS-OVERFLOWING_DEFILEMENT` | 每回合开始时获得2能量，额外抽2张牌。回合结束时每有一张非状态手牌加入一张碎屑到抽牌堆，每有一点能量加入一张虚空到抽牌堆。 | — |
 | 原初的神灵 | `TOUHOUANCIENTS-PRIMAL_SPIRIT` | 战斗开始时获得1层无实体。每回合开始时获得等同于当前回合数的能量。第5回合开始时获得孤注一掷。 | — |
 

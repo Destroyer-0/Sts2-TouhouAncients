@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using BaseLib.Audio;
 using BaseLib.Utils;
 using Godot;
 using MegaCrit.Sts2.Core.CardSelection;
@@ -45,6 +46,10 @@ public class NamelessYoukai : TouhouAncientCards
     private const TargetType targetType = TargetType.None;
     private const bool shouldShowInCardLibrary = true;
 
+    private readonly ModSound _sfxWarp = new("res://debug_audio/sfx/se_warp_n.wav");
+
+    private readonly ModSound _sfxUfo = new("res://debug_audio/sfx/se_ufo.wav");
+
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -75,8 +80,8 @@ public class NamelessYoukai : TouhouAncientCards
         if (LocalContext.IsMe(player))
         {
             NNamelessYoukaiEdgeGlitchVfx.Play();
+            _sfxWarp.Play();
         }
-
         NNamelessYoukaiMorphVfx? morphVfx = NNamelessYoukaiMorphVfx.Start(player.Creature);
         List<UfoPetVisuals> ufoVisuals = StartUfoPetGlow(player);
         if (morphVfx != null && ufoVisuals.Count > 0)
@@ -116,6 +121,12 @@ public class NamelessYoukai : TouhouAncientCards
                     }
                 }
             }
+        }
+
+        // 选牌界面关闭即响（取消/未选也响）
+        if (LocalContext.IsMe(player))
+        {
+            _sfxUfo.Play();
         }
 
         // 将每张选中的牌变化为相同稀有度的随机颜色的牌（升级后变化为已升级的牌）
@@ -187,7 +198,7 @@ public class NamelessYoukai : TouhouAncientCards
 
     }
 
-    private static List<UfoPetVisuals> StartUfoPetGlow(Player player)
+    private List<UfoPetVisuals> StartUfoPetGlow(Player player)
     {
         var active = new List<UfoPetVisuals>();
         if (TestMode.IsOn || SaveManager.Instance.PrefsSave.FastMode == FastModeType.Instant)

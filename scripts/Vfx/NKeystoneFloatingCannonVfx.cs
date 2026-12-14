@@ -210,20 +210,21 @@ public partial class NKeystoneFloatingCannonVfx : Node2D
         // 先取地面坐标再起飞，避免震荡波偏到半空
         Vector2 burstPos = GlobalPosition;
         NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
-        VfxCmd.PlayVfx(GlobalPosition, VfxCmd.sandyImpactPath, _ownerNode.Entity.GetVfxContainer());
         SpawnShockwave(burstPos);
 
         _moveTween?.Kill();
         _inserted = false;
         _isTransitioning = true;
         _bobTime = 0f;
-        PlayAnim(AnimRise);
 
         TaskHelper.RunSafely(RiseToFloatAsync());
     }
 
     private async Task RiseToFloatAsync()
     {
+        await Cmd.Wait(0.05f);
+        PlayAnim(AnimRise);
+        VfxCmd.PlayVfx(GlobalPosition, VfxCmd.sandyImpactPath, _ownerNode.Entity.GetVfxContainer());
         Vector2 targetPos = GetFloatLocalPosition();
         Tween tween = CreateTween();
         _moveTween = tween;
