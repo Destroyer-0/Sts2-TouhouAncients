@@ -12,13 +12,13 @@ using MegaCrit.Sts2.Core.Rooms;
 namespace TouhouAncients.Scripts.relics.Akyuu;
 
 /// <summary>
-/// 古代标本：精英敌人的生命值减少20%（向上取整，最终不低于1）。
-/// 以「当前最大生命」为基准，多人各自持有时会依次乘算（80% → 64% → 51.2%…）。
+/// 古代标本：精英敌人的生命值减少25%（向上取整，最终不低于1）。
+/// 只降当前生命、不动 MaxHp；以当前生命为基准逐份乘算，多人持有即为 0.75^n（两人 56.25%）。
 /// </summary>
 [Pool(typeof(EventRelicPool))]
 public class AncientSpecimen : TouhouAncientRelics
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Percent", 20m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Percent", 25m)];
 
     /// <summary>开场已在场的敌人走这里：AfterCreatureAddedToCombat 只派发给战斗中途加入的生物。</summary>
     public override async Task BeforeCombatStart()
@@ -37,9 +37,9 @@ public class AncientSpecimen : TouhouAncientRelics
         if (!IsEliteCombat()) return;
 
         var factor = 1m - base.DynamicVars["Percent"].BaseValue / 100m;
-        // 基准是当前 MaxHp 而非初始值：前一个持有者改过之后本份继续乘，即依次乘算
-        var reduced = Math.Max(1m, Math.Ceiling(creature.MaxHp * factor));
-        if (reduced >= creature.MaxHp) return;
+        // 基准必须是当前生命：MaxHp 不变，按上限算的话第二份会算出同一个值互相覆盖
+        var reduced = Math.Max(1m, Math.Ceiling(creature.CurrentHp * factor));
+        if (reduced >= creature.CurrentHp) return;
 
         Flash();
         await CreatureCmd.SetCurrentHp(creature, reduced);

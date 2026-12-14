@@ -17,7 +17,7 @@ namespace TouhouAncients.Scripts.relics;
 
 /// <summary>
 /// 天启万象：
-/// 在你的第三回合开始时，翻倍你的所有正面状态。
+/// 在你的第三回合开始时，将你当前的正面状态再获得一遍。
 /// </summary>
 [Pool(typeof(EventRelicPool))]
 public class HeavenlyRevelation : TouhouAncientRelics
@@ -37,14 +37,20 @@ public class HeavenlyRevelation : TouhouAncientRelics
         Flash();
 
         var creature = base.Owner.Creature;
+        // 先快照：重获 Instanced 类状态会往 Powers 里加新实例
         var buffs = creature.Powers
-            .Where(p => p is { Type: PowerType.Buff, Amount: > 0 ,StackType: PowerStackType.Counter })
+            .Where(p => p.Type == PowerType.Buff && p.Amount > 0)
+            .Select(p => (p.Id, p.Amount, p.Applier))
             .ToList();
 
         await PlayerCmd.GainStars(Owner.PlayerCombatState.Stars, Owner);
-        foreach (var buff in buffs)
+        foreach (var (id, amount, applier) in buffs)
         {
-            await PowerCmd.ModifyAmount(new ThrowingPlayerChoiceContext(), buff, buff.Amount, creature, null);
+            var model = ModelDb.GetByIdOrNull<PowerModel>(id);
+            if (model == null) continue;
+
+            // 走标准获得流程（而非直接改层数），Instanced 类会得到独立新实例
+            await PowerCmd.Apply(new ThrowingPlayerChoiceContext(), model.ToMutable(amount), creature, amount, applier, null);
         }
     }
 }

@@ -43,6 +43,7 @@ public class SkyHat : TouhouAncientRelics
     }
 
     private int _accumulatedBlock = 0;
+    private bool _isGenerating;
 
     public int AccumulatedBlock
     {
@@ -71,20 +72,36 @@ public class SkyHat : TouhouAncientRelics
     {
         if (creature != base.Owner.Creature) return;
         if (creature.CombatState == null) return;
-        var gained = (int)amount;
-        AccumulatedBlock += gained;
+        // 生成牌会经创世之柱等效果回灌格挡，重入即死循环
+        if (_isGenerating) return;
+
         var threshold = (int)base.DynamicVars["BlockPerIntangible"].BaseValue;
-        while (AccumulatedBlock >= threshold)
+        if (threshold <= 0) return;
+
+        AccumulatedBlock += (int)amount;
+        var triggers = AccumulatedBlock / threshold;
+        if (triggers <= 0) return;
+        AccumulatedBlock -= triggers * threshold;
+
+        var cardsPerTrigger = (int)base.DynamicVars.Cards.BaseValue;
+        _isGenerating = true;
+        try
         {
-            AccumulatedBlock -= threshold;
-            Flash();
-            for (int i = 0; (decimal)i < base.DynamicVars.Cards.BaseValue; i++)
+            for (int i = 0; i < triggers; i++)
             {
-                CardModel card = creature.CombatState.CreateCard(ModelDb.Card<Soul>(), base.Owner);
-                CardCmd.Upgrade(card);
-                CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Draw,
-                    creator: base.Owner, CardPilePosition.Random));
+                Flash();
+                for (int j = 0; j < cardsPerTrigger; j++)
+                {
+                    CardModel card = creature.CombatState.CreateCard(ModelDb.Card<Soul>(), base.Owner);
+                    CardCmd.Upgrade(card);
+                    CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Draw,
+                        creator: base.Owner, CardPilePosition.Random));
+                }
             }
+        }
+        finally
+        {
+            _isGenerating = false;
         }
     }
 
