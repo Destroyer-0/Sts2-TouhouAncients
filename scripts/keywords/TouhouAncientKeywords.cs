@@ -113,20 +113,20 @@ public class SinkToBottomSingleton : CustomSingletonModel
     {
     }
 
-    public override async Task BeforeHandDraw(Player player, PlayerChoiceContext choiceContext, ICombatState combatState)
+    /// <summary>
+    /// 初始洗牌时就沉底，早于 BeforeCombatStart 的战斗开始时抽牌效果。
+    /// </summary>
+    public override void ModifyShuffleOrder(Player player, List<CardModel> cards, bool isInitialShuffle)
     {
-        await base.BeforeHandDraw(player, choiceContext, combatState);
-        if (player.PlayerCombatState.TurnNumber != 1)
+        if (!isInitialShuffle)
             return;
-
-        CardPile pile = PileType.Draw.GetPile(player);
-        var sinkCards = pile.Cards
+        var sinkCards = cards
             .Where(c => c.Keywords.Contains(TouhouAncientKeywords.TouhouAncientSinkToBottom))
             .ToList();
-        foreach (CardModel card in sinkCards)
-        {
-            pile.MoveToBottomInternal(card);
-        }
+        if (sinkCards.Count == 0)
+            return;
+        cards.RemoveAll(sinkCards.Contains);
+        cards.AddRange(sinkCards);
     }
 }
 
