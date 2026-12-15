@@ -1,7 +1,6 @@
-[gd_scene load_steps=17 format=3 uid="uid://hj7xn0qgh5c"]
+[gd_scene load_steps=16 format=3 uid="uid://hj7xn0qgh5c"]
 
 [ext_resource type="Script" uid="uid://dmoe8hoqvfai8" path="res://scripts/Background/TouhouAncientBackground.cs" id="1_hdkxc"]
-[ext_resource type="Texture2D" uid="uid://bd2j5sms5xxg1" path="res://images/sprite/map/map_yuuma.jpg" id="2_ia426"]
 [ext_resource type="Texture2D" uid="uid://bbb33rle6tv48" path="res://images/sprite/map/YuumaMap/map_back_000-strip.png" id="3_vrw3t"]
 [ext_resource type="Texture2D" uid="uid://delel3yjknpnm" path="res://images/sprite/map/YuumaMap/map_back_001-strip.png" id="4_pjq0g"]
 [ext_resource type="Texture2D" uid="uid://dkwymju1fkt5b" path="res://images/sprite/map/YuumaMap/map_back_002-strip.png" id="5_6354i"]
@@ -23,18 +22,6 @@ blend_mode = 1
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_hdkxc")
-
-[node name="Visual" type="TextureRect" parent="."]
-visible = false
-texture_filter = 1
-layout_mode = 0
-offset_left = -1304.0
-offset_top = -253.0
-offset_right = 1256.0
-offset_bottom = 1187.0
-texture = ExtResource("2_ia426")
-expand_mode = 1
-stretch_mode = 6
 
 [node name="Layers" type="Control" parent="."]
 layout_mode = 1

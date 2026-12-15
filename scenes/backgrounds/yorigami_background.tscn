@@ -1,8 +1,213 @@
-[gd_scene load_steps=9 format=3 uid="uid://dt0al1p274yb1"]
+[gd_scene load_steps=57 format=3 uid="uid://dt0al1p274yb1"]
 
 [ext_resource type="Script" uid="uid://dmoe8hoqvfai8" path="res://scripts/Background/TouhouAncientBackground.cs" id="1_j8vtm"]
-[ext_resource type="Texture2D" uid="uid://booc17gt020f0" path="res://images/sprite/map/yorigami.png" id="2_j8vtm"]
 [ext_resource type="Texture2D" uid="uid://bmdofx37m8gnl" path="res://shaders/smoke.png" id="3_836vr"]
+[ext_resource type="Texture2D" uid="uid://caclk53y084l8" path="res://images/sprite/map/YorigamiMap/map_back_a_000.png" id="3_owxt5"]
+[ext_resource type="Texture2D" uid="uid://cep54b5mklhw7" path="res://images/sprite/map/YorigamiMap/map_back_b_000.png" id="4_rwrad"]
+[ext_resource type="Texture2D" uid="uid://b6b5kbdtl4vd2" path="res://images/sprite/map/YorigamiMap/map_back_b_001.png" id="5_0e4jf"]
+[ext_resource type="Texture2D" uid="uid://car4tv8aehepw" path="res://images/sprite/map/YorigamiMap/map_back_b_002.png" id="6_5d7ul"]
+[ext_resource type="Texture2D" uid="uid://7513b4gfddnt" path="res://images/sprite/map/YorigamiMap/map_back_b_003.png" id="7_wbv3b"]
+[ext_resource type="Texture2D" uid="uid://ensl32v1pnm3" path="res://images/sprite/map/YorigamiMap/map_back_b_004.png" id="8_n0n13"]
+[ext_resource type="Texture2D" uid="uid://ubdvu0xdlnsn" path="res://images/sprite/map/YorigamiMap/map_back_b_005.png" id="9_gdakr"]
+[ext_resource type="Texture2D" uid="uid://dwf7tsftl1vw3" path="res://images/sprite/map/YorigamiMap/map_back_c_000.png" id="10_b7f3i"]
+[ext_resource type="Texture2D" uid="uid://cduw13ouymwda" path="res://images/sprite/map/YorigamiMap/map_back_c_001.png" id="11_fof0g"]
+[ext_resource type="Texture2D" uid="uid://cr8vjydc8lf2f" path="res://images/sprite/map/YorigamiMap/map_back_c_002.png" id="12_t516o"]
+[ext_resource type="Texture2D" uid="uid://b7c0vhnu37uml" path="res://images/sprite/map/YorigamiMap/map_back_c_003.png" id="13_amfk8"]
+[ext_resource type="Texture2D" uid="uid://dm5oukyt8bkjp" path="res://images/sprite/map/YorigamiMap/map_back_c_004.png" id="14_8p3kf"]
+[ext_resource type="Texture2D" uid="uid://cmwnaob3h1hhm" path="res://images/sprite/map/YorigamiMap/map_back_c_005.png" id="15_dup2i"]
+[ext_resource type="Texture2D" uid="uid://bwumfemrndf4l" path="res://images/sprite/map/YorigamiMap/map_back_d_000.png" id="16_12qth"]
+[ext_resource type="Texture2D" uid="uid://dfx31upmj3jds" path="res://images/sprite/map/YorigamiMap/map_back_d_001.png" id="17_0fvl7"]
+[ext_resource type="Texture2D" uid="uid://c0vx7synluo18" path="res://images/sprite/map/YorigamiMap/map_back_d_002.png" id="18_otu8i"]
+[ext_resource type="Texture2D" uid="uid://cbi66o3qgr1dl" path="res://images/sprite/map/YorigamiMap/map_back_d_003.png" id="19_18ri4"]
+[ext_resource type="Texture2D" uid="uid://bpy4pk45exl73" path="res://images/sprite/map/YorigamiMap/map_back_d_004.png" id="20_sibbj"]
+[ext_resource type="Texture2D" uid="uid://ccvksp7ghauhl" path="res://images/sprite/map/YorigamiMap/map_back_d_005.png" id="21_n418l"]
+[ext_resource type="Texture2D" uid="uid://d2ngnwnpabouc" path="res://images/sprite/map/YorigamiMap/map_back_d_006.png" id="22_ihtp8"]
+[ext_resource type="Texture2D" uid="uid://cn3phmlw8j4bk" path="res://images/sprite/map/YorigamiMap/map_back_d_007.png" id="23_1etcq"]
+[ext_resource type="Texture2D" uid="uid://oq4m6spjqk76" path="res://images/sprite/map/YorigamiMap/map_back_d_008.png" id="24_ngw8l"]
+[ext_resource type="Texture2D" uid="uid://q5f475xip4k8" path="res://images/sprite/map/YorigamiMap/map_back_d_009.png" id="25_ifdle"]
+[ext_resource type="Texture2D" uid="uid://dgjctrjnduucy" path="res://images/sprite/map/YorigamiMap/map_back_d_010.png" id="26_edi8y"]
+[ext_resource type="Texture2D" uid="uid://1rx0ntmwrw1l" path="res://images/sprite/map/YorigamiMap/map_back_d_011.png" id="27_pijx5"]
+[ext_resource type="Texture2D" uid="uid://c0o15oocubj7l" path="res://images/sprite/map/YorigamiMap/map_back_e_000.png" id="28_37d4x"]
+[ext_resource type="Texture2D" uid="uid://nlvd2egm4iwa" path="res://images/sprite/map/YorigamiMap/map_back_f_000.png" id="29_43jwa"]
+[ext_resource type="Texture2D" uid="uid://ddxk0byccrg17" path="res://images/sprite/map/YorigamiMap/map_back_f_001.png" id="30_m4bni"]
+[ext_resource type="Texture2D" uid="uid://cxjw1n0ik20ry" path="res://images/sprite/map/YorigamiMap/map_back_f_002.png" id="31_fvled"]
+[ext_resource type="Texture2D" uid="uid://det7nc3ior2pf" path="res://images/sprite/map/YorigamiMap/map_back_f_003.png" id="32_kgujw"]
+[ext_resource type="Texture2D" uid="uid://cphxdc6tsaksd" path="res://images/sprite/map/YorigamiMap/map_back_f_004.png" id="33_o4w42"]
+[ext_resource type="Texture2D" uid="uid://dbbgbjimn4bmi" path="res://images/sprite/map/YorigamiMap/map_back_f_005.png" id="34_f3cwu"]
+[ext_resource type="Texture2D" uid="uid://bjuuyrgoquiu1" path="res://images/sprite/map/YorigamiMap/map_back_f_006.png" id="35_iyqyk"]
+[ext_resource type="Texture2D" uid="uid://dbgxt5iytcbth" path="res://images/sprite/map/YorigamiMap/map_back_f_007.png" id="36_humxs"]
+[ext_resource type="Texture2D" uid="uid://dmle2wku8pyo6" path="res://images/sprite/map/YorigamiMap/map_back_f_008.png" id="37_avvre"]
+[ext_resource type="Texture2D" uid="uid://b0ka47c8oq7x" path="res://images/sprite/map/YorigamiMap/map_back_f_009.png" id="38_o7vei"]
+[ext_resource type="Texture2D" uid="uid://cfsaypccmyyst" path="res://images/sprite/map/YorigamiMap/map_back_f_010.png" id="39_kmhmn"]
+[ext_resource type="Texture2D" uid="uid://db6wto7ghaaq6" path="res://images/sprite/map/YorigamiMap/map_back_f_011.png" id="40_g4b6t"]
+[ext_resource type="Texture2D" uid="uid://cjq70inlf1pqw" path="res://images/sprite/map/YorigamiMap/steammist.png" id="41_saor1"]
+[ext_resource type="Texture2D" uid="uid://bm6wcqm1eihnp" path="res://images/sprite/map/YorigamiMap/steam_000.png" id="42_gydmr"]
+[ext_resource type="Texture2D" uid="uid://bkgchf7u0qwgd" path="res://images/sprite/map/YorigamiMap/steam_001.png" id="43_spr8s"]
+[ext_resource type="Shader" uid="uid://dnysfwxdrjub5" path="res://shaders/yorigami_steam_mist.gdshader" id="44_steam"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5j8nd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_rwrad")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_0e4jf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5d7ul")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wbv3b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_n0n13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_gdakr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wax8i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_b7f3i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_fof0g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_t516o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_amfk8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_8p3kf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_dup2i")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7p1ls"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_12qth")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_0fvl7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_otu8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_18ri4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_sibbj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_n418l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_ihtp8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_1etcq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_ngw8l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_ifdle")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_edi8y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_pijx5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xx7x8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_43jwa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_m4bni")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_fvled")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_kgujw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_o4w42")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_f3cwu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_iyqyk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_humxs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_avvre")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_o7vei")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_kmhmn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_g4b6t")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qe28j"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_owxt5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yorigami_steam"]
+shader = ExtResource("44_steam")
+shader_parameter/steam_opacity = 0.800000038
+shader_parameter/tile_repeat_x = 2.0000000475
+shader_parameter/pixel_size = 1.0
+shader_parameter/edge_blur = 1.5
+shader_parameter/edge_sharpness = 0.65
+shader_parameter/alpha_steps = 4.0
+shader_parameter/rise_speed = 0.050000002375
+shader_parameter/drift_speed = 0.035
+shader_parameter/warp_strength = 0.036
+shader_parameter/noise_scale = 3.6
+shader_parameter/wisp_contrast = 0.78
+shader_parameter/top_fade_end = 0.30000001425
+shader_parameter/top_fade_start = 0.72
+shader_parameter/secondary_layer_mix = 0.45
+shader_parameter/bottom_density = 0.24
+shader_parameter/steam_color_bottom = Color(0.95, 0.97, 1, 1)
+shader_parameter/steam_color_top = Color(0.9567054, 0.9694851, 0.99999994, 1)
 
 [sub_resource type="Curve" id="Curve_yorigami_steam_alpha"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1, 1), 0.0, 0.0, 0, 0, Vector2(0.55, 0.85), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -46,23 +251,274 @@ turbulence_noise_strength = 6.0
 turbulence_noise_scale = 2.0
 turbulence_noise_speed = Vector3(0.05, 0.03, 0)
 
-[node name="ReimuBackground" type="Control"]
+[node name="YorigamiBg" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_j8vtm")
 
-[node name="Visual" type="TextureRect" parent="."]
-z_index = -20
+[node name="Layers" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -960.0
+offset_top = 720.0
+offset_right = -960.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+
+[node name="Visual2" type="TextureRect" parent="Layers"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -474.0
+offset_right = 320.0
+offset_bottom = -82.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("3_owxt5")
+stretch_mode = 3
+
+[node name="Control" type="Control" parent="Layers"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -82.0
+offset_bottom = -82.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Visual4" type="AnimatedSprite2D" parent="Layers/Control"]
+texture_filter = 1
+position = Vector2(0, -252)
+sprite_frames = SubResource("SpriteFrames_5j8nd")
+autoplay = "default"
+frame_progress = 0.6948728
+
+[node name="Visual10" type="AnimatedSprite2D" parent="Layers/Control"]
+texture_filter = 1
+position = Vector2(0, -220)
+sprite_frames = SubResource("SpriteFrames_wax8i")
+autoplay = "default"
+frame_progress = 0.43693793
+
+[node name="Visual11" type="AnimatedSprite2D" parent="Layers/Control"]
+texture_filter = 1
+position = Vector2(0, -128)
+sprite_frames = SubResource("SpriteFrames_7p1ls")
+autoplay = "default"
+frame_progress = 0.7104839
+
+[node name="Visual5" type="TextureRect" parent="Layers"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -406.0
+offset_right = 320.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("28_37d4x")
+stretch_mode = 3
+
+[node name="Visual12" type="AnimatedSprite2D" parent="Layers"]
+texture_filter = 1
+position = Vector2(0, -122)
+sprite_frames = SubResource("SpriteFrames_xx7x8")
+autoplay = "default"
+frame_progress = 0.20270275
+
+[node name="Visual7" type="TextureRect" parent="Layers"]
+modulate = Color(1, 1, 1, 0.5019608)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_qe28j")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -102.0
+offset_top = -143.0
+offset_right = 538.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("42_gydmr")
+stretch_mode = 3
+
+[node name="Visual8" type="TextureRect" parent="Layers"]
+modulate = Color(1, 1, 1, 0.5019608)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_owxt5")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -384.0
+offset_top = -138.0
+offset_right = 256.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("43_spr8s")
+stretch_mode = 3
+
+[node name="Layers2" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 960.0
+offset_top = 720.0
+offset_right = 960.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+
+[node name="Visual2" type="TextureRect" parent="Layers2"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -474.0
+offset_right = 320.0
+offset_bottom = -82.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("3_owxt5")
+stretch_mode = 3
+
+[node name="Control" type="Control" parent="Layers2"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -82.0
+offset_bottom = -82.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Visual4" type="AnimatedSprite2D" parent="Layers2/Control"]
+texture_filter = 1
+position = Vector2(0, -252)
+sprite_frames = SubResource("SpriteFrames_5j8nd")
+autoplay = "default"
+frame_progress = 0.7998851
+
+[node name="Visual10" type="AnimatedSprite2D" parent="Layers2/Control"]
+texture_filter = 1
+position = Vector2(0, -220)
+sprite_frames = SubResource("SpriteFrames_wax8i")
+autoplay = "default"
+frame_progress = 0.4533673
+
+[node name="Visual11" type="AnimatedSprite2D" parent="Layers2/Control"]
+texture_filter = 1
+position = Vector2(0, -128)
+sprite_frames = SubResource("SpriteFrames_7p1ls")
+autoplay = "default"
+frame_progress = 0.69687706
+
+[node name="Visual5" type="TextureRect" parent="Layers2"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -406.0
+offset_right = 320.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("28_37d4x")
+stretch_mode = 3
+
+[node name="Visual12" type="AnimatedSprite2D" parent="Layers2"]
+texture_filter = 1
+position = Vector2(0, -122)
+sprite_frames = SubResource("SpriteFrames_xx7x8")
+autoplay = "default"
+frame_progress = 0.7348069
+
+[node name="Visual7" type="TextureRect" parent="Layers2"]
+modulate = Color(1, 1, 1, 0.5019608)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_qe28j")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -102.0
+offset_top = -143.0
+offset_right = 538.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("42_gydmr")
+stretch_mode = 3
+
+[node name="Visual8" type="TextureRect" parent="Layers2"]
+modulate = Color(1, 1, 1, 0.5019608)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_owxt5")
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -384.0
+offset_top = -138.0
+offset_right = 256.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("43_spr8s")
+stretch_mode = 3
+
+[node name="Visual6" type="TextureRect" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_yorigami_steam")
 layout_mode = 0
-offset_left = -1350.0
-offset_top = -660.0
-offset_right = 1350.0
-offset_bottom = 580.0
-texture = ExtResource("2_j8vtm")
+offset_left = -1920.0
+offset_top = -400.0
+offset_right = 1920.0
+offset_bottom = 680.0
+texture = ExtResource("41_saor1")
 expand_mode = 1
-stretch_mode = 6
 
 [node name="Steam" type="GPUParticles2D" parent="."]
+visible = false
 position = Vector2(0, 470)
 amount = 75
 texture = ExtResource("3_836vr")
