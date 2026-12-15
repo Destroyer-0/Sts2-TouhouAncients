@@ -149,3 +149,18 @@ jpn 与 eng 保持一致（旧工作流下以英文填充，现改为独立日�
 - **句式**：英文沿用 `MEMORY_PALACE` 的 `Hold at least [blue]N[/blue] copies of ...`，并补上 `in your [gold]Deck[/gold]`；日文沿用原版徽章 `HIGHLANDER` 的「デッキ内に…」句式与 `MEMORY_PALACE` 的「…枚以上所持する」。
 - **`WAR_CORRESPONDENT.title`「战地记者」**：日文取「従軍記者」（战争报道记者的标准日文称谓）；英文直译 `War Correspondent`。
 - 插入位置：`WAR_CORRESPONDENT` 在 zhs 位于文件末（`PURE_AND_SPOTLESS` 之后），eng/jpn 同样追加在末尾，三份文件键序一致。
+
+---
+
+## 增量更新（2026-12-15，新增徽章「赤色杀人魔」）
+
+| 键名 | 中文 | English | 日本語 |
+|------|------|---------|--------|
+| `CRIMSON_KILLER.title` | 赤色杀人魔 | `Crimson Slasher` | 赤色殺人魔 |
+| `CRIMSON_KILLER.description` | 使用[gold]梦想封印[/gold][red]退治[/red]至少[blue]20[/blue]个敌人。 | `Use [gold]Dream Seal[/gold] to [red]exterminate[/red] at least [blue]20[/blue] enemies.` | [gold]夢想封印[/gold]で敵を[blue]20[/blue]体以上[red]退治[/red]する。 |
+
+### 说明
+- **卡名**：「梦想封印」按规则 6 取 `cards.json` 的 `DREAM_SEAL.title` 英译 `Dream Seal` / 日译 `夢想封印`。
+- **「退治」**：英文取 `exterminate`（与 `DREAM_SEAL.description` 的 `Extermination` 一致）；日文沿用原版卡牌日文的「退治」，保留 `[red]` 标签。
+- **标题**：「赤色杀人魔」英文按用户确认取 `Crimson Slasher`；日文取「赤色殺人魔」。
+- 插入位置：`CRIMSON_KILLER` 在 zhs 位于文件末（`WAR_CORRESPONDENT` 之后），eng/jpn 同样追加在末尾，三份文件键序一致。
