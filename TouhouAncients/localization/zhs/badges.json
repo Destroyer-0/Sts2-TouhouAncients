@@ -48,5 +48,7 @@
   "TOUHOUANCIENTS-PURE_AND_SPOTLESS.description": "[gold]抽牌堆[/gold]、[gold]手牌[/gold]、[gold]弃牌堆[/gold]与[gold]消耗堆[/gold]中的所有非状态、非诅咒牌都带有[purple]纯粹[/purple][gold]附魔[/gold]。",
   "TOUHOUANCIENTS-PURE_AND_SPOTLESS.title": "心之所在",
   "TOUHOUANCIENTS-WAR_CORRESPONDENT.description": "牌组中持有至少[blue]3[/blue]张[gold]完美的写真底片[/gold]。",
-  "TOUHOUANCIENTS-WAR_CORRESPONDENT.title": "战地记者"
+  "TOUHOUANCIENTS-WAR_CORRESPONDENT.title": "战地记者",
+  "TOUHOUANCIENTS-CRIMSON_KILLER.title": "赤色杀人魔",
+  "TOUHOUANCIENTS-CRIMSON_KILLER.description": "使用[gold]梦想封印[/gold][red]退治[/red]至少[blue]20[/blue]个敌人。"
 }
