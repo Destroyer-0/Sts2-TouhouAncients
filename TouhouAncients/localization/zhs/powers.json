@@ -187,5 +187,21 @@
 
   "TOUHOUANCIENTS-SERVANT_SAKUYA_MARK_POWER.title": "银刃幻葬",
   "TOUHOUANCIENTS-SERVANT_SAKUYA_MARK_POWER.remoteDescription": "回合结束时，[gold]{Applier}[/gold]在本回合每[gold]消耗[/gold]过一张牌，[gold]{Applier}[/gold]就对目标造成[blue]{Amount}[/blue]点伤害一次。\n（[gold]{Applier}[/gold]在本回合已消耗了[blue]{Exhausted}[/blue]张牌）\n[blue][i]「The World」[/i][/blue]",
-  "TOUHOUANCIENTS-SERVANT_SAKUYA_MARK_POWER.smartDescription": "回合结束时，你在本回合每[gold]消耗[/gold]过一张牌，就对目标造成[blue]{Amount}[/blue]点伤害一次。\n（你在本回合已消耗了[blue]{Exhausted}[/blue]张牌）\n[blue][i]「The World」[/i][/blue]"
+  "TOUHOUANCIENTS-SERVANT_SAKUYA_MARK_POWER.smartDescription": "回合结束时，你在本回合每[gold]消耗[/gold]过一张牌，就对目标造成[blue]{Amount}[/blue]点伤害一次。\n（你在本回合已消耗了[blue]{Exhausted}[/blue]张牌）\n[blue][i]「The World」[/i][/blue]",
+
+  "TOUHOUANCIENTS-HEAVENLY_PRIDE_POWER.title": "天骄之傲",
+  "TOUHOUANCIENTS-HEAVENLY_PRIDE_POWER.description": "[gold]比那名居天子[/gold]受到未被[gold]格挡[/gold]的攻击伤害时，获得[blue]1[/blue]层[gold]覆甲[/gold]。\n[gold]比那名居天子[/gold]每累计3个回合未受到未被[gold]格挡[/gold]的攻击伤害时，失去所有[gold]覆甲[/gold]，下一次意图变为[gold]无念无想[/gold]。",
+  "TOUHOUANCIENTS-HEAVENLY_PRIDE_POWER.smartDescription": "{OwnerName}受到未被[gold]格挡[/gold]的攻击伤害时，获得[blue]{ArmorAmount}[/blue]层[gold]覆甲[/gold]。\n{OwnerName}每累计{Amount}个回合未受到未被[gold]格挡[/gold]的攻击伤害时，失去所有[gold]覆甲[/gold]，下一次意图变为[gold]无念无想[/gold]。",
+
+  "TOUHOUANCIENTS-EARTH_GUARDIAN_POWER.title": "镇守大地",
+  "TOUHOUANCIENTS-EARTH_GUARDIAN_POWER.description": "[gold]比那名居天子[/gold]每获得[blue]10[/blue]点[gold]格挡[/gold]，[gold]震撼大地[/gold]的倒计时减少[blue]1[/blue]。",
+  "TOUHOUANCIENTS-EARTH_GUARDIAN_POWER.smartDescription": "[gold]比那名居天子[/gold]每获得[blue]{Amount}[/blue]点[gold]格挡[/gold]，[gold]震撼大地[/gold]的倒计时减少[blue]1[/blue]。",
+
+  "TOUHOUANCIENTS-GREAT_QUAKE_POWER.title": "震撼大地",
+  "TOUHOUANCIENTS-GREAT_QUAKE_POWER.description": "[blue]5[/blue]回合后坠落，造成[blue]10[/blue]点伤害并给予[gold]昏眩[/gold]。",
+  "TOUHOUANCIENTS-GREAT_QUAKE_POWER.smartDescription": "[blue]{Amount}[/blue]回合后坠落，造成[blue]10[/blue]点伤害并给予[gold]昏眩[/gold]。",
+
+  "TOUHOUANCIENTS-MUSOU_MUSOU_IMMUNITY_POWER.title": "无念无想",
+  "TOUHOUANCIENTS-MUSOU_MUSOU_IMMUNITY_POWER.description": "免疫[gold]易伤[/gold]、[gold]虚弱[/gold]、[gold]脆弱[/gold]与所有伤害，持续[blue]1[/blue]回合。",
+  "TOUHOUANCIENTS-MUSOU_MUSOU_IMMUNITY_POWER.smartDescription": "免疫[gold]易伤[/gold]、[gold]虚弱[/gold]、[gold]脆弱[/gold]与所有伤害，持续[blue]{Amount}[/blue]回合。"
 }

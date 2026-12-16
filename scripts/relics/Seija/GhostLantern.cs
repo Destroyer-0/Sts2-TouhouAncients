@@ -55,9 +55,11 @@ public class GhostLantern : TouhouAncientRelics
             .WithFlags(CardCreationFlags.NoRarityModification
                        | CardCreationFlags.NoCardPoolModifications);
 
-        var creationResults = CardFactory.CreateForReward(player, (int)base.DynamicVars["Amount"].BaseValue, options).ToList();
+        var created = CardFactory.CreateForReward(player, (int)base.DynamicVars["Amount"].BaseValue, options);
 
-        foreach (var option in creationResults)
+        var tsukumogami = ModelDb.Enchantment<Tsukumogami>();
+        var creationResults = new List<CardCreationResult>();
+        foreach (var option in created)
         {
             var card = option.Card;
 
@@ -65,8 +67,10 @@ public class GhostLantern : TouhouAncientRelics
             {
                 CardCmd.ClearEnchantment(card);
             }
+            if (!tsukumogami.CanEnchant(card)) continue;
 
             option.ModifyCard(EnchantCard(card), this);
+            creationResults.Add(option);
         }
         // 网格多选
         var selected = (await CardSelectCmd.FromSimpleGridForRewards(
