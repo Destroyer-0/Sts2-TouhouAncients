@@ -46,6 +46,8 @@ internal static class NBestiaryAncientSectionPatch
         (typeof(HouraisanKaguyaMonster), typeof(HouraisanKaguyaEncounter)),
         (typeof(JunkoMonster), typeof(JunkoEncounter)),
         (typeof(ToutetsuYuumaMonster), typeof(ToutetsuYuumaEncounter)),
+        (typeof(HinanawiTenshiMonster), typeof(HinanawiTenshiEncounter)),
+        (typeof(HinanawiKeystoneMonster), typeof(HinanawiTenshiEncounter)),
     ];
 
     [HarmonyPostfix]
