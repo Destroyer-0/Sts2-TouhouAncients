@@ -2,6 +2,7 @@ using Godot;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Characters;
+using TouhouAncients.Scripts.encounters;
 using TouhouAncients.Scripts.relics;
 
 namespace TouhouAncients.Scripts;
@@ -9,6 +10,8 @@ namespace TouhouAncients.Scripts;
 public class HinanawiTenshiAncient : TouhouAncientBase
 {
     public override int? ShowAct => 3;
+
+    public override TouhouAncientEncounter? ChallengeEncounter => ModelDb.Encounter<HinanawiTenshiEncounter>();
     public override Color ButtonColor => new(0.0f, 0.4f, 0.8f, 0.6f);
     public override Color DialogueColor => new(0.0f, 0.63f, 1f, 1f);
 
