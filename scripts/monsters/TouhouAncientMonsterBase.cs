@@ -18,6 +18,8 @@ public abstract class TouhouAncientMonsterBase : CustomMonsterModel
 {
     private NCreature? _spriteOwnerNode;
     private AnimatedSprite2D? _sprite;
+    private Node2D? _bodyOriginNode;
+    private Vector2 _bodyInitialPosition;
     private Tween? _bodyMoveTween;
     private CancellationTokenSource? _moveCts;
     private MonsterAnimationStateMachine? _animationMachine;
@@ -204,6 +206,13 @@ public abstract class TouhouAncientMonsterBase : CustomMonsterModel
     /// </summary>
     protected bool IsDeathAnimationLocked => HasAnimation && IsCreatureDead && !ShouldKeepAnimatingWhileDead;
 
+    public override async Task AfterAddedToRoom()
+    {
+        await base.AfterAddedToRoom();
+        if (Creature.GetCreatureNode()?.Visuals?.GetCurrentBody() is { } body && GodotObject.IsInstanceValid(body))
+            CaptureOrGetBodyInitialPosition(body);
+    }
+
     public override async Task BeforeDeath(Creature creature)
     {
         await base.BeforeDeath(creature);
@@ -274,6 +283,16 @@ public abstract class TouhouAncientMonsterBase : CustomMonsterModel
         }
     }
 
+    private Vector2 CaptureOrGetBodyInitialPosition(Node2D body)
+    {
+        if (!ReferenceEquals(_bodyOriginNode, body))
+        {
+            _bodyOriginNode = body;
+            _bodyInitialPosition = body.Position;
+        }
+        return _bodyInitialPosition;
+    }
+
     /// <summary>
     /// 创建绑定到显示节点的位移 Tween。节点不可用或怪物已死时返回 null（调用方静默跳过）；
     /// 死后会立刻杀掉并锁回原位，避免冲锋半路把尸体带走；
@@ -287,10 +306,16 @@ public abstract class TouhouAncientMonsterBase : CustomMonsterModel
 
         _bodyMoveTween?.Kill();
 
-        if (IsCreatureDead || !GodotObject.IsInstanceValid(body))
+        if (!GodotObject.IsInstanceValid(body))
         {
-            if (GodotObject.IsInstanceValid(body))
-                body.Position = Vector2.Zero;
+            _bodyMoveTween = null;
+            return null;
+        }
+
+        Vector2 initialPosition = CaptureOrGetBodyInitialPosition(body);
+        if (IsCreatureDead)
+        {
+            body.Position = initialPosition;
             _bodyMoveTween = null;
             return null;
         }
@@ -331,9 +356,13 @@ public abstract class TouhouAncientMonsterBase : CustomMonsterModel
     /// </summary>
     protected void SetBodyPosition(Node2D body, Vector2 position)
     {
+        if (!GodotObject.IsInstanceValid(body))
+            return;
+
+        Vector2 initialPosition = CaptureOrGetBodyInitialPosition(body);
         if (IsCreatureDead)
         {
-            body.Position = Vector2.Zero;
+            body.Position = initialPosition;
             return;
         }
 
@@ -351,8 +380,8 @@ public abstract class TouhouAncientMonsterBase : CustomMonsterModel
         _bodyMoveTween = null;
 
         Node2D? body = Creature.GetCreatureNode()?.Visuals?.GetCurrentBody();
-        if (body != null)
-            body.Position = Vector2.Zero;
+        if (body != null && GodotObject.IsInstanceValid(body))
+            body.Position = CaptureOrGetBodyInitialPosition(body);
     }
 
     internal void HandleHitAnimationTrigger()
