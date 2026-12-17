@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" uid="uid://b5u2fs3ea7kea" path="res://images/sprite/tenshi/objectBh000.png" id="1_k0"]
+[ext_resource type="Texture2D" uid="uid://57p0vhmcr81" path="res://images/sprite/tenshi/objectBh001.png" id="2_k1"]
+[ext_resource type="Texture2D" uid="uid://dpf7pmmpm5pgp" path="res://images/sprite/tenshi/objectBh002.png" id="3_k2"]
+[ext_resource type="Texture2D" uid="uid://dti0r6t2yu5yg" path="res://images/sprite/tenshi/objectBh003.png" id="4_k3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_float"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_k0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_k1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_k2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_k3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[node name="HinanawiKeystoneMonster" type="Node2D"]
+texture_filter = 1
+
+[node name="Visuals" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(3, -43)
+scale = Vector2(1.8, 1.8)
+sprite_frames = SubResource("SpriteFrames_float")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Bounds" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -46.0
+offset_top = -90.0
+offset_right = 46.0
+offset_bottom = 2.0
+
+[node name="CenterPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -45)
+
+[node name="IntentPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -120)
