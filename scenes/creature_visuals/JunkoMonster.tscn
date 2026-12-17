@@ -6,7 +6,7 @@
 
 [node name="Visuals" type="Sprite2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(0, -180)
+position = Vector2(0, -200)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_junko")
 flip_h = true
@@ -15,9 +15,9 @@ flip_h = true
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = -209.0
+offset_left = -232.0
 offset_top = -428.0
-offset_right = 227.0
+offset_right = 250.0
 offset_bottom = 10.0
 
 [node name="CenterPos" type="Marker2D" parent="."]
