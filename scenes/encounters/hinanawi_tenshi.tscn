@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[node name="HinanawiTenshi" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="tenshi" type="Marker2D" parent="."]
+position = Vector2(1417, 760)
+
+[node name="keystone1" type="Marker2D" parent="."]
+position = Vector2(1620, 600)
+
+[node name="keystone2" type="Marker2D" parent="."]
+position = Vector2(1210, 600)
+
+[node name="keystone3" type="Marker2D" parent="."]
+position = Vector2(1620, 800)
+
+[node name="keystone4" type="Marker2D" parent="."]
+position = Vector2(1210, 800)

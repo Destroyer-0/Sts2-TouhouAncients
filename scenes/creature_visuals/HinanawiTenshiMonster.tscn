@@ -1,0 +1,97 @@
+[gd_scene load_steps=11 format=3 uid="uid://d4j6fhux467hi"]
+
+[ext_resource type="Texture2D" uid="uid://dj2hhrdjnf7wv" path="res://images/sprite/tenshi/tenshi-idle.png" id="1_lcjiw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxc6r"]
+atlas = ExtResource("1_lcjiw")
+region = Rect2(0, 0, 70, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80puj"]
+atlas = ExtResource("1_lcjiw")
+region = Rect2(70, 0, 70, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbnat"]
+atlas = ExtResource("1_lcjiw")
+region = Rect2(140, 0, 70, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qbj5a"]
+atlas = ExtResource("1_lcjiw")
+region = Rect2(210, 0, 70, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rcyn"]
+atlas = ExtResource("1_lcjiw")
+region = Rect2(280, 0, 70, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cl2b1"]
+atlas = ExtResource("1_lcjiw")
+region = Rect2(350, 0, 70, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hioc3"]
+atlas = ExtResource("1_lcjiw")
+region = Rect2(420, 0, 70, 106)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rv05"]
+atlas = ExtResource("1_lcjiw")
+region = Rect2(490, 0, 70, 106)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_idle"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxc6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80puj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbnat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qbj5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rcyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cl2b1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hioc3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rv05")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[node name="HinanawiTenshiMonster" type="Node2D"]
+
+[node name="Visuals" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_idle")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.48992565
+offset = Vector2(0, -51)
+flip_h = true
+
+[node name="Bounds" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -123.0
+offset_top = -322.0
+offset_right = 123.0
+offset_bottom = 2.0
+
+[node name="CenterPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -151)
+
+[node name="IntentPos" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(7, -360)
