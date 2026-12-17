@@ -1418,7 +1418,7 @@ jpn 与 eng 保持一致（旧工作流下以英文填充，现改为独立日�
 | 键名 | 中文原文 | English |
 |------|---------|---------|
 | `.title` | 稗田 阿求 | `Hieda no Akyuu` |
-| `.epithet` | 时间线的撰写者 | `Writer of the Timelines` |
+| `.epithet` | 匿名时间线编纂者 | `Anonymous Timeline Compiler` |
 | `.pages.INITIAL.options.MEET_NEOW.title` | 婉拒 | `Politely Decline` |
 | `.pages.INITIAL.options.MEET_NEOW.description` | 前去面见涅奥。 | `Go meet Neow.` |
 | `.talk.MEET_NEOW.ancient` | `[thinky_dots]祝您好运。[/thinky_dots]` | `[thinky_dots]Good luck to you.[/thinky_dots]` |
@@ -1444,6 +1444,7 @@ jpn 与 eng 保持一致（旧工作流下以英文填充，现改为独立日�
 - **月都 → `Lunar Capital`**，沿用辉夜条目既有译法。
 - 阿求 `[thinky_dots]` / `[sine]` 标记、`MEET_NEOW` 选项键名与哆来咪「离开梦境」共用实现（见 `HiedaNoAkyuuAncient.cs`）。
 - jpn 与 eng 一致（旧工作流下以英文填充，现改为独立日语翻译）。
+- 阿求 `.epithet` jpn 独立重译：`時間線の書き手` → `匿名の時間線編纂者`。
 
 ---
 
