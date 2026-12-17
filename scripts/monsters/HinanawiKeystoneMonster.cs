@@ -5,6 +5,8 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
@@ -22,8 +24,7 @@ public sealed class HinanawiKeystoneMonster : TouhouAncientMonsterBase
     private const int GreatQuakeTurns = 5;
     private const int CrashDownDamage = 10;
     private const int CrashDownRinging = 1;
-
-    protected override bool HasAnimation => false;
+    private const int EarthGuardianBlockRequired = 10;
 
     public override bool IsPrimaryMonster => false;
 
@@ -44,7 +45,9 @@ public sealed class HinanawiKeystoneMonster : TouhouAncientMonsterBase
         await base.AfterAddedToRoom();
         var choiceContext = new ThrowingPlayerChoiceContext();
         await PowerCmd.Apply<MinionPower>(choiceContext, base.Creature, 1m, base.Creature, null);
+        await PowerCmd.Apply<EarthGuardianPower>(choiceContext, base.Creature, EarthGuardianBlockRequired, base.Creature, null);
         await PowerCmd.Apply<GreatQuakePower>(choiceContext, base.Creature, GreatQuakeTurns, base.Creature, null);
+        // 镇守大地：Amount = 距离下一次触发还需获得的格挡（初始 10）
     }
 
     // --- 状态机 ---

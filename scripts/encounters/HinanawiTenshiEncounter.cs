@@ -23,6 +23,8 @@ public sealed class HinanawiTenshiEncounter : TouhouAncientEncounter
         "tenshi", "keystone1", "keystone2", "keystone3", "keystone4"
     ];
 
+    public override string? CustomScenePath => "res://scenes/encounters/hinanawi_tenshi.tscn";
+
     protected override IReadOnlyList<(MonsterModel, string?)> GenerateMonsters() =>
     [
         (ModelDb.Monster<HinanawiTenshiMonster>().ToMutable(), "tenshi")

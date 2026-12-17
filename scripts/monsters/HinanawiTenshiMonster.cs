@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
@@ -23,14 +24,11 @@ namespace TouhouAncients.Scripts.monsters;
 public sealed class HinanawiTenshiMonster : TouhouAncientMonsterBase
 {
     private const int PrideThreshold = 3;
-    private const int EarthGuardianBlockRequired = 10;
     private const int KeystonesPerSummon = 1;
     private const int MaxKeystones = 4;
     private const int HisoutenHits = 3;
     private const int HisoutenStrength = 5;
     private const int MusouImmunityTurns = 1;
-
-    protected override bool HasAnimation => false;
 
     // --- HP：普通 285 / 进阶 295 ---
     protected override int InitialHp => AscensionHelper.GetValueIfAscension(
@@ -61,8 +59,6 @@ public sealed class HinanawiTenshiMonster : TouhouAncientMonsterBase
         var choiceContext = new ThrowingPlayerChoiceContext();
         // 天骄之傲：Amount = 触发所需总回合数（固定 3）
         await PowerCmd.Apply<HeavenlyPridePower>(choiceContext, base.Creature, PrideThreshold, base.Creature, null);
-        // 镇守大地：Amount = 距离下一次触发还需获得的格挡（初始 10）
-        await PowerCmd.Apply<EarthGuardianPower>(choiceContext, base.Creature, EarthGuardianBlockRequired, base.Creature, null);
     }
 
     // --- 状态机 ---
@@ -95,11 +91,11 @@ public sealed class HinanawiTenshiMonster : TouhouAncientMonsterBase
         _allHumanHisoutenMove = allHumanHisouten;
         _heavenlyAuthorityMove = heavenlyAuthority;
 
-        list.Add(musou);
-        list.Add(allHumanHisouten);
         list.Add(heavenlyAuthority);
         list.Add(heavenlyEccentricity);
         list.Add(afterAuthority);
+        list.Add(musou);
+        list.Add(allHumanHisouten);
 
         return new MonsterMoveStateMachine(list, heavenlyAuthority);
     }

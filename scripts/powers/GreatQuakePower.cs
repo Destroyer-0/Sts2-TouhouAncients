@@ -5,6 +5,8 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models.Powers;
 using TouhouAncients.Scripts.monsters;
 
 namespace TouhouAncients.Scripts.powers;
@@ -20,6 +22,11 @@ public sealed class GreatQuakePower : TouhouAncientPowerModel
     public override PowerType Type => PowerType.Buff;
 
     public override PowerStackType StackType => PowerStackType.Counter;
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromPower<RingingPower>()
+    ];
 
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
         IEnumerable<Creature> participants)
@@ -43,6 +50,7 @@ public sealed class GreatQuakePower : TouhouAncientPowerModel
             {
                 keystone.TriggerCrashDown();
             }
+
             await PowerCmd.Remove(this);
         }
         else
