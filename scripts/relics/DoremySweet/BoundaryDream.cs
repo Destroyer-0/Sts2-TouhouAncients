@@ -4,17 +4,16 @@ using System.Threading.Tasks;
 using BaseLib.Utils;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Entities.Gold;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Runs;
-using MegaCrit.Sts2.Core.ValueProps;
 
 namespace TouhouAncients.Scripts.relics.DoremySweet;
 
 /// <summary>
-/// 境界之梦：拾起时，失去 17 点生命。你可以无视当前的路线选择下一层的「?」房间或商店房间
+/// 境界之梦：拾起时，失去 170 金币。你可以无视当前的路线选择下一层的「?」房间或商店房间
 /// （其余节点仍需走正常路线）。
 /// </summary>
 [Pool(typeof(EventRelicPool))]
@@ -25,21 +24,15 @@ public class BoundaryDream : TouhouAncientRelics
 
     public override bool HasUponPickupEffect => true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new HpLossVar(17m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new GoldVar(170)];
 
     public override async Task AfterObtained()
     {
-        if (base.Owner?.Creature == null) return;
-        if (base.DynamicVars.HpLoss.BaseValue <= 0) return;
+        if (base.Owner == null) return;
+        if (base.DynamicVars.Gold.BaseValue <= 0) return;
 
         Flash();
-        await CreatureCmd.Damage(
-            new ThrowingPlayerChoiceContext(),
-            base.Owner.Creature,
-            base.DynamicVars.HpLoss.BaseValue,
-            ValueProp.Unblockable | ValueProp.Unpowered,
-            null,
-            null);
+        await PlayerCmd.LoseGold(base.DynamicVars.Gold.BaseValue, base.Owner, GoldLossType.Lost);
     }
 }
 
