@@ -824,8 +824,8 @@
   "TOUHOUANCIENTS-BLOODBATH_DREAM.flavor": "\"DREAM MANAGER, FIGHT ME!!!—...Zzzzz\"",
 
   "TOUHOUANCIENTS-BOUNDARY_DREAM.title": "Boundary Dream",
-  "TOUHOUANCIENTS-BOUNDARY_DREAM.description": "Upon pickup, lose [blue]{HpLoss}[/blue] [red]HP[/red]. You may ignore the path to choose the next floor's [gold]?[/gold] or [gold]Shop[/gold] room.",
-  "TOUHOUANCIENTS-BOUNDARY_DREAM.eventDescription": "Lose [blue]{HpLoss}[/blue] [red]HP[/red]. You may ignore the path to choose the next floor's [gold]?[/gold] or [gold]Shop[/gold] room.",
+  "TOUHOUANCIENTS-BOUNDARY_DREAM.description": "Upon pickup, lose [blue]{Gold}[/blue] [gold]Gold[/gold]. You may ignore the path to choose the next floor's [gold]?[/gold] or [gold]Shop[/gold] room.",
+  "TOUHOUANCIENTS-BOUNDARY_DREAM.eventDescription": "Lose [blue]{Gold}[/blue] [gold]Gold[/gold]. You may ignore the path to choose the next floor's [gold]?[/gold] or [gold]Shop[/gold] room.",
   "TOUHOUANCIENTS-BOUNDARY_DREAM.flavor": "\"Heheh, Dream Manager... I'll leave the future of Gensokyo and Preon to your [sine]intervention[/sine] this time...\"",
 
   "TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.title": "Mountains and Seas Dream",
@@ -839,8 +839,8 @@
   "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.flavor": "\"Sister, stop slacking off! Hurry back with me! Those lunar envoys are all making a fuss about coming to find you!\"",
 
   "TOUHOUANCIENTS-SUPREME_DREAM.title": "Supreme Dream",
-  "TOUHOUANCIENTS-SUPREME_DREAM.description": "Whenever you enter a new [gold]Act[/gold]:\nGain [blue]{Potions}[/blue] [gold]{Potions:plural:Potion|Potions}[/gold].\nGain [blue]{Gold}[/blue] [gold]Gold[/gold].\nIncrease your Max HP by [blue]{MaxHpGain}[/blue].\nGain [blue]{Cards}[/blue] {Cards:plural:card reward|card rewards}.\nRandomly [green]Upgrade[/green] [blue]{Upgrades}[/blue] {Upgrades:plural:card|cards}.",
-  "TOUHOUANCIENTS-SUPREME_DREAM.eventDescription": "Whenever you enter a new [gold]Act[/gold]: Gain [blue]{Potions}[/blue] [gold]{Potions:plural:Potion|Potions}[/gold]. Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Increase your Max HP by [blue]{MaxHpGain}[/blue]. Gain [blue]{Cards}[/blue] {Cards:plural:card reward|card rewards}. Randomly [green]Upgrade[/green] [blue]{Upgrades}[/blue] {Upgrades:plural:card|cards}.",
+  "TOUHOUANCIENTS-SUPREME_DREAM.description": "Whenever you enter a new [gold]Act[/gold]:\nGain [blue]{Potions}[/blue] [gold]{Potions:plural:Potion|Potions}[/gold].\nGain [blue]{Gold}[/blue] [gold]Gold[/gold].\nIncrease your Max HP by [blue]{MaxHpGain}[/blue].\nGain [blue]{Cards}[/blue] {Cards:plural:card reward|card rewards}.\n[green]Upgrade[/green] [blue]{Upgrades}[/blue] {Upgrades:plural:card|cards}.",
+  "TOUHOUANCIENTS-SUPREME_DREAM.eventDescription": "Whenever you enter a new [gold]Act[/gold]: Gain [blue]{Potions}[/blue] [gold]{Potions:plural:Potion|Potions}[/gold]. Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Increase your Max HP by [blue]{MaxHpGain}[/blue]. Gain [blue]{Cards}[/blue] {Cards:plural:card reward|card rewards}. [green]Upgrade[/green] [blue]{Upgrades}[/blue] {Upgrades:plural:card|cards}.",
   "TOUHOUANCIENTS-SUPREME_DREAM.flavor": "[red]\"...LEAVE. MY. DOMAIN.\"[/red]",
 
   "TOUHOUANCIENTS-REVIVAL_DREAM.title": "Revival Dream",
