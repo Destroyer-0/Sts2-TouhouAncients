@@ -21,11 +21,11 @@ namespace TouhouAncients.Scripts.relics.DoremySweet;
 
 /// <summary>
 /// 至高之梦：每当你进入新的幕时，获得1瓶药水、50金币，最大生命提升5，
-/// 获得1张牌，并随机升级1张牌。
+/// 获得1张牌，并以奖励形式获得1次升级牌的机会。
 ///
 /// 实现说明：
 ///   - 「获得1张牌」从当前角色的已解锁卡池中随机抽取（排除基础牌与诅咒牌），直接加入牌组。
-///   - 「随机升级1张牌」从牌组中尚未升级且可升级的牌里随机抽取。
+///   - 「升级牌」通过 <see cref="CardUpgradeReward"/> 加入奖励列表。
 ///   - 发奖励时地图已经打开，必须先把它关掉并在面板展示期间按住，详见 <see cref="AfterActEntered"/>。
 /// </summary>
 [Pool(typeof(EventRelicPool))]
@@ -76,7 +76,8 @@ public class SupremeDream : TouhouAncientRelics
             {
                 new CardReward(options, 3, Owner),
                 new GoldReward(base.DynamicVars.Gold.IntValue, base.DynamicVars.Gold.IntValue, base.Owner),
-                new PotionReward(PotionFactory.CreateRandomPotionOutOfCombat(player, player.RunState.Rng.CombatPotionGeneration).ToMutable(),player)
+                new PotionReward(PotionFactory.CreateRandomPotionOutOfCombat(player, player.RunState.Rng.CombatPotionGeneration).ToMutable(),player),
+                new CardUpgradeReward(base.Owner)
             };
 
             await RewardsCmd.OfferCustom(base.Owner, rewards);
@@ -89,20 +90,6 @@ public class SupremeDream : TouhouAncientRelics
                 mapScreen.Disconnect(NMapScreen.SignalName.Opened, mapReopenedGuard);
                 mapScreen.Open();
             }
-        }
-
-        // 随机升级1张牌
-        var upgradeCount = base.DynamicVars["Upgrades"].IntValue;
-        for (int i = 0; i < upgradeCount; i++)
-        {
-            var upgradable = player.Deck.Cards
-                .Where(c => c.IsUpgradable && !c.IsUpgraded)
-                .ToList();
-
-            if (upgradable.Count == 0) break;
-
-            var target = upgradable[player.PlayerRng.Rewards.NextInt(0, upgradable.Count)];
-            CardCmd.Upgrade(target);
         }
     }
 
