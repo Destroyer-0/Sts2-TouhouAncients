@@ -2698,6 +2698,41 @@ jpn 与 eng 保持一致（旧工作流下以英文填充，现改为独立日�
 | `jpn` `FLOWING_SPLENDOR_DREAM.*` | `ディフェンド` / `華彩` | `防御` / `魅惑` | 原版日文 `DEFEND_*.title` / `GLAM.title` |
 | `jpn` `DUSTY_ROSE.description` | 英文整句 + `The Closed Eye` | 日文 `[gold]閉じた瞳[/gold]` | 本模组 `jpn/cards.json` 的 `THE_KOISHI_EYE.title` |
 | `jpn` 梦境遗物各条 | `先古` / `拾得時` | `エンシェント` / `取得時` | 原版日文 relic 用词（`TOUCH_OF_OROBAS`、`ARCHAIC_TOOTH`）；本模组 `jpn/settings_ui.json` 也用 `エンシェント` |
+
+---
+
+## 时间仆从印记「银刃幻葬」（`powers.json`，新增）
+
+**键名**: `TOUHOUANCIENTS-SERVANT_SAKUYA_MARK_POWER`
+
+### 中文原文
+```json
+"TOUHOUANCIENTS-SERVANT_SAKUYA_MARK_POWER.title": "银刃幻葬",
+"TOUHOUANCIENTS-SERVANT_SAKUYA_MARK_POWER.remoteDescription": "回合结束时，[gold]{Applier}[/gold]在本回合每[gold]消耗[/gold]过一张牌，[gold]{Applier}[/gold]就对目标造成[blue]{HitDamage}[/blue]点伤害一次。\n（[gold]{Applier}[/gold]在本回合已消耗了[blue]{Exhausted}[/blue]张牌，将造成[blue]{TotalDamage}[/blue]点伤害）\n[blue][i]「The World」[/i][/blue]",
+"TOUHOUANCIENTS-SERVANT_SAKUYA_MARK_POWER.smartDescription": "回合结束时，你在本回合每[gold]消耗[/gold]过一张牌，就对目标造成[blue]{HitDamage}[/blue]点伤害一次。\n（你在本回合已消耗了[blue]{Exhausted}[/blue]张牌，将造成[blue]{TotalDamage}[/blue]点伤害）\n[blue][i]「The World」[/i][/blue]"
+```
+
+### 英文翻译
+| 字段 | 翻译 |
+|------|------|
+| `.title` | `Silver Blade Burial` |
+| `.smartDescription` | `At the end of this turn, for each card [gold]Exhausted[/gold] this turn, deal [blue]{HitDamage}[/blue] damage to the target.\n(You have [gold]Exhausted[/gold] [blue]{Exhausted}[/blue] {Exhausted:plural:card|cards} this turn, and will deal [blue]{TotalDamage}[/blue] damage)\n[blue][i]"The World"[/i][/blue]` |
+| `.remoteDescription` | `At the end of this turn, [gold]{Applier}[/gold] deals [blue]{HitDamage}[/blue] damage to the target for each card they [gold]Exhausted[/gold] this turn.\n([gold]{Applier}[/gold] has [gold]Exhausted[/gold] [blue]{Exhausted}[/blue] {Exhausted:plural:card|cards} this turn, and will deal [blue]{TotalDamage}[/blue] damage)\n[blue][i]"The World"[/i][/blue]` |
+
+### 日文翻译
+| 字段 | 翻译 |
+|------|------|
+| `.title` | `銀刃幻葬` |
+| `.smartDescription` | `このターン終了時、このターンに[gold]廃棄[/gold]したカード1枚につき、対象に[blue]{HitDamage}[/blue]ダメージを1回与える。\n（このターンに[blue]{Exhausted}[/blue]枚のカードを[gold]廃棄[/gold]した。合計[blue]{TotalDamage}[/blue]ダメージを与える）\n[blue][i]「The World」[/i][/blue]` |
+| `.remoteDescription` | `このターン終了時、[gold]{Applier}[/gold]がこのターンに[gold]廃棄[/gold]したカード1枚につき、[gold]{Applier}[/gold]は対象に[blue]{HitDamage}[/blue]ダメージを1回与える。\n（[gold]{Applier}[/gold]はこのターンに[blue]{Exhausted}[/blue]枚のカードを[gold]廃棄[/gold]した。合計[blue]{TotalDamage}[/blue]ダメージを与える）\n[blue][i]「The World」[/i][/blue]` |
+
+### 备注
+- 英文标题：`銀刃` = `Silver Blade`，`幻葬` 译 `Burial`；用户要求避免长名，最终定为 `Silver Blade Burial`（不用 `Phantom`，与原版 `PHANTOM_BLADES_POWER` 的英文名重合）。
+- 句式套用本 Mod 既有 `SERVANT_SAKUYA` 卡描述：`for each card [gold]Exhausted[/gold] this turn, deal ... damage to the target`（`eng/cards.json`）、`このターン終了時、このターンに[gold]廃棄[/gold]されたカード1枚につき、対象に…ダメージを与える`（`jpn/cards.json`）；消耗在日文按原版 `EXHAUST.title` 用「廃棄」。
+- 新增动态变量 `{HitDamage}`（单段实时伤害）、`{TotalDamage}`（单段 × 已消耗张数）、`{Exhausted}`（本回合已消耗张数），数值由 `ServantSakuyaMarkPower` 悬停时现算，三语键名一致。
+- 英文里 zhs 的 `「The World」` 改为直引号 `"The World"`（仓库 eng 本地化无 `「」` 用法）；日文保留 `「」`。
+- `{Exhausted:plural:card|cards}` 只在英文用（参照 `HELL_OF_BULLETS_POWER` 的 `{Amount:plural:card|cards}` 写法）。
+- 否定不采用 `Deal ... damage 1 time` 之类英式直译：`for each ...` 本身已含「每张一次」。
 | `jpn` `REVIVAL_DREAM.description` | `HPは…だけになる` | `HPが…だけになる` | 助词 |
 
 > 另：`eng`/`jpn` 的 `THE_FEAST.description` 卡名引号已去掉，改为 `[gold]Frenzied Feast[/gold]` / `[gold]「狂宴」[/gold]`。
