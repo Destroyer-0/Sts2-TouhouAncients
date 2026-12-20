@@ -1,10 +1,54 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=12 format=3 uid="uid://dmgyhody8lune"]
 
 [ext_resource type="Script" uid="uid://derki5wgamy3b" path="res://scripts/Vfx/NConspiracyCardPreview.cs" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://ddouphww0r8d6" path="res://shaders/ui_card_mask.png" id="2_mask"]
 [ext_resource type="Texture2D" uid="uid://b4hp2oeeu3e7a" path="res://images/cards/FictionalCity.png" id="3_portrait"]
 [ext_resource type="Texture2D" uid="uid://cnnu2hi8qwc6q" path="res://shaders/ui_card_border_vignette.png" id="4_vignette"]
-[ext_resource type="PackedScene" path="res://scenes/cards/overlays/afflictions/touhouancients-conspiracy.tscn" id="5_overlay"]
+[ext_resource type="PackedScene" uid="uid://ciuv34o517m06" path="res://scenes/cards/overlays/afflictions/touhouancients-conspiracy.tscn" id="5_overlay"]
+[ext_resource type="Texture2D" uid="uid://b6kmcu662rjrl" path="res://images/sprite/map/reimu.png" id="6_bg_tex"]
+[ext_resource type="Shader" uid="uid://kx1f44epjwp8" path="res://shaders/mirage_digital_bg.gdshader" id="7_mirage_shader"]
+[ext_resource type="Shader" uid="uid://e0uo7tr3l7a7" path="res://shaders/mirage_character_outline.gdshader" id="8_outline_shader"]
+[ext_resource type="Texture2D" uid="uid://ci30vm16045x7" path="res://images/sprite/nina/Nina2.png" id="9_nina_tex"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mirage_bg"]
+shader = ExtResource("7_mirage_shader")
+shader_parameter/ring_center = Vector2(0.28, 0.72)
+shader_parameter/aspect = 1.7777778
+shader_parameter/ring_radius = 2.5
+shader_parameter/ring_edge_alpha = 0.0
+shader_parameter/effect_strength = 0.22
+shader_parameter/tint_strength = 0.24
+shader_parameter/pattern_density = 0.22
+shader_parameter/gloss_boost = 0.0
+shader_parameter/mirage_distort = 0.400000019
+shader_parameter/fade_alpha = 1.0
+shader_parameter/anim_speed = 1.0
+shader_parameter/bg_brightness = 1.0
+shader_parameter/glitch_a_grid = Vector2(40, 36)
+shader_parameter/glitch_a_freq = 1.50000007125
+shader_parameter/glitch_a_ratio = 0.0400000019
+shader_parameter/glitch_a_offset = Vector2(0.075, 0.035)
+shader_parameter/glitch_b_grid = Vector2(32, 28)
+shader_parameter/glitch_b_freq = 2.2000001045
+shader_parameter/glitch_b_ratio = 0.036
+shader_parameter/glitch_b_offset_x = 0.055
+shader_parameter/strip_rows = 86.0
+shader_parameter/strip_freq = 3.5
+shader_parameter/strip_ratio = 0.032
+shader_parameter/strip_shift_px = 18.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_char_outline"]
+shader = ExtResource("8_outline_shader")
+shader_parameter/outline_color = Color(0.96, 0.98, 1, 1)
+shader_parameter/outer_glow_color = Color(0.62, 0.78, 1, 1)
+shader_parameter/outline_px = 2.15
+shader_parameter/outline_alpha = 0.45
+shader_parameter/holo_mix = 0.0
+shader_parameter/effect_scale = 1.0
+shader_parameter/shadow_tint = Color(0.04, 0.14, 0.22, 1)
+shader_parameter/mid_tint = Color(0.18, 0.86, 0.78, 1)
+shader_parameter/highlight_tint = Color(0.84, 1, 0.96, 1)
+shader_parameter/accent_tint = Color(1, 0.34, 0.78, 1)
 
 [node name="ConspiracyCardPreview" type="Control"]
 layout_mode = 3
@@ -26,13 +70,47 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.055, 0.06, 0.11, 1)
 
+[node name="BackgroundImage" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_bg_tex")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MirageBgCapture" type="BackBufferCopy" parent="."]
+copy_mode = 2
+
+[node name="MirageDigitalFilter" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_mirage_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CharacterSample" type="CanvasGroup" parent="."]
+material = SubResource("ShaderMaterial_char_outline")
+position = Vector2(1580, 620)
+fit_margin = 20.0
+clear_margin = 20.0
+
+[node name="Sprite" type="Sprite2D" parent="CharacterSample"]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("9_nina_tex")
+
 [node name="Hint" type="Label" parent="."]
 layout_mode = 0
 offset_left = 40.0
 offset_top = 24.0
 offset_right = 1500.0
 offset_bottom = 120.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.75, 0.85, 1, 1)
 theme_override_font_sizes/font_size = 20
 text = "阴谋 overlay 预览"
@@ -43,12 +121,12 @@ offset_left = 40.0
 offset_top = 140.0
 offset_right = 400.0
 offset_bottom = 180.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
 theme_override_font_sizes/font_size = 28
 text = "默认"
 
 [node name="Layout" type="HBoxContainer" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -110,7 +188,6 @@ offset_left = 14.0
 offset_top = 10.0
 offset_right = 286.0
 offset_bottom = 44.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.75, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
 theme_override_constants/shadow_offset_x = 2
@@ -125,7 +202,6 @@ offset_left = 22.0
 offset_top = 320.0
 offset_right = 278.0
 offset_bottom = 412.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.95, 0.93, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
 theme_override_constants/shadow_offset_x = 2
@@ -136,6 +212,7 @@ text = "每当你抽到这张牌时，抽2张牌。
 autowrap_mode = 3
 
 [node name="Vignette" type="TextureRect" parent="Layout/PlainColumn/Card/Face"]
+self_modulate = Color(0.06, 0.02, 0.12, 0.55)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -143,7 +220,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-self_modulate = Color(0.06, 0.02, 0.12, 0.55)
 texture = ExtResource("4_vignette")
 expand_mode = 1
 
@@ -204,7 +280,6 @@ offset_left = 14.0
 offset_top = 10.0
 offset_right = 286.0
 offset_bottom = 44.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.75, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
 theme_override_constants/shadow_offset_x = 2
@@ -219,7 +294,6 @@ offset_left = 22.0
 offset_top = 320.0
 offset_right = 278.0
 offset_bottom = 412.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.95, 0.93, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
 theme_override_constants/shadow_offset_x = 2
@@ -230,6 +304,7 @@ text = "每当你抽到这张牌时，抽2张牌。
 autowrap_mode = 3
 
 [node name="Vignette" type="TextureRect" parent="Layout/EffectColumn/Card/Face"]
+self_modulate = Color(0.06, 0.02, 0.12, 0.55)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -237,7 +312,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-self_modulate = Color(0.06, 0.02, 0.12, 0.55)
 texture = ExtResource("4_vignette")
 expand_mode = 1
 

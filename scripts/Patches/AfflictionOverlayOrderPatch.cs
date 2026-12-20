@@ -1,9 +1,11 @@
 using System.Runtime.CompilerServices;
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Entities.UI;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using TouhouAncients.Scripts.Afflictions;
+using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.Patches;
 
@@ -77,6 +79,70 @@ public static class AfflictionPortraitFlipPatch
         else if (Flipped.Remove(__instance))
         {
             portrait.Rotation = 0f;
+        }
+    }
+}
+
+/// <summary>
+/// 「阴谋」的卡图高对比数字化：直接给 <c>%Portrait</c> / <c>%AncientPortrait</c> 挂共享
+/// <c>conspiracy_portrait.gdshader</c> 并同步图集 <c>uv_region</c>，由原版卡框自然裁剪且不碰文字。
+/// <c>Reload</c> 走 <c>Priority.Last</c> 以确保排在 <see cref="cards.AncientCardFramePatch"/> 清材质之后。
+/// </summary>
+[HarmonyPatch]
+public static class AfflictionConspiracyPortraitPatch
+{
+    [HarmonyPatch(typeof(NCard), "ReloadOverlay")]
+    [HarmonyPostfix]
+    private static void ReloadOverlayPostfix(NCard __instance) => Sync(__instance);
+
+    [HarmonyPatch(typeof(NCard), "Reload")]
+    [HarmonyPostfix]
+    [HarmonyPriority(Priority.Last)]
+    private static void ReloadPostfix(NCard __instance) => Sync(__instance);
+
+    [HarmonyPatch(typeof(NCard), "UpdatePortrait")]
+    [HarmonyPostfix]
+    private static void UpdatePortraitPostfix(NCard __instance) => Sync(__instance);
+
+    [HarmonyPatch(typeof(NCard), nameof(NCard.SetPortraitTexture))]
+    [HarmonyPostfix]
+    private static void SetPortraitTexturePostfix(NCard __instance) => Sync(__instance);
+
+    private static void Sync(NCard card)
+    {
+        if (!GodotObject.IsInstanceValid(card) || !card.IsNodeReady()) return;
+
+        bool active = card.Model?.Affliction is Conspiracy && card.Visibility == ModelVisibility.Visible;
+        ShaderMaterial? mat = active ? NConspiracyOverlay.GetSharedPortraitMaterial() : null;
+
+        ApplyToPortrait(card.GetNodeOrNull<TextureRect>("%Portrait"), active, mat);
+        ApplyToPortrait(card.GetNodeOrNull<TextureRect>("%AncientPortrait"), active, mat);
+    }
+
+    private static void ApplyToPortrait(TextureRect? portrait, bool active, ShaderMaterial? mat)
+    {
+        if (portrait == null || !GodotObject.IsInstanceValid(portrait)) return;
+
+        if (active && mat != null)
+        {
+            // 不覆盖未解锁模糊等其它专用材质
+            if (portrait.Material != null && portrait.Material != mat) return;
+
+            if (portrait.Material != mat)
+            {
+                portrait.Material = mat;
+            }
+
+            portrait.SetInstanceShaderParameter(
+                NConspiracyOverlay.ParamUvRegion,
+                ImageHelper.GetAtlasUvRegion(portrait.Texture));
+            portrait.QueueRedraw();
+        }
+        else if (portrait.Material is ShaderMaterial cur
+            && cur.Shader?.ResourcePath == NConspiracyOverlay.PortraitShaderPath)
+        {
+            portrait.Material = null;
+            portrait.QueueRedraw();
         }
     }
 }
