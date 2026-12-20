@@ -19,6 +19,7 @@ using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.ValueProps;
 using TouhouAncients.Scripts.cards;
 using TouhouAncients.Scripts.powers;
+using TouhouAncients.Scripts.Vfx;
 using Void = MegaCrit.Sts2.Core.Models.Cards.Void;
 
 namespace TouhouAncients.Scripts.monsters;
@@ -60,9 +61,6 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
         AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 4, 3);
 
     private int TruthAndLieDamage =>
-        AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 8, 7);
-
-    private int MirageConspiracyDamage =>
         AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 11, 10);
 
     private int CuriosityStrengthGain =>
@@ -107,8 +105,7 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
             new SingleAttackIntent(TruthAndLieDamage), new StatusIntent(2));
         MoveState cosmicIndifference = new("COSMIC_INDIFFERENCE", CosmicIndifferenceMove,
             new DefendIntent(), new StatusIntent(1));
-        MoveState mirageConspiracy = new("MIRAGE_CONSPIRACY", MirageConspiracyMove,
-            new SingleAttackIntent(MirageConspiracyDamage), new CardDebuffIntent());
+        MoveState mirageConspiracy = new("MIRAGE_CONSPIRACY", MirageConspiracyMove, new CardDebuffIntent());
 
         awakeningRitual.FollowUpState = informationFlow;
         informationFlow.FollowUpState = truthAndLie;
@@ -166,6 +163,8 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(null);
 
+        await Cmd.Wait(0.35f);
+        VfxCmd.PlayOnCreatureCenter(Creature, "vfx/vfx_spooky_scream");
         foreach (Creature target in targets.Where(target => !target.IsDead))
         {
             Player? player = target.Player;
@@ -193,13 +192,26 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
 
         await CreatureCmd.GainBlock(base.Creature, CosmicIndifferenceBlock, ValueProp.Move, null);
 
+        NDevotedSculptorSummonVfx? sculptor = NDevotedSculptorSummonVfx.CreateBehind(base.Creature);
+        if (sculptor != null)
+        {
+            await sculptor.SummonAsync();
+            await sculptor.PlayForbiddenIncantationAsync();
+        }
+
+        Task? dissolveTask = sculptor?.DissolveAndFreeAsync();
         foreach (Creature target in targets.Where(target => !target.IsDead))
         {
             Player? player = target.Player;
             if (player == null) continue;
 
             await CardPileCmd.AddToCombatAndPreview<Void>(
-                player.Creature, PileType.Draw, 1, null, CardPilePosition.Random);
+                player.Creature, PileType.Draw, 1, null, CardPilePosition.Top);
+        }
+
+        if (dissolveTask != null)
+        {
+            await dissolveTask;
         }
     }
 
@@ -207,11 +219,11 @@ public sealed class WatariNinaMonster : TouhouAncientMonsterBase
     private async Task MirageConspiracyMove(IReadOnlyList<Creature> targets)
     {
         TalkCmd.Play(_mirageLine, base.Creature, VfxColor.White, VfxDuration.VeryLong);
-        await DamageCmd.Attack(MirageConspiracyDamage)
-            .FromMonster(this)
-            .WithAttackerFx(null, AttackSfx)
-            .WithHitFx("vfx/vfx_attack_slash")
-            .Execute(null);
+        // await DamageCmd.Attack(MirageConspiracyDamage)
+        //     .FromMonster(this)
+        //     .WithAttackerFx(null, AttackSfx)
+        //     .WithHitFx("vfx/vfx_attack_slash")
+        //     .Execute(null);
 
         var choiceContext = new ThrowingPlayerChoiceContext();
         foreach (Creature target in targets.Where(target => !target.IsDead))
