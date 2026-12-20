@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
@@ -58,9 +59,7 @@ public class MikoRibbon : TouhouAncientRelics
         return base.BeforeCombatStart();
     }
 
-    /// <summary>
-    /// 受到的 HP 损失不高于当前阈值时，将伤害降低至 1，并减少 1 点触发阈值（最低 5）。
-    /// </summary>
+    /// <summary>受到的 HP 损失不高于当前阈值时，将伤害降低至 1。</summary>
     public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
         if (target != base.Owner?.Creature) return amount;
@@ -68,6 +67,18 @@ public class MikoRibbon : TouhouAncientRelics
         if (amount < 1) return amount;
         if (props.HasFlag(ValueProp.Unblockable)) return amount;
         if (amount > _currentThreshold) return amount;
+        return 1m;
+    }
+
+    // 预览/结算会重复调用 ModifyHpLost，改状态只能放这里（照滑溜），否则一次受击减两次阈值
+    public override Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
+        ValueProp props, Creature? dealer, CardModel? cardSource)
+    {
+        if (target != base.Owner?.Creature) return Task.CompletedTask;
+        if (!CombatManager.Instance.IsInProgress) return Task.CompletedTask;
+        if (result.UnblockedDamage < 1) return Task.CompletedTask;
+        if (props.HasFlag(ValueProp.Unblockable)) return Task.CompletedTask;
+        if (result.IntendedHpLoss < 1 || result.IntendedHpLoss > _currentThreshold) return Task.CompletedTask;
 
         Flash();
         if (_currentThreshold > _minThreshold)
@@ -75,7 +86,7 @@ public class MikoRibbon : TouhouAncientRelics
             _currentThreshold--;
             InvokeDisplayAmountChanged();
         }
-        return 1m;
+        return Task.CompletedTask;
     }
 
     public override Task AfterCombatEnd(CombatRoom _)
