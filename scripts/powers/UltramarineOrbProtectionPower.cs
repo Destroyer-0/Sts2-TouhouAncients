@@ -16,6 +16,7 @@ using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
+using TouhouAncients.Scripts.Background;
 using TouhouAncients.Scripts.CmdUtils;
 using TouhouAncients.Scripts.Ui;
 
@@ -57,12 +58,14 @@ public sealed class UltramarineOrbProtectionPower : TouhouAncientPowerModel
     public override Task AfterApplied(Creature? applier, CardModel? cardSource)
     {
         JunkoLifeMarkerDisplay.Attach(base.Owner, base.Amount);
+        JunkoSeaReflectionController.AttachProtection(base.Owner, base.Amount);
         return Task.CompletedTask;
     }
 
     public override Task AfterRemoved(Creature oldOwner)
     {
         JunkoLifeMarkerDisplay.Detach(oldOwner);
+        JunkoSeaReflectionController.DetachProtection(oldOwner);
         return Task.CompletedTask;
     }
 
@@ -72,6 +75,7 @@ public sealed class UltramarineOrbProtectionPower : TouhouAncientPowerModel
         await base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
         if (power != this) return;
         JunkoLifeMarkerDisplay.Sync(base.Owner, base.Amount);
+        JunkoSeaReflectionController.SyncProtection(base.Owner, base.Amount);
     }
 
     public override Task AfterBlockGained(Creature creature, decimal amount, ValueProp props, CardModel? cardSource)
@@ -118,8 +122,9 @@ public sealed class UltramarineOrbProtectionPower : TouhouAncientPowerModel
 
         // 不走 PowerCmd 降层：层数归零时该能力会被移除，0 层仍需保留图标与累计信息
         SetAmount(base.Amount - 1);
-        // SetAmount 只触发 Creature 事件，不跑 AfterPowerAmountChanged 钩子，需手动刷新标记
+        // SetAmount 只触发 Creature 事件，不跑 AfterPowerAmountChanged 钩子，需手动刷新标记与静海状态
         JunkoLifeMarkerDisplay.Sync(base.Owner, base.Amount);
+        JunkoSeaReflectionController.SyncProtection(base.Owner, base.Amount);
     }
 
     public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
