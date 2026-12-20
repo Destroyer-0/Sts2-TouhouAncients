@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using BaseLib.Extensions;
+using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Ascension;
@@ -15,12 +16,15 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
+using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Runs.History;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using TouhouAncients.Scripts.Afflictions;
 using TouhouAncients.Scripts.powers;
+using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.monsters;
 
@@ -34,6 +38,8 @@ public sealed class KijinSeijaMonster : TouhouAncientMonsterBase
     private const int MaxSilentObjects = 4;
     private const int SummonsPerMove = 2;
     private const int DreamBowHits = 3;
+    private const float DreamBowArrowInterval = 0.1f;
+    private static readonly float[] DreamBowAngles = [25f, 0f, -25f];
     private const int DecreeVulnerable = 2;
     private const int WeepingStrength = 2;
 
@@ -164,14 +170,64 @@ public sealed class KijinSeijaMonster : TouhouAncientMonsterBase
         await Cmd.Wait(0.5f);
     }
 
-    /// <summary>天壤梦弓：对玩家造成 3 段伤害。</summary>
+    /// <summary>天壤梦弓：屏幕下方以 40°/0°/-40° 延迟 0.1s 依次射出 3 根箭矢穿过玩家，命中对齐 3 段伤害。</summary>
     private async Task DreamBowMove(IReadOnlyList<Creature> targets)
     {
-        await DamageCmd.Attack(DreamBowDamage)
-            .FromMonster(this)
-            .WithHitCount(DreamBowHits)
-            .WithHitFx("vfx/vfx_attack_slash")
-            .Execute(null);
+        List<NDreamHeavenBowArrowVfx> arrows = new();
+        int hitIndex = 0;
+
+        try
+        {
+            await DamageCmd.Attack(DreamBowDamage)
+                .FromMonster(this)
+                .WithHitCount(DreamBowHits)
+                .OnlyPlayAnimOnce()
+                .SpawningHitVfxOnEachCreature()
+                .WithHitFx("vfx/vfx_attack_slash")
+                .AfterAttackerAnim(() =>
+                {
+                    Control? container = NCombatRoom.Instance?.CombatVfxContainer ?? base.Creature.GetVfxContainer();
+                    Vector2? center = base.CombatState.IsLiveCombat()
+                        ? VfxCmd.GetSideCenter(CombatSide.Player, base.CombatState)
+                        : base.Creature.GetCreatureNode()?.VfxSpawnPosition + Vector2.Left * 350f;
+                    if (container != null && center is { } targetCenter
+                        && float.IsFinite(targetCenter.X) && float.IsFinite(targetCenter.Y))
+                    {
+                        float preDist = NDreamHeavenBowArrowVfx.ComputeUniformPreImpactDistance(container, targetCenter, 30f);
+                        for (int i = 0; i < DreamBowAngles.Length; i++)
+                        {
+                            NDreamHeavenBowArrowVfx? arrow = NDreamHeavenBowArrowVfx.SpawnFromBelowAtAngle(
+                                container,
+                                targetCenter,
+                                DreamBowAngles[i],
+                                preDist,
+                                isMagenta: false,
+                                launchDelay: i * DreamBowArrowInterval);
+                            if (arrow != null)
+                            {
+                                arrows.Add(arrow);
+                            }
+                        }
+                    }
+                    return Task.CompletedTask;
+                })
+                .BeforeDamage(async () =>
+                {
+                    int idx = hitIndex++;
+                    if (idx < arrows.Count)
+                    {
+                        await arrows[idx].ImpactTask;
+                    }
+                })
+                .Execute(null);
+        }
+        finally
+        {
+            foreach (NDreamHeavenBowArrowVfx arrow in arrows)
+            {
+                arrow.CancelIfNotLaunched();
+            }
+        }
     }
 
     /// <summary>逆命诏敕：造成伤害并给予易伤。</summary>
@@ -182,7 +238,7 @@ public sealed class KijinSeijaMonster : TouhouAncientMonsterBase
 
         await DamageCmd.Attack(DecreeDamage)
             .FromMonster(this)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_dramatic_stab")
             .Execute(null);
         await PowerCmd.Apply<VulnerablePower>(new ThrowingPlayerChoiceContext(), targets, DecreeVulnerable, base.Creature, null);
     }
