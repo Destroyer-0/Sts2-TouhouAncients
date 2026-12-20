@@ -13,8 +13,11 @@ using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
+using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
+using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
+using TouhouAncients.Scripts.Background;
 using TouhouAncients.Scripts.encounters;
 using TouhouAncients.Scripts.powers;
 
@@ -151,6 +154,7 @@ public sealed class JunkoMonster : TouhouAncientMonsterBase
     private async Task CosmicConjunctionMove(IReadOnlyList<Creature> targets)
     {
         VfxCmd.PlayOnCreatureCenter(base.Creature, "vfx/vfx_scream");
+        NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Normal);
         foreach (Creature target in targets.Where(t => !t.IsDead))
         {
             if (target.Player is not { } player) continue;
@@ -168,11 +172,12 @@ public sealed class JunkoMonster : TouhouAncientMonsterBase
         await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(),
             targets.Where(t => !t.IsDead), CosmicConjunctionWeak, base.Creature, null);
 
-        // 二阶段 BGM 与曲名在此切换（挑战战斗才用 JunkoEncounter）
+        // 二阶段 BGM、曲名与静海狂气背景在此切换（挑战战斗才用 JunkoEncounter）
         if (base.CombatState?.Encounter is JunkoEncounter encounter)
         {
             encounter.SwitchToPhaseTwoBgm();
         }
+        JunkoSeaReflectionController.EnterPhaseTwo();
 
         // 破防演出（junko3）到此结束，进入二阶段本体立绘
         SwitchVisual(PhaseTwoSprite, false);
