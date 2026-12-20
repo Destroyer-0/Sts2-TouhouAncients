@@ -25,7 +25,6 @@ using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
 using TouhouAncients.Scripts.Background;
 using TouhouAncients.Scripts.cards;
 using TouhouAncients.Scripts.powers;
-using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.monsters;
 
@@ -175,8 +174,6 @@ public sealed class ToutetsuYuumaMonster : TouhouAncientMonsterBase
         VfxCmd.PlayOnCreatureCenter(base.Creature, "vfx/vfx_scream");
         await Cmd.Wait(0.75f);
 
-        // 释放无尽贪妄后，激活背景血池远/中/近三层血手序列帧（传入全场角色用于与玩家及 Boss 脚底 Y-Sort）
-        (NCombatRoom.Instance?.Background?.FindChild("HandSpawner", true, false) as YuumaBloodHandSpawner)?.StartSpawning(base.CombatState.Creatures);
         // 向每个玩家的抽牌堆、弃牌堆各加入 3 张欲壑血海（参照原版无厌沙虫）
         foreach (Player player in base.CombatState.Players)
         {
@@ -194,6 +191,8 @@ public sealed class ToutetsuYuumaMonster : TouhouAncientMonsterBase
             }
         }
         
+        // 释放无尽贪妄后，激活背景血池远/中/近三层血手序列帧（传入全场角色用于与玩家及 Boss 脚底 Y-Sort）
+        (NCombatRoom.Instance?.Background?.FindChild("HandSpawner", true, false) as YuumaBloodHandSpawner)?.StartSpawning(base.CombatState.Creatures);
         await Cmd.Wait(0.5f);
         Anim.TriggerIdleLoop();
     }
@@ -208,6 +207,7 @@ public sealed class ToutetsuYuumaMonster : TouhouAncientMonsterBase
 
         Anim.Trigger("attack_2b");
         await Cmd.Wait(0.2f);
+
         NCombatRoom.Instance?.RadialBlur(VfxPosition.Right);
         await DamageCmd.Attack(CutHeartDamage)
             .FromMonster(this)
@@ -320,14 +320,8 @@ public sealed class ToutetsuYuumaMonster : TouhouAncientMonsterBase
     {
         Anim.Trigger("suction");
         VfxCmd.PlayOnCreatureCenter(base.Creature, "vfx/vfx_scream");
-
-        // 血海/血柱/脚底粒子同步播放，尤魔这场不生成柱后巨影
-        NYuumaBloodRitualVfx? ritual = NYuumaBloodRitualVfx.Create(base.Creature, playFinalAttack: false);
-        _ = ritual?.StartAsync();
-
         await Cmd.Wait(1.5f);
         await PowerCmd.Apply<HungryInstinctPower>(new ThrowingPlayerChoiceContext(), targets, FeastHungryInstinct, base.Creature, null);
-        ritual?.StopParticles();
         Anim.TriggerIdleLoop();
     }
 
