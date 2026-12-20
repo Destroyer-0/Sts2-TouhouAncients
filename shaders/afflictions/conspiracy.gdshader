@@ -44,9 +44,9 @@ uniform float scan_speed : hint_range(0.0, 8.0) = 1.6;
 uniform float scan_alpha : hint_range(0.0, 1.0) = 0.18;
 uniform float stream_columns : hint_range(10.0, 220.0) = 64.0;
 uniform float stream_speed : hint_range(0.0, 3.0) = 0.55;
-uniform float stream_alpha : hint_range(0.0, 1.0) = 0.45;
+uniform float stream_alpha : hint_range(0.0, 1.0) = 0.18;
 uniform float block_density : hint_range(8.0, 120.0) = 34.0;
-uniform float block_alpha : hint_range(0.0, 1.0) = 0.28;
+uniform float block_alpha : hint_range(0.0, 1.0) = 0.12;
 
 // 边缘描边（内层）/ 卡外雾环带（外层）
 uniform vec4 edge_color : source_color = vec4(0.72, 0.96, 1.0, 1.0);
@@ -151,24 +151,24 @@ void fragment() {
 		float scan = 1.0 - smoothstep(shalf - sdelta, shalf + sdelta, band_dist(sphase));
 		scan *= (0.07 / shalf) * aa_fade(sdelta, 2.6);
 
-		// 竖直数据流柱：按列取随机相位，短段循环下落
+		// 竖直上升数据流线条（稀疏克制，减少对卡面文字的遮挡）
 		float xp = uv.x * stream_columns;
 		float xdelta = fwidth(xp);
 		float cr = hash21(vec2(floor(xp), 7.0));
-		float active = step(0.45, cr);
-		float yphase = uv.y * (3.0 + cr * 7.0) + t * stream_speed * (0.5 + cr) + cr * 13.0;
+		float active = step(0.76, cr);
+		float yphase = uv.y * (3.0 + cr * 6.0) + t * stream_speed * (0.5 + cr) + cr * 13.0;
 		float ydelta = fwidth(yphase);
-		float streak = smoothstep(0.80 - ydelta, 1.0, fract(yphase)) * active;
+		float streak = smoothstep(0.86 - ydelta, 1.0, fract(yphase)) * active;
 		float xf = fract(xp);
 		float bar = smoothstep(0.0, 0.14 + xdelta, xf) * (1.0 - smoothstep(0.86 - xdelta, 1.0, xf));
 		float flicker = 0.6 + 0.4 * sin(t * 11.0 + cr * 40.0);
 		float stream = streak * bar * flicker * aa_fade(max(xdelta, ydelta), 2.2);
 
-		// 零星闪烁方块（缩到亚像素时只会变成噪点，直接淡出）
+		// 零星闪烁量子方块（显著降低出现密度，缩到亚像素时淡出）
 		vec2 grid = vec2(uv.x * block_density, uv.y * block_density * 1.4);
 		vec2 gid = floor(grid);
 		float br = hash21(gid + 3.7);
-		float block = step(0.955, br) * step(0.45, fract(t * (0.35 + br * 1.6) + br * 9.0));
+		float block = step(0.982, br) * step(0.55, fract(t * (0.35 + br * 1.4) + br * 9.0));
 		block *= aa_fade(max(fwidth(grid.x), fwidth(grid.y)), 2.2);
 
 		float scan_a = scan * scan_alpha;
