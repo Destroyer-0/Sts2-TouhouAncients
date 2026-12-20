@@ -50,6 +50,7 @@ public sealed class MusouMusouImmunityPower : TouhouAncientPowerModel
     public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
+        if (timing != DamagePreviewTiming.None) return amount;
         if (target != base.Owner) return amount;
         if (!CombatManager.Instance.IsInProgress) return amount;
         return 0m;
