@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using BaseLib.Utils;
+using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -12,7 +13,10 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.ValueProps;
+using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.relics;
 
@@ -50,18 +54,72 @@ public class DreamHeavenBow : TouhouAncientRelics
         var maxHp = enemies.Max(e => e.CurrentHp);
         var highestHpEnemies = enemies.Where(e => e.CurrentHp == maxHp).ToList();
 
-        // 对所有敌人造成基础伤害
+        // 对所有敌人：屏幕下方各射出 1 根箭矢直线向上穿过并造成 1 次伤害
+        List<NDreamHeavenBowArrowVfx> upwardArrows = SpawnVolley(enemies, upward: true, isMagenta: false, xOffset: null);
+        if (upwardArrows.Count > 0)
+        {
+            await Task.WhenAll(upwardArrows.Select(a => a.ImpactTask));
+        }
         VfxCmd.PlayOnCreatureCenters(enemies, "vfx/vfx_attack_slash");
         await CreatureCmd.Damage(choiceContext, enemies, baseDamage, ValueProp.Unpowered, base.Owner.Creature);
 
-        // 对生命值最高的敌人：1次基础伤害 + 额外2次伤害 = 共3次
+        if (upwardArrows.Count > 0)
+        {
+            await Task.WhenAll(upwardArrows.Select(a => a.FinishedTask));
+        }
+
+        // 对生命值最高的敌人：屏幕上方依次射出 2 根品红箭矢穿过并各造成 1 次伤害
         for (var index = 0; index < 2; index++)
         {
-            await CreatureCmd.Damage(choiceContext, highestHpEnemies, baseDamage, ValueProp.Unpowered,
+            var aliveTargets = highestHpEnemies.Where(e => e.IsAlive).ToList();
+            if (aliveTargets.Count == 0)
+                break;
+
+            float xOffset = index == 0 ? 18f : -18f;
+            List<NDreamHeavenBowArrowVfx> downwardArrows = SpawnVolley(aliveTargets, upward: false, isMagenta: true, xOffset);
+            if (downwardArrows.Count > 0)
+            {
+                await Task.WhenAll(downwardArrows.Select(a => a.ImpactTask));
+            }
+            VfxCmd.PlayOnCreatureCenters(aliveTargets, "vfx/vfx_attack_slash");
+            await CreatureCmd.Damage(choiceContext, aliveTargets, baseDamage, ValueProp.Unpowered,
                 base.Owner.Creature);
+
+            if (index == 0 && downwardArrows.Count > 0)
+            {
+                await Task.WhenAll(downwardArrows.Select(a => a.FinishedTask));
+            }
         }
 
         await PowerCmd.Apply<WeakPower>(choiceContext, highestHpEnemies, base.DynamicVars["Weak"].BaseValue,
             base.Owner.Creature, null);
+    }
+
+    private static List<NDreamHeavenBowArrowVfx> SpawnVolley(
+        IEnumerable<Creature> targets, bool upward, bool isMagenta, float? xOffset)
+    {
+        List<NDreamHeavenBowArrowVfx> arrows = new();
+        Control? container = NCombatRoom.Instance?.CombatVfxContainer;
+        if (container == null)
+            return arrows;
+
+        bool firstSfx = true;
+        foreach (Creature target in targets)
+        {
+            if (target.GetCreatureNode() is not { } node)
+                continue;
+
+            float dx = xOffset ?? Rng.Chaotic.NextFloat(-14f, 14f);
+            Vector2 pos = new(node.VfxSpawnPosition.X + dx, node.VfxSpawnPosition.Y);
+            NDreamHeavenBowArrowVfx? arrow = NDreamHeavenBowArrowVfx.SpawnVertical(
+                container, pos, upward, isMagenta, playSfx: firstSfx);
+            if (arrow == null)
+                continue;
+
+            firstSfx = false;
+            arrows.Add(arrow);
+        }
+
+        return arrows;
     }
 }
