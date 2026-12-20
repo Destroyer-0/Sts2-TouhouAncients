@@ -21,7 +21,6 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Nodes.Cards;
-using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace TouhouAncients.Scripts.relics;
@@ -144,7 +143,8 @@ public class BottledGalaxy : TouhouAncientRelics
         }
         else
         {
-            stringVar.StringValue = string.Join('\n', _serializableCards.Select(c => "- " + SaveUtil.CardOrDeprecated(c.Id!).Title));
+            // 必须走 FromSerializable 才能带上升级后缀（如 打击+、黯淡匕首+4），CardOrDeprecated 只拿基础标题
+            stringVar.StringValue = string.Join('\n', _serializableCards.Select(c => "- " + CardModel.FromSerializable(c).Title));
         }
 
         InvokeDisplayAmountChanged();
