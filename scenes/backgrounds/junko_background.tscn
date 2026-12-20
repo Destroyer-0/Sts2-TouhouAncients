@@ -1,15 +1,136 @@
-[gd_scene load_steps=3 format=3 uid="uid://dhceqru4t37hm"]
+[gd_scene load_steps=16 format=3 uid="uid://dhceqru4t37hm"]
 
 [ext_resource type="Script" uid="uid://dmoe8hoqvfai8" path="res://scripts/Background/TouhouAncientBackground.cs" id="1_iiuet"]
 [ext_resource type="Texture2D" uid="uid://bwxeiwtwiw0v1" path="res://images/sprite/map/junko.png" id="2_iiuet"]
+[ext_resource type="Shader" uid="uid://c7jnk4csm8shn" path="res://shaders/junko_cosmic_sheen.gdshader" id="3_cosmic"]
+[ext_resource type="Shader" uid="uid://c6jnk3rfmashd" path="res://shaders/junko_sea_reflection.gdshader" id="4_refl_shader"]
+[ext_resource type="Script" uid="uid://c5jnk2rfl8ctr" path="res://scripts/Background/JunkoSeaReflectionController.cs" id="5_refl_ctrl"]
 
-[node name="ReimuBackground" type="Control"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_junko_cosmic"]
+shader = ExtResource("3_cosmic")
+shader_parameter/overall_intensity = 1.0
+shader_parameter/horizon_y = 0.692
+shader_parameter/planet_center = Vector2(0.5, 0.426)
+shader_parameter/planet_radius = 0.151
+shader_parameter/sheen_strength = 0.250000011875
+shader_parameter/flow_speed = 0.24
+shader_parameter/nebula_scale = 4.000000142499999
+shader_parameter/sheen_color_cyan = Color(0.45, 0.8, 1, 1)
+shader_parameter/sheen_color_violet = Color(0.86, 0.48, 1, 1)
+shader_parameter/sheen_color_pearl = Color(0.96, 0.94, 1, 1)
+shader_parameter/star_twinkle_strength = 0.2000000095
+shader_parameter/twinkle_speed = 2.4
+shader_parameter/planet_glow_strength = 0.36
+shader_parameter/water_ripple_strength = 0.0055
+shader_parameter/water_ripple_speed = 0.70000003325
+shader_parameter/water_glint_strength = 0.400000019
+shader_parameter/phase_two_mix = 0.0
+shader_parameter/phase_two_color_strength = 0.6000000285
+shader_parameter/phase_two_shadow_tint = Color(0.36091927, 0.052494243, 0.28757164, 1)
+shader_parameter/phase_two_mid_tint = Color(0.96, 0.22, 0.66, 1)
+shader_parameter/phase_two_high_tint = Color(1, 0.72, 0.9, 1)
+shader_parameter/phase_two_sheen_a = Color(1, 0.2, 0.62, 1)
+shader_parameter/phase_two_sheen_b = Color(0.84, 0.14, 1, 1)
+shader_parameter/phase_two_distort_strength = 0.0050000002375
+shader_parameter/sea_madness = 0.0
+shader_parameter/sea_wave_phase = 0.0
+shader_parameter/use_external_sea_phase = 0.0
+shader_parameter/sea_mad_dark_tint = Color(0.32, 0.02, 0.2, 1)
+shader_parameter/sea_mad_mid_tint = Color(0.86, 0.08, 0.42, 1)
+shader_parameter/sea_mad_glint_tint = Color(1, 0.3, 0.62, 1)
+shader_parameter/sea_mad_color_strength = 0.85
+shader_parameter/sea_mad_ripple_boost = 0.95
+shader_parameter/sea_mad_freq_boost = 0.65
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sea_reflection"]
+shader = ExtResource("4_refl_shader")
+shader_parameter/reflection_opacity = 0.42
+shader_parameter/fade_start = 0.02
+shader_parameter/fade_end = 0.85
+shader_parameter/fade_power = 1.25
+shader_parameter/edge_softness = 0.015
+shader_parameter/horizon_y = 0.692
+shader_parameter/vertical_scale = 0.78
+shader_parameter/player_axis_offset = 0.0
+shader_parameter/enemy_axis_offset = 0.0
+shader_parameter/ripple_strength = 0.0075
+shader_parameter/ripple_speed = 1.6
+shader_parameter/ripple_frequency = 54.0
+shader_parameter/reflection_tint = Color(0.76, 0.72, 1, 1)
+shader_parameter/shimmer_boost = 0.25
+shader_parameter/phase_two_mix = 0.0
+shader_parameter/phase_two_blood_dark = Color(0.34, 0.01, 0.04, 1)
+shader_parameter/phase_two_blood_tint = Color(0.96, 0.07, 0.14, 1)
+shader_parameter/phase_two_blood_highlight = Color(1, 0.36, 0.4, 1)
+shader_parameter/phase_two_blood_strength = 0.92
+shader_parameter/phase_two_distort_strength = 0.01
+shader_parameter/phase_two_distort_speed = 3.2
+shader_parameter/phase_two_opacity_boost = 1.25
+shader_parameter/sea_madness = 0.0
+shader_parameter/sea_wave_phase = 0.0
+shader_parameter/use_external_sea_phase = 0.0
+shader_parameter/has_reflection = 0.0
+shader_parameter/left_axis_y = 0.692
+shader_parameter/right_axis_y = 0.66
+shader_parameter/split_x = 0.5
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cosmic_dust"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_cosmic_dust"]
+offsets = PackedFloat32Array(0, 0.18, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.88, 0.95, 1, 0.9, 0.72, 0.58, 1, 0.35, 0.58, 0.45, 0.95, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cosmic_dust"]
+gradient = SubResource("Gradient_cosmic_dust")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Curve" id="Curve_cosmic_dust_alpha"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.18, 1), 0.0, 0.0, 0, 0, Vector2(0.46, 0.3), 0.0, 0.0, 0, 0, Vector2(0.72, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_cosmic_dust_alpha"]
+curve = SubResource("Curve_cosmic_dust_alpha")
+
+[sub_resource type="Gradient" id="Gradient_cosmic_dust_color"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.62, 0.86, 1, 1, 0.96, 0.94, 1, 1, 0.92, 0.64, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cosmic_dust_color"]
+gradient = SubResource("Gradient_cosmic_dust_color")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cosmic_dust"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1220, 440, 0)
+direction = Vector3(0.85, -0.35, 0)
+spread = 32.0
+initial_velocity_min = 18.0
+initial_velocity_max = 45.0
+gravity = Vector3(0, 0, 0)
+damping_max = 0.3
+scale_min = 0.28
+scale_max = 0.7
+color = Color(0.92, 0.95, 1, 1)
+color_initial_ramp = SubResource("GradientTexture1D_cosmic_dust_color")
+alpha_curve = SubResource("CurveTexture_cosmic_dust_alpha")
+turbulence_enabled = true
+turbulence_noise_strength = 18.0
+turbulence_noise_scale = 6.0
+turbulence_noise_speed = Vector3(0.08, 0.05, 0)
+turbulence_influence_min = 0.15
+turbulence_influence_max = 0.4
+
+[node name="JunkoBackground" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_iiuet")
 
 [node name="Visual" type="TextureRect" parent="."]
 z_index = -20
+material = SubResource("ShaderMaterial_junko_cosmic")
 layout_mode = 0
 offset_left = -1275.0
 offset_top = -720.0
@@ -18,3 +139,26 @@ offset_bottom = 633.0
 texture = ExtResource("2_iiuet")
 expand_mode = 1
 stretch_mode = 6
+
+[node name="SeaReflection" type="ColorRect" parent="."]
+z_index = -19
+material = SubResource("ShaderMaterial_sea_reflection")
+layout_mode = 0
+offset_left = -1275.0
+offset_top = -720.0
+offset_right = 1275.0
+offset_bottom = 633.0
+mouse_filter = 2
+
+[node name="CosmicDust" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_cosmic_dust")
+position = Vector2(0, -240)
+amount = 16
+texture = SubResource("GradientTexture2D_cosmic_dust")
+lifetime = 4.5
+preprocess = 4.5
+visibility_rect = Rect2(-1350, -560, 2700, 1120)
+process_material = SubResource("ParticleProcessMaterial_cosmic_dust")
+
+[node name="SeaReflectionController" type="Node" parent="."]
+script = ExtResource("5_refl_ctrl")

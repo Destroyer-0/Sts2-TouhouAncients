@@ -1,0 +1,76 @@
+[gd_scene load_steps=5 format=3 uid="uid://c3jnk6prv1scn"]
+
+[ext_resource type="Script" uid="uid://c4jnk7prv2scr" path="res://scripts/Background/NJunkoBackgroundPreview.cs" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dhceqru4t37hm" path="res://scenes/backgrounds/junko_background.tscn" id="2_junko_bg"]
+[ext_resource type="Texture2D" uid="uid://c8q83mwyydw8k" path="res://images/sprite/reimu/stand.png" id="3_reimu_stand"]
+[ext_resource type="PackedScene" uid="uid://ddwrovuq0qvrb" path="res://scenes/creature_visuals/JunkoMonster.tscn" id="4_junko_monster"]
+
+[node name="JunkoBackgroundPreview" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.06, 1)
+
+[node name="Stage" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BgCenter" type="Control" parent="Stage"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="JunkoBackground" parent="Stage/BgCenter" instance=ExtResource("2_junko_bg")]
+layout_mode = 0
+
+[node name="Actors" type="Control" parent="Stage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PlayerDummy" type="Node2D" parent="Stage/Actors"]
+position = Vector2(480, 725)
+
+[node name="Visuals" type="Sprite2D" parent="Stage/Actors/PlayerDummy"]
+texture_filter = 1
+position = Vector2(0, -170)
+scale = Vector2(2.3, 2.3)
+texture = ExtResource("3_reimu_stand")
+hframes = 6
+
+[node name="FootMarker" type="Marker2D" parent="Stage/Actors/PlayerDummy"]
+
+[node name="JunkoDummy" parent="Stage/Actors" instance=ExtResource("4_junko_monster")]
+position = Vector2(1512, 699)
+
+[node name="FootMarker" type="Marker2D" parent="Stage/Actors/JunkoDummy"]
+position = Vector2(0, 10)
