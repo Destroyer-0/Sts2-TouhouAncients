@@ -163,5 +163,9 @@
 
   "TOUHOUANCIENTS-ULTRAMARINE_ORB_PROTECTION_POWER.title": "紺珠の哀悼",
   "TOUHOUANCIENTS-ULTRAMARINE_ORB_PROTECTION_POWER.description": "HPが[blue]0[/blue]以下になる時、次の[blue]4[/blue]回は代わりに最大HPの[blue]50%[/blue]を一時的に失い、HPを全回復する。\nこの方法で失った最大HPは戦闘終了時に戻る。（[blue]0[/blue]）\n[gold]背水の陣[/gold]をプレイした時、それは次のターン開始時に手札に戻る。\n[red][i]{Amount:cond:>0?聞け、お前たちの命のカウントダウンを。|これにて終焉だ。}[/i][/red]",
-  "TOUHOUANCIENTS-ULTRAMARINE_ORB_PROTECTION_POWER.smartDescription": "{Amount:cond:>0?HPが[blue]0[/blue]以下になる時、次の[blue]{}[/blue]回は代わりに最大HPの[blue]50%[/blue]を一時的に失い、HPを全回復する。\nこの方法で失った最大HPは戦闘終了時に戻る。（[blue]{LostMaxHp}[/blue]）|戦闘終了時に[blue]{LostMaxHp}[/blue]の最大HPを戻す。}\n[gold]背水の陣[/gold]をプレイした時、それは次のターン開始時に手札に戻る。\n[red][i]{Amount:cond:>0?聞け、お前たちの命のカウントダウンを。|これにて終焉だ。}[/i][/red]"
+  "TOUHOUANCIENTS-ULTRAMARINE_ORB_PROTECTION_POWER.smartDescription": "{Amount:cond:>0?HPが[blue]0[/blue]以下になる時、次の[blue]{}[/blue]回は代わりに最大HPの[blue]50%[/blue]を一時的に失い、HPを全回復する。\nこの方法で失った最大HPは戦闘終了時に戻る。（[blue]{LostMaxHp}[/blue]）|戦闘終了時に[blue]{LostMaxHp}[/blue]の最大HPを戻す。}\n[gold]背水の陣[/gold]をプレイした時、それは次のターン開始時に手札に戻る。\n[red][i]{Amount:cond:>0?聞け、お前たちの命のカウントダウンを。|これにて終焉だ。}[/i][/red]",
+
+  "TOUHOUANCIENTS-SERVANT_SAKUYA_MARK_POWER.title": "銀刃幻葬",
+  "TOUHOUANCIENTS-SERVANT_SAKUYA_MARK_POWER.smartDescription": "このターン終了時、このターンに[gold]廃棄[/gold]したカード1枚につき、対象に[blue]{HitDamage}[/blue]ダメージを1回与える。\n（このターンに[blue]{Exhausted}[/blue]枚のカードを[gold]廃棄[/gold]した。合計[blue]{TotalDamage}[/blue]ダメージを与える）\n[blue][i]「The World」[/i][/blue]",
+  "TOUHOUANCIENTS-SERVANT_SAKUYA_MARK_POWER.remoteDescription": "このターン終了時、[gold]{Applier}[/gold]がこのターンに[gold]廃棄[/gold]したカード1枚につき、[gold]{Applier}[/gold]は対象に[blue]{HitDamage}[/blue]ダメージを1回与える。\n（[gold]{Applier}[/gold]はこのターンに[blue]{Exhausted}[/blue]枚のカードを[gold]廃棄[/gold]した。合計[blue]{TotalDamage}[/blue]ダメージを与える）\n[blue][i]「The World」[/i][/blue]"
 }
