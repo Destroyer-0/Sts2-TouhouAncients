@@ -82,6 +82,7 @@ public class AgathaChrisQCollection : TouhouAncientRelics
     public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
+        if (timing != DamagePreviewTiming.None) return amount;
         if (target != base.Owner.Creature || !IsArmed) return amount;
         return 0m;
     }
