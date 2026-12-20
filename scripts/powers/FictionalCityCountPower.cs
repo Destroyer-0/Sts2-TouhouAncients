@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.CardRewardAlternatives;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -15,10 +16,12 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
+using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.TestSupport;
 using TouhouAncients.Scripts.cards;
 using TouhouAncients.Scripts.monsters;
+using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.powers;
 
@@ -56,9 +59,14 @@ public sealed class FictionalCityCountPower : TouhouAncientPowerModel
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power,
         decimal amount, Creature? applier, CardModel? cardSource)
     {
-        if (power != this || amount <= 0m || _isTakingOver) return;
+        if (power != this || amount == 0m) return;
         Player? player = base.Owner.Player;
         if (player == null) return;
+
+        int previousAmount = base.Amount - (int)amount;
+        SyncMirageBg(player, expandFromZero: previousAmount <= 0 && base.Amount >= 1, slowFade: amount < 0m);
+
+        if (amount <= 0m || _isTakingOver) return;
 
         // 只在「本次叠层跨过阈值」时接管：回合内层数已 ≥7 时再抽到不会重复接管
         if (base.Amount >= Threshold && base.Amount - (int)amount < Threshold)
@@ -113,7 +121,45 @@ public sealed class FictionalCityCountPower : TouhouAncientPowerModel
             return;
         }
 
+        if (base.Owner.Player is { } player)
+        {
+            SyncMirageBg(player, expandFromZero: false, slowFade: true);
+        }
+
         RefreshRemaining();
+    }
+
+    public override Task AfterRemoved(Creature oldOwner)
+    {
+        if (oldOwner.Player is { } player && LocalContext.IsMe(player))
+        {
+            NMirageDigitalBgVfx.FadeOutAndDismiss();
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public override Task BeforeDeath(Creature creature)
+    {
+        NMirageCreatureFx.DetachCreature(creature);
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterCombatEnd(CombatRoom room)
+    {
+        if (base.Owner.Player is { } player && LocalContext.IsMe(player))
+        {
+            NMirageDigitalBgVfx.DismissImmediate();
+        }
+
+        NMirageCreatureFx.ClearAll();
+        return Task.CompletedTask;
+    }
+
+    private void SyncMirageBg(Player player, bool expandFromZero, bool slowFade)
+    {
+        if (!LocalContext.IsMe(player)) return;
+        NMirageDigitalBgVfx.SyncForPlayer(player, base.Amount, expandFromZero, slowFade);
     }
 
     /// <summary>
@@ -127,11 +173,13 @@ public sealed class FictionalCityCountPower : TouhouAncientPowerModel
 
         Creature? speaker = GetSpeaker(player);
         PlayLine(player, TakeoverStartKey, speaker);
-        await Cmd.Wait(1.25f);
+        // 全队伍可见：1 秒内渐变替换为全息影像材质，出牌结束后 1 秒内恢复
+        NMirageCreatureFx.FadeInTakeoverHolo(player.Creature, NMirageCreatureFx.DefaultHoloTransitionSeconds);
         int played = 0;
-        _isTakingOver = true;
         try
         {
+            await Cmd.Wait(1.25f);
+            _isTakingOver = true;
             // 接管期间压入自动选牌器，避免途中弹出选牌 UI
             using (RunManager.Instance.CardSelectorStack.PushSelector(player, new NinaCardSelector()))
             {
@@ -148,12 +196,14 @@ public sealed class FictionalCityCountPower : TouhouAncientPowerModel
                     Creature? target = GetTarget(card, combatState);
                     await card.SpendResources();
                     await CardCmd.AutoPlay(choiceContext, card, target, AutoPlayType.Default, skipXCapture: true);
+                    await Cmd.CustomScaledWait(0.12f, 0.2f);
                 }
             }
         }
         finally
         {
             _isTakingOver = false;
+            NMirageCreatureFx.FadeOutTakeoverHolo(player.Creature, NMirageCreatureFx.DefaultHoloTransitionSeconds);
         }
 
         bool overflowed = played >= MaxCardsToPlay;
