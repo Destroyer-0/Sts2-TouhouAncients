@@ -61,6 +61,10 @@ public partial class NTimeStopVfx : ColorRect
 
     private Node.ProcessModeEnum _sceneProcessMode;
 
+    private Control? _vfxContainer;
+
+    private int _vfxContainerZIndex;
+
     private float _maxRadius = 1.2f;
 
     private bool _restored;
@@ -103,13 +107,17 @@ public partial class NTimeStopVfx : ColorRect
         material.SetShaderParameter(ParamRadius, 0f);
         material.SetShaderParameter(ParamRecover, 0f);
 
+        int sceneZ = room.SceneContainer?.ZIndex ?? -10;
+        // 严格分层：背景(-30)/压平的敌人(-10) < 回读(-9) < 滤镜(-8) < 玩家与血条(-5) < 战斗VFX/UI(0)
+        int captureZ = sceneZ + 1;
+        int filterZ = sceneZ + 2;
+
         var vfx = new NTimeStopVfx
         {
             Name = NodeName,
             Material = material,
             MouseFilter = MouseFilterEnum.Ignore,
-            // 与 CombatSceneContainer 同层但排在它之后 → 盖住场景，仍被 CombatVfxContainer(-9) 盖住
-            ZIndex = -10,
+            ZIndex = filterZ,
             ProcessMode = ProcessModeEnum.Always,
             _material = material,
         };
@@ -118,19 +126,17 @@ public partial class NTimeStopVfx : ColorRect
         vfx.Size = screen;
         vfx._maxRadius = Mathf.Max(1.2f, FarCornerDistance(center, screen.X / Mathf.Max(1f, screen.Y)));
 
-        // 回读点必须是滤镜的「前一个同层节点」：做成子节点会被算成 -11，
-        // 抓到的是比场景更底层的背景，再把背景糊上去就会盖掉怪物与血条。
         var capture = new BackBufferCopy
         {
             Name = "TimeStopCapture",
             CopyMode = BackBufferCopy.CopyModeEnum.Viewport,
-            ZIndex = -10,
+            ZIndex = captureZ,
         };
         room.AddChildSafely(capture);
         vfx._capture = capture;
 
         room.AddChildSafely(vfx);
-        vfx.Freeze(actor);
+        vfx.Freeze(actor, sceneZ);
         _active = vfx;
         return vfx;
     }
@@ -231,7 +237,7 @@ public partial class NTimeStopVfx : ColorRect
         Set(ParamAspect, size.X / size.Y);
     }
 
-    private void Freeze(Player actor)
+    private void Freeze(Player actor, int sceneZ)
     {
         NCombatRoom? room = NCombatRoom.Instance;
         if (room == null || !GodotObject.IsInstanceValid(room))
@@ -244,6 +250,13 @@ public partial class NTimeStopVfx : ColorRect
         {
             _sceneProcessMode = _scene.ProcessMode;
             _scene.ProcessMode = ProcessModeEnum.Disabled;
+        }
+
+        _vfxContainer = room.CombatVfxContainer;
+        if (_vfxContainer != null && GodotObject.IsInstanceValid(_vfxContainer))
+        {
+            _vfxContainerZIndex = _vfxContainer.ZIndex;
+            _vfxContainer.ZIndex = Math.Max(_vfxContainerZIndex, sceneZ + 6);
         }
 
         Creature actorCreature = actor.Creature;
@@ -259,13 +272,16 @@ public partial class NTimeStopVfx : ColorRect
                 ProcessMode = node.ProcessMode,
             });
 
-            // 抬到滤镜之上，玩家保持彩色
+            // 实机里 NCreature 默认自带 z=10(有效 0)，敌人须压回 0(有效 -10) 才能吃滤镜，玩家与血条放 -5
             if (entity.IsPlayer)
             {
-                node.ZIndex = 1;
+                node.ZIndex = 5;
             }
-
-            RaiseHealthBar(node);
+            else
+            {
+                node.ZIndex = 0;
+                RaiseHealthBar(node);
+            }
 
             // 只有出手者与本机玩家继续动，其余定住
             if (entity == actorCreature || (local != null && entity == local.Creature))
@@ -275,7 +291,7 @@ public partial class NTimeStopVfx : ColorRect
         }
     }
 
-    /// <summary>血条单独抬到滤镜之上：只抬 <c>%HealthBar</c>，怪物本体保持黑白。</summary>
+    /// <summary>血条单独抬到滤镜之上：只抬 <c>%HealthBar</c>，怪物本体留在滤镜下变灰。</summary>
     private void RaiseHealthBar(NCreature node)
     {
         if (node.GetNodeOrNull<Control>("%HealthBar") is not { } bar)
@@ -288,8 +304,8 @@ public partial class NTimeStopVfx : ColorRect
             _bars.Add((bar, bar.ZIndex));
         }
 
-        // 相对父节点 → 有效 -9，与 CombatVfxContainer 同层（VFX 在后，仍盖在血条上）
-        bar.ZIndex = 1;
+        // 相对压平后的敌人节点(-10) → 有效 -5，高于滤镜(-8)、低于 CombatVfxContainer/UI(0)
+        bar.ZIndex = 5;
     }
 
     private void Restore()
@@ -305,6 +321,12 @@ public partial class NTimeStopVfx : ColorRect
         {
             _scene.ProcessMode = _sceneProcessMode;
         }
+
+        if (_vfxContainer != null && GodotObject.IsInstanceValid(_vfxContainer))
+        {
+            _vfxContainer.ZIndex = _vfxContainerZIndex;
+        }
+        _vfxContainer = null;
 
         foreach (NodeState state in _states)
         {

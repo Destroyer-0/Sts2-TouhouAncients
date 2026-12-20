@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using BaseLib.Audio;
 using Godot;
 using MegaCrit.Sts2.Core.Audio.Debug;
 using MegaCrit.Sts2.Core.Combat;
@@ -31,6 +32,10 @@ namespace TouhouAncients.Scripts.powers;
 /// </summary>
 public sealed class ServantSakuyaPower : TouhouAncientPowerModel
 {
+    private static readonly ModSound TimeStopSfx = new("res://debug_audio/sfx/TimeAuraSe.wav");
+
+    private static readonly ModSound TimeResumeSfx = new("res://debug_audio/sfx/sakuyaTick.mp3");
+
     public override PowerType Type => PowerType.Buff;
 
     public override PowerStackType StackType => PowerStackType.Counter;
@@ -96,6 +101,7 @@ public sealed class ServantSakuyaPower : TouhouAncientPowerModel
         {
             if (vfx != null)
             {
+                TimeStopSfx.Play(volumeMult: 0.8f);
                 await vfx.ExpandAsync();
                 foreach (var (target, mark) in marks)
                 {
@@ -116,6 +122,8 @@ public sealed class ServantSakuyaPower : TouhouAncientPowerModel
 
                         target.GetVfxContainer()?.AddChildSafely(NShivThrowVfx.Create(player.Creature, target, Colors.Silver));
                     }
+
+                    await Cmd.CustomScaledWait(0.1f, 0.15f);
                 }
             }
         }
@@ -123,26 +131,40 @@ public sealed class ServantSakuyaPower : TouhouAncientPowerModel
         {
             if (vfx != null)
             {
+                TimeResumeSfx.Play(volumeMult: 1f);
                 await vfx.ReleaseAsync();
             }
             await using AttackContext context = await AttackCommand.CreateContextAsync(combatState, choiceContext, anchor);
-            foreach (var (target, mark) in marks)
+
+            // 命中特效一次性铺满，再接伤害结算，观感贴近 AoE
+            foreach (var (target, _) in marks)
             {
-                // 这一层标记的 Amount 就是那一次指定的伤害，打「消耗数」段
-                int damage = mark.Amount;
+                if (!target.IsAlive) continue;
                 for (int i = 0; i < exhaustedCount; i++)
                 {
-                    if (CombatManager.Instance.IsOverOrEnding) goto end;
-                    if (!target.IsAlive) break;
-
-                    //target.GetVfxContainer()?.AddChildSafely(NShivThrowVfx.Create(player.Creature, target, Colors.Silver));
                     target.GetVfxContainer()?.AddChildSafely(NStabVfx.Create(target, facingEnemies: true));
+                }
+            }
+
+            // 外层按段、内层按同伤害分组：同组目标一次调用同时出伤害和音效，观感等同 AoE
+            for (int i = 0; i < exhaustedCount; i++)
+            {
+                bool anyHit = false;
+                foreach (var group in marks.Where(m => m.Target.IsAlive).GroupBy(m => m.Mark.Amount))
+                {
+                    if (CombatManager.Instance.IsOverOrEnding || !player.Creature.IsAlive) goto end;
+
+                    List<Creature> targets = group.Select(m => m.Target).ToList();
+                    if (targets.Count == 0) continue;
+
                     NDebugAudioManager.Instance?.Play("blunt_attack.mp3");
 
                     IEnumerable<DamageResult> results = await CreatureCmd.Damage(
-                        choiceContext, target, damage, ValueProp.Move, anchor.Card, anchor);
+                        choiceContext, targets, group.Key, ValueProp.Move, player.Creature, anchor.Card, anchor);
                     context.AddHit(results);
+                    anyHit = true;
                 }
+                if (!anyHit) break;
             }
             end:
             await ConsumeMarksAsync(marks);
