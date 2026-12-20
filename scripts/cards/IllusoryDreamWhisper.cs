@@ -20,14 +20,14 @@ using TouhouAncients.Scripts.Rewards;
 namespace TouhouAncients.Scripts.cards;
 
 /// <summary>
-/// 幻梦无垠：获得5（7）格挡，造成5（7）伤害，将随机2（3）张牌加入抽牌堆。
+/// 幻梦无垠：获得9（12）格挡，造成9（12）伤害，将随机2（3）张牌加入抽牌堆。
 /// 每次休息可选一个「梦」来决定本次数值变化的方向（见 <see cref="DreamChoiceReward"/>）。
 /// </summary>
 [Pool(typeof(EventCardPool))]
 public class IllusoryDreamWhisper : TouhouAncientCards
 {
-    private const int BaseDamage = 7;
-    private const int BaseBlock = 7;
+    private const int BaseDamage = 9;
+    private const int BaseBlock = 9;
     private const int BaseCards = 2;
 
     private const int UpgradeDamage = 3;

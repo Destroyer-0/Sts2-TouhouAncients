@@ -824,8 +824,8 @@
   "TOUHOUANCIENTS-BLOODBATH_DREAM.flavor": "「夢の使者、オレと戦え！！！――……Zzzzz」",
 
   "TOUHOUANCIENTS-BOUNDARY_DREAM.title": "境界の夢",
-  "TOUHOUANCIENTS-BOUNDARY_DREAM.description": "入手時、[blue]{HpLoss}[/blue][red]HP[/red]を失う。経路を無視して、次の階の[gold]?[/gold]の部屋か[gold]商店[/gold]の部屋を選べる。",
-  "TOUHOUANCIENTS-BOUNDARY_DREAM.eventDescription": "[blue]{HpLoss}[/blue][red]HP[/red]を失う。経路を無視して、次の階の[gold]?[/gold]の部屋か[gold]商店[/gold]の部屋を選べる。",
+  "TOUHOUANCIENTS-BOUNDARY_DREAM.description": "入手時、[blue]{Gold}[/blue][gold]ゴールド[/gold]を失う。経路を無視して、次の階の[gold]?[/gold]の部屋か[gold]商店[/gold]の部屋を選べる。",
+  "TOUHOUANCIENTS-BOUNDARY_DREAM.eventDescription": "[blue]{Gold}[/blue][gold]ゴールド[/gold]を失う。経路を無視して、次の階の[gold]?[/gold]の部屋か[gold]商店[/gold]の部屋を選べる。",
   "TOUHOUANCIENTS-BOUNDARY_DREAM.flavor": "「ふふ、夢の支配者……幻想郷とプレオンの未来は、今回だけはあなたの[sine]干渉[/sine]に任せるわ……」",
 
   "TOUHOUANCIENTS-MOUNTAIN_SEA_DREAM.title": "山海の夢",
@@ -839,8 +839,8 @@
   "TOUHOUANCIENTS-DIVINE_EDICT_DREAM.flavor": "「お姉ちゃん、サボってないで！早く一緒に帰るのよ！月の使者たちが、あなたを迎えに来るって騒いでるんだから！」",
 
   "TOUHOUANCIENTS-SUPREME_DREAM.title": "至高の夢",
-  "TOUHOUANCIENTS-SUPREME_DREAM.description": "新しい[gold]アクト[/gold]に入るたび：\n[gold]ポーション[/gold]を[blue]{Potions}[/blue]本得る。\n[blue]{Gold}[/blue][gold]ゴールド[/gold]を得る。\n最大HPが[blue]{MaxHpGain}[/blue]増加する。\nカード報酬を[blue]{Cards}[/blue]回得る。\nランダムなカード[blue]{Upgrades}[/blue]枚を[green]アップグレード[/green]する。",
-  "TOUHOUANCIENTS-SUPREME_DREAM.eventDescription": "新しい[gold]アクト[/gold]に入るたび：[gold]ポーション[/gold]を[blue]{Potions}[/blue]本得る。[blue]{Gold}[/blue][gold]ゴールド[/gold]を得る。最大HPが[blue]{MaxHpGain}[/blue]増加する。カード報酬を[blue]{Cards}[/blue]回得る。ランダムなカード[blue]{Upgrades}[/blue]枚を[green]アップグレード[/green]する。",
+  "TOUHOUANCIENTS-SUPREME_DREAM.description": "新しい[gold]アクト[/gold]に入るたび：\n[gold]ポーション[/gold]を[blue]{Potions}[/blue]本得る。\n[blue]{Gold}[/blue][gold]ゴールド[/gold]を得る。\n最大HPが[blue]{MaxHpGain}[/blue]増加する。\nカード報酬を[blue]{Cards}[/blue]回得る。\nカード[blue]{Upgrades}[/blue]枚を[green]アップグレード[/green]する。",
+  "TOUHOUANCIENTS-SUPREME_DREAM.eventDescription": "新しい[gold]アクト[/gold]に入るたび：[gold]ポーション[/gold]を[blue]{Potions}[/blue]本得る。[blue]{Gold}[/blue][gold]ゴールド[/gold]を得る。最大HPが[blue]{MaxHpGain}[/blue]増加する。カード報酬を[blue]{Cards}[/blue]回得る。カード[blue]{Upgrades}[/blue]枚を[green]アップグレード[/green]する。",
   "TOUHOUANCIENTS-SUPREME_DREAM.flavor": "[red]「……我が領域から、出ていけ」[/red]",
 
   "TOUHOUANCIENTS-REVIVAL_DREAM.title": "復甦の夢",
