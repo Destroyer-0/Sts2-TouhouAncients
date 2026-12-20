@@ -13,7 +13,7 @@ namespace TouhouAncients.Scripts.Rewards;
 /// <summary>
 /// 自定义奖励基类，仿照 RitsuLib 的 ModCustomReward，补齐图标与描述文本样板。
 /// 子类仍需自备 [CustomEnum] 的 RewardType 字段、DeserializeMethod、MarkContentAsSeen、OnSelect。
-/// 示例见 <see cref="UpgradeCardReward"/>。
+/// 示例见 <see cref="DreamChoiceReward"/>。
 /// </summary>
 public abstract class TouhouCustomReward : CustomReward
 {

@@ -17,6 +17,8 @@ using MegaCrit.Sts2.Core.Saves.Runs;
 namespace TouhouAncients.Scripts.Rewards;
 
 /// <summary>
+/// 【已弃用，勿在新代码中使用】官方已有 <see cref="CardUpgradeReward"/>，请改用它。
+/// 本类仅保留以兼容旧存档中的自定义奖励数据。
 /// 自定义奖励：选牌升级，默认 1 张。描述 Key 为基类默认值 TOUHOUANCIENTS-UPGRADE_CARD_REWARD。
 /// </summary>
 public sealed class UpgradeCardReward : TouhouCustomReward
