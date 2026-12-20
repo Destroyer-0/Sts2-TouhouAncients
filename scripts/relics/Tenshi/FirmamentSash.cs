@@ -76,11 +76,6 @@ public class FirmamentSash : TouhouAncientRelics
         {
             return amount;
         }
-        
-        // if (!props.IsCardOrMonsterMove())
-        // {
-        //     return amount;
-        // }
 
         if (dealer == Owner.Creature)
         {
@@ -88,13 +83,23 @@ public class FirmamentSash : TouhouAncientRelics
         }
 
         var reduce = Math.Min(base.DynamicVars["Mitigation"].BaseValue, amount);
-        MitigationTotal += (int)reduce;
         return Math.Max(0m, amount - reduce);
     }
 
-    public override Task AfterModifyingHpLostAfterOsty()
+    // 预览/结算会重复调用 ModifyHpLost，累计只能放这里（照滑溜），否则一次受击记两次
+    public override Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
+        ValueProp props, Creature? dealer, CardModel? cardSource)
     {
+        if (target != base.Owner.Creature || result.Receiver != base.Owner.Creature) return Task.CompletedTask;
+        if (!CombatManager.Instance.IsInProgress) return Task.CompletedTask;
+        if (props.HasFlag(ValueProp.Unblockable)) return Task.CompletedTask;
+        if (dealer == base.Owner.Creature) return Task.CompletedTask;
+
+        var reduce = Math.Min(base.DynamicVars["Mitigation"].BaseValue, result.IntendedHpLoss);
+        if (reduce <= 0) return Task.CompletedTask;
+
         Flash();
+        MitigationTotal += (int)reduce;
         return Task.CompletedTask;
     }
 
