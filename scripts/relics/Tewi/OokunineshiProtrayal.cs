@@ -106,7 +106,7 @@ public class OokunineshiProtrayal : TouhouAncientRelics
                     rewards.Add(new RelicReward(fake.First().ToMutable(), base.Owner));
                     break;
                 case 11:
-                    rewards.Add(new UpgradeCardReward(player));
+                    rewards.Add(new CardUpgradeReward(player));
                     break;
                 default:
                     return false;
