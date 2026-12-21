@@ -10,7 +10,7 @@ namespace TouhouAncients.Scripts.powers;
 
 public class DecreaseDrawCardsNextTurnPower : TouhouAncientPowerModel
 {
-    public override PowerType Type => PowerType.Buff;
+    public override PowerType Type => PowerType.Debuff;
 
     public override PowerStackType StackType => PowerStackType.Counter;
 

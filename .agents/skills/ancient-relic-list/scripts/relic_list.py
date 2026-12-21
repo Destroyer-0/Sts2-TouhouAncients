@@ -776,6 +776,18 @@ def potion_entry(cls, relic_vars):
 
 
 # ---------------- 解析先古之民的选项池 ----------------
+def pool_prop_relics(src, name):
+    """池参数写成标识符时，回查同文件 `name => <表达式>;` 里的 TARelicOption<T>。"""
+    if not re.fullmatch(r'\w+', name or ""):
+        return []
+    m = re.search(r'\b' + re.escape(name) + r'\s*=>', src)
+    if not m:
+        return []
+    end = src.find(';', m.end())
+    expr = src[m.end():end if end != -1 else m.end() + 500]
+    return re.findall(r'TARelicOption<(\w+)>', expr)
+
+
 def parse_ancients():
     out = []
     for path in sorted(glob.glob(os.path.join(ROOT, "scripts", "ancients", "*.cs"))):
@@ -791,13 +803,17 @@ def parse_ancients():
         if m:
             lb = m.end() - 1
             block = src[lb + 1:match_bracket(src, lb + 1)]
-            # 两种写法：(命名池, N) 与 (CreateTARelicOptionPool(...), N)，N 缺省为 1
+            # 三种写法：(命名池, N)、(CreateTARelicOptionPool(...), N)、CreateTARelicOptionPool(属性名)；N 缺省为 1
             for m2 in re.finditer(r'(CreateTARelicOptionPool\()|(\(\s*(\w+)\s*,\s*(\d+)\s*\))', block):
                 if m2.group(1):
                     inner = block[m2.end():match_bracket(block, m2.end(), '(', ')')]
                     tail = block[m2.end() + len(inner):m2.end() + len(inner) + 8]
                     tm = re.match(r'\s*,\s*(\d+)\s*\)', tail)
-                    pools.append({"relics": re.findall(r'TARelicOption<(\w+)>', inner),
+                    relics = re.findall(r'TARelicOption<(\w+)>', inner)
+                    if not relics:
+                        # 参数是属性/表达式名（如觉的 FirstRowOption 三元表达式），回查同文件定义
+                        relics = pool_prop_relics(src, inner.strip().rstrip(')'))
+                    pools.append({"relics": relics,
                                   "count": int(tm.group(1)) if tm else 1})
                 else:
                     pools.append({"relics": named.get(m2.group(3), []), "count": int(m2.group(4))})

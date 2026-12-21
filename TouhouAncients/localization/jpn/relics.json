@@ -380,7 +380,7 @@
   "TOUHOUANCIENTS-MAGIC_MALLET.flavor": "遥けき夢の国に天地は覆り、落つる万宝槌に星火は湧く。",
 
   "TOUHOUANCIENTS-FOLDING_UMBRELLA.title": "折りたたみ傘",
-  "TOUHOUANCIENTS-FOLDING_UMBRELLA.description": "各戦闘開始時、[blue]5[/blue][gold]倒影[/gold]を得る。",
+  "TOUHOUANCIENTS-FOLDING_UMBRELLA.description": "各戦闘開始時、[blue]5[/blue][gold]反射[/gold]を得る。",
   "TOUHOUANCIENTS-FOLDING_UMBRELLA.flavor": "怪談：ブロック17以上でターンを終了しないでください。",
 
   "TOUHOUANCIENTS-HUNGRY_BACKPACK.title": "空腹のリュック",
@@ -476,7 +476,7 @@
   "TOUHOUANCIENTS-SOUL_SAKE_CUP.flavor": "",
 
   "TOUHOUANCIENTS-SOUL_LATTERN.title": "人魂灯",
-  "TOUHOUANCIENTS-SOUL_LATTERN.description": "各戦闘で初めて、いずれかのユニットのHPが[blue]50%[/blue]を下回った時、[gold]死神形態[/gold]に入る。",
+  "TOUHOUANCIENTS-SOUL_LATTERN.description": "各戦闘で初めて、いずれかのユニットのHPが[blue]50%[/blue]を下回った時、[gold]死神化[/gold]する。",
   "TOUHOUANCIENTS-SOUL_LATTERN.flavor": "死は涼しい夏の夜、人は何の憂いもなく眠れる。",
 
   "TOUHOUANCIENTS-TICKET_TO_NETHERWORLD.title": "黄泉の期手形",
@@ -565,7 +565,7 @@
   "TOUHOUANCIENTS-GLOBE.flavor": "天階の夜色は水のように涼しく、座して牽牛織女の星を眺める。",
 
   "TOUHOUANCIENTS-MUSHROOM_BENTO.title": "キノコ弁当",
-  "TOUHOUANCIENTS-MUSHROOM_BENTO.description": "毎ターン開始時、{Energy:energyIcons()}を得る。自分のターン終了時、[gold]手札[/gold]が[blue]{Cards}[/blue]枚以上なら、[gold]胞子の心[/gold]を1枚[gold]山札[/gold]に加える。",
+  "TOUHOUANCIENTS-MUSHROOM_BENTO.description": "毎ターン開始時、{Energy:energyIcons()}を得る。自分のターン終了時、[gold]手札[/gold]が[blue]{Cards}[/blue]枚以上なら、[gold]菌糸の汚染[/gold]を1枚[gold]山札[/gold]に加える。",
   "TOUHOUANCIENTS-MUSHROOM_BENTO.flavor": "八卦炉の火力で炊いた飯に、数日かけて独自の配合で煮込んだ（大量の）食用キノコのスープをかけた逸品。見た目も味も一級品。",
   "TOUHOUANCIENTS-MUSHROOM_BENTO.mushroom": "魔理沙のキノコ料理の腕を借りて丁寧に調理したので、悪影響は受けない。",
 
@@ -592,7 +592,7 @@
   "TOUHOUANCIENTS-HELL_OF_BULLETS.flavor": "生きているのなら、神様だって殺してみせる。",
 
   "TOUHOUANCIENTS-TREMBLING_FROZEN_STAR.title": "戦慄の凍星",
-  "TOUHOUANCIENTS-TREMBLING_FROZEN_STAR.description": "[blue]{AttackThreshold}[/blue]枚のアタックをプレイするたび、[gold]フロスト[/gold]オーブを1つ[gold]生成[/gold]し、[gold]エセリアル[/gold]を持つ[gold]戦慄[/gold]／[gold]主宰[/gold]を交互に[gold]手札[/gold]に加える。",
+  "TOUHOUANCIENTS-TREMBLING_FROZEN_STAR.description": "[blue]{AttackThreshold}[/blue]枚のアタックをプレイするたび、[gold]フロスト[/gold]オーブを1つ[gold]生成[/gold]し、[gold]エセリアル[/gold]を持つ[gold]身震い[/gold]／[gold]威圧[/gold]を交互に[gold]手札[/gold]に加える。",
   "TOUHOUANCIENTS-TREMBLING_FROZEN_STAR.flavor": "「ティーシポネー」「アレークトー」「メガイラ」。",
 
   "TOUHOUANCIENTS-ILLUSORY_PROJECTION.title": "幻惑の投影",
@@ -604,8 +604,8 @@
   "TOUHOUANCIENTS-OVERFLOWING_DEFILEMENT.flavor": "燃え上がれ、この静海を穢れた命の地獄と楽園にせよ。",
 
   "TOUHOUANCIENTS-PRIMAL_SPIRIT.title": "原初の神霊",
-  "TOUHOUANCIENTS-PRIMAL_SPIRIT.description": "毎ターン開始時、現在のターン数に等しい{energyPrefix:energyIcons(1)}を得る。\n[red][blue]{TriggerTurn}[/blue]ターン目開始時、孤注一擲を得る。[/red]",
-  "TOUHOUANCIENTS-PRIMAL_SPIRIT.eventDescription": "毎ターン開始時、現在のターン数に等しい{energyPrefix:energyIcons(1)}を得る。[red][blue]{TriggerTurn}[/blue]ターン目開始時、孤注一擲を得る。[/red]",
+  "TOUHOUANCIENTS-PRIMAL_SPIRIT.description": "毎ターン開始時、現在のターン数に等しい{energyPrefix:energyIcons(1)}を得る。\n[red][blue]{TriggerTurn}[/blue]ターン目開始時、背水の陣を得る。[/red]",
+  "TOUHOUANCIENTS-PRIMAL_SPIRIT.eventDescription": "毎ターン開始時、現在のターン数に等しい{energyPrefix:energyIcons(1)}を得る。[red][blue]{TriggerTurn}[/blue]ターン目開始時、背水の陣を得る。[/red]",
   "TOUHOUANCIENTS-PRIMAL_SPIRIT.flavor": "万物が名を持つより前に在った、純粋なる力。",
   "TOUHOUANCIENTS-PARE_LIGHT_OF_THE_PALM.title": "掌上の純光",
   "TOUHOUANCIENTS-PARE_LIGHT_OF_THE_PALM.description": "入手時、初期の[gold]ストライク[/gold]と[gold]防御[/gold]カードすべてのエンチャントを解除し、[purple]純粋[/purple]で[gold]エンチャント[/gold]する。",
@@ -634,8 +634,8 @@
   "TOUHOUANCIENTS-RIGID_DESIRE_PROOF.flavor": "力こそ正義、弱肉強食こそ獣の掟。",
 
   "TOUHOUANCIENTS-GREEDY_EYE.title": "強欲の瞳",
-  "TOUHOUANCIENTS-GREEDY_EYE.description": "入手時、[purple]欲張り[/purple]の[gold]エンチャント[/gold]を持つ[gold]未掘の宝石[/gold]を[blue]{Cards}[/blue]枚[gold]デッキ[/gold]に加える。",
-  "TOUHOUANCIENTS-GREEDY_EYE.eventDescription": "[purple]欲張り[/purple]の[gold]エンチャント[/gold]を持つ[gold]未掘の宝石[/gold]を[blue]{Cards}[/blue]枚[gold]デッキ[/gold]に加える。",
+  "TOUHOUANCIENTS-GREEDY_EYE.description": "入手時、[purple]欲張り[/purple]の[gold]エンチャント[/gold]を持つ[gold]隠された宝石[/gold]を[blue]{Cards}[/blue]枚[gold]デッキ[/gold]に加える。",
+  "TOUHOUANCIENTS-GREEDY_EYE.eventDescription": "[purple]欲張り[/purple]の[gold]エンチャント[/gold]を持つ[gold]隠された宝石[/gold]を[blue]{Cards}[/blue]枚[gold]デッキ[/gold]に加える。",
   "TOUHOUANCIENTS-GREEDY_EYE.flavor": "天下一の強欲漢というのは、なかなか腹が満たされるものなのだよ。",
 
   "TOUHOUANCIENTS-CURSED_BLOOD.title": "呪いの血",
@@ -699,7 +699,7 @@
   "TOUHOUANCIENTS-GRILLED_MISO.flavor": "おお～本物の焼き味噌……たまらんな～",
 
   "TOUHOUANCIENTS-RELIABLE_TANUKI_DISCIPLE.title": "頼れる弟子狸",
-  "TOUHOUANCIENTS-RELIABLE_TANUKI_DISCIPLE.description": "毎ターン開始時、[gold]ミニオン・ダイブ[/gold]、[gold]ミニオン・ストライク[/gold]、[gold]ミニオン・サクリファイス[/gold]のいずれかをランダムに[blue]{Cards}[/blue]枚[gold]手札[/gold]に加える。",
+  "TOUHOUANCIENTS-RELIABLE_TANUKI_DISCIPLE.description": "毎ターン開始時、[gold]ミニオンの特攻[/gold]、[gold]ミニオンストライク[/gold]、[gold]ミニオンの盾[/gold]のいずれかをランダムに[blue]{Cards}[/blue]枚[gold]手札[/gold]に加える。",
   "TOUHOUANCIENTS-RELIABLE_TANUKI_DISCIPLE.flavor": "おや、あの宇宙から来た方の手下も、なかなか見目がよいのう。",
 
   "TOUHOUANCIENTS-CRIMSON_CLOUD_KNUCKLES.title": "赤雲のナックル",
@@ -788,7 +788,7 @@
   "TOUHOUANCIENTS-MELTING_WAX_DREAM.flavor": "[thinky_dots]「夢の使者よ……君はきっと、私の夢をたくさん見てきたのだろう……それを持っていったら……もう少しだけ、眠らせてくれ……」[/thinky_dots]",
 
   "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.title": "燎燭の夢",
-  "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.description": "各戦闘開始時、[gold]至光の焔[/gold]を[blue]{Cards}[/blue]枚[gold]手札[/gold]に加える。それらは[gold]廃棄[/gold]を持つ。",
+  "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.description": "各戦闘開始時、[gold]極光の炎[/gold]を[blue]{Cards}[/blue]枚[gold]手札[/gold]に加える。それらは[gold]廃棄[/gold]を持つ。",
   "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.flavor": "「あらら！ テスカタラの夢が欲しいの？ なんて可愛らしい子かしらねえ」",
 
   "TOUHOUANCIENTS-WIND_PRIESTESS_DREAM.title": "風祝の夢",

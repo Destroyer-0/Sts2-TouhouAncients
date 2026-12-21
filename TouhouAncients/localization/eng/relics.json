@@ -24,8 +24,8 @@
   "TOUHOUANCIENTS-HUOYANTUXI.flavor": "Guys, that Flame Barrier damage is insane!",
 
   "TOUHOUANCIENTS-SHEYAOTEBIEQIANG.title": "Sky-Devouring Snecko Fang",
-  "TOUHOUANCIENTS-SHEYAOTEBIEQIANG.description": "Upon pickup, add [blue]1[/blue] [gold]SnakeBite[/gold] to your [gold]Deck[/gold]. [gold]Enchant[/gold] all cards in your [gold]Deck[/gold] and future cards with \"Snake\" in their name with [purple]{EnchantmentName}[/purple].",
-  "TOUHOUANCIENTS-SHEYAOTEBIEQIANG.eventDescription": "Add [blue]1[/blue] [gold]SnakeBite[/gold] to your [gold]Deck[/gold]. [gold]Enchant[/gold] all cards in your [gold]Deck[/gold] and future cards with \"Snake\" in their name with [purple]{EnchantmentName}[/purple].",
+  "TOUHOUANCIENTS-SHEYAOTEBIEQIANG.description": "Upon pickup, add [blue]1[/blue] [gold]Snakebite[/gold] to your [gold]Deck[/gold]. [gold]Enchant[/gold] all cards in your [gold]Deck[/gold] and future cards with \"Snake\" in their name with [purple]{EnchantmentName}[/purple].",
+  "TOUHOUANCIENTS-SHEYAOTEBIEQIANG.eventDescription": "Add [blue]1[/blue] [gold]Snakebite[/gold] to your [gold]Deck[/gold]. [gold]Enchant[/gold] all cards in your [gold]Deck[/gold] and future cards with \"Snake\" in their name with [purple]{EnchantmentName}[/purple].",
   "TOUHOUANCIENTS-SHEYAOTEBIEQIANG.flavor": "SnakeBite — the greatest card in Sts2, no contest!",
   "TOUHOUANCIENTS-SHEYAOTEBIEQIANG.filterKeywords": "Snake",
 
@@ -108,7 +108,7 @@
   "TOUHOUANCIENTS-DRACULA_LEGACY.flavor": "Remilia Scarlet is not a descendant of Dracula. But some treasures were indeed gifted by that Count.",
 
   "TOUHOUANCIENTS-NIGHT_SERVANT.title": "Night Servant",
-  "TOUHOUANCIENTS-NIGHT_SERVANT.description": "Your [gold]Card Rewards[/gold] additionally contain one of [gold]Time Minion[/gold], [gold]Magic Minion[/gold], or [gold]Qi Minion[/gold].",
+  "TOUHOUANCIENTS-NIGHT_SERVANT.description": "Your [gold]Card Rewards[/gold] additionally contain one of [gold]Minion of Time[/gold], [gold]Minion of Magic[/gold], or [gold]Minion of Qi[/gold].",
   "TOUHOUANCIENTS-NIGHT_SERVANT.flavor": "A servant's dignity is part of [jitter]her master's dignity[/jitter]. —Remilia Scarlet",
 
   "TOUHOUANCIENTS-CRIMSON_CHALICE.title": "Crimson Chalice",
@@ -154,7 +154,7 @@
   "TOUHOUANCIENTS-FATE_PENDANT.approval": "[red][shake]Hehe, that's Better[/shake][/red]",
 
   "TOUHOUANCIENTS-THE_THIRD_EYE.title": "The Third Eye",
-  "TOUHOUANCIENTS-THE_THIRD_EYE.description": "At the start of each combat, gain [blue]2[/blue] [gold]Weak[/gold], [gold]Scry[/gold] [blue]5[/blue], and add [blue]1[/blue] [gold]Eye of Satori[/gold] to your [gold]Hand[/gold].",
+  "TOUHOUANCIENTS-THE_THIRD_EYE.description": "At the start of each combat, gain [blue]2[/blue] [gold]Weak[/gold], [gold]Scry[/gold] [blue]5[/blue], and add [blue]1[/blue] [gold]Satori's 3rd Eye[/gold] to your [gold]Hand[/gold].",
   "TOUHOUANCIENTS-THE_THIRD_EYE.flavor": "Ordinary people can act freely only because they cannot read each other's hearts.",
 
   "TOUHOUANCIENTS-HELL_ORIN.title": "Hell's Cat Cart",
@@ -271,8 +271,8 @@
   "TOUHOUANCIENTS-HEAVENLY_CLOUD_ROBE.flavor": "A hagoromo gifted by the Dragon Palace, identical to what its messengers wear. For Tenshi, this outfit is simply far too troublesome to put on.",
 
   "TOUHOUANCIENTS-HISOU_SWORD.title": "Hisou Sword",
-  "TOUHOUANCIENTS-HISOU_SWORD.description": "Upon pickup, add [blue]1[/blue] [gold]All Creation's Hisou[/gold] to your [gold]Deck[/gold].",
-  "TOUHOUANCIENTS-HISOU_SWORD.eventDescription": "Add [blue]1[/blue] [gold]All Creation's Hisou[/gold] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-HISOU_SWORD.description": "Upon pickup, add [blue]1[/blue] [gold]Heaven of Scarlet Perception for All Humankind[/gold] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-HISOU_SWORD.eventDescription": "Add [blue]1[/blue] [gold]Heaven of Scarlet Perception for All Humankind[/gold] to your [gold]Deck[/gold].",
   "TOUHOUANCIENTS-HISOU_SWORD.flavor": "A weapon capable of reading an opponent's temperament, one that only a celestial can fully master.",
 
   "TOUHOUANCIENTS-KEYSTONE_FLOATING_CANNON.title": "Heavenly Punishment Pillar",
@@ -331,8 +331,8 @@
   "TOUHOUANCIENTS-RABBITS_FOOT.flavor": "Oh no, my card rewards are pretty lousy! Well... why not sell them to the Rabbit Horn Alliance!",
 
   "TOUHOUANCIENTS-RABBITS_CAGE.title": "Rabbit Cage",
-  "TOUHOUANCIENTS-RABBITS_CAGE.description": "Upon pickup, add [blue]1[/blue] [gold]Lucky White Rabbit[/gold] to your [gold]Deck[/gold].",
-  "TOUHOUANCIENTS-RABBITS_CAGE.eventDescription": "Add [blue]1[/blue] [gold]Lucky White Rabbit[/gold] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-RABBITS_CAGE.description": "Upon pickup, add [blue]1[/blue] [gold]Bare White Rabbit of Good Fortune[/gold] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-RABBITS_CAGE.eventDescription": "Add [blue]1[/blue] [gold]Bare White Rabbit of Good Fortune[/gold] to your [gold]Deck[/gold].",
   "TOUHOUANCIENTS-RABBITS_CAGE.flavor": "Aren't these little ones adorable? Even celestials think so—just be sure to treat them well~ —Tewi Inaba",
 
   "TOUHOUANCIENTS-OOKUNINESHI_PROTRAYAL.title": "Ookuninushi Portrait",
@@ -375,8 +375,8 @@
   "TOUHOUANCIENTS-GHOST_LANTERN.flavor": "Sound a requiem for the traitors!",
 
   "TOUHOUANCIENTS-MAGIC_MALLET.title": "Magic Mallet",
-  "TOUHOUANCIENTS-MAGIC_MALLET.description": "Upon pickup, add [blue]1[/blue] [gold]Mallet's Magic[/gold] to your [gold]Deck[/gold].",
-  "TOUHOUANCIENTS-MAGIC_MALLET.eventDescription": "Add [blue]1[/blue] [gold]Mallet's Magic[/gold] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-MAGIC_MALLET.description": "Upon pickup, add [blue]1[/blue] [gold]Magic Mallet[/gold] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-MAGIC_MALLET.eventDescription": "Add [blue]1[/blue] [gold]Magic Mallet[/gold] to your [gold]Deck[/gold].",
   "TOUHOUANCIENTS-MAGIC_MALLET.flavor": "Far-off dreamland, heaven and earth overturned. Treasure mallet falls, sparks of starlight gush forth.",
 
   "TOUHOUANCIENTS-FOLDING_UMBRELLA.title": "Folding Umbrella",
@@ -412,8 +412,8 @@
   "TOUHOUANCIENTS-MEDICINE_POISON_BOX.flavor": "Eight little nameless dolls found a great chest in the bamboo forest; one tripped its venomous snake hidden trap and then there were seven.",
 
   "TOUHOUANCIENTS-LILY_BELL_DIARY.title": "Lily's Diary",
-  "TOUHOUANCIENTS-LILY_BELL_DIARY.description": "Upon pickup, add [blue]1[/blue] [gold]Lily Bell[/gold] to your [gold]Deck[/gold].",
-  "TOUHOUANCIENTS-LILY_BELL_DIARY.eventDescription": "Add [blue]1[/blue] [gold]Lily Bell[/gold] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-LILY_BELL_DIARY.description": "Upon pickup, add [blue]1[/blue] [gold]Lily of the Valley[/gold] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-LILY_BELL_DIARY.eventDescription": "Add [blue]1[/blue] [gold]Lily of the Valley[/gold] to your [gold]Deck[/gold].",
   "TOUHOUANCIENTS-LILY_BELL_DIARY.flavor": "One little nameless doll closed the book then forgot her name; she slept alone in the lily field and then there were none.",
 
   "TOUHOUANCIENTS-HAPPINESS_ELIXIR.title": "Happiness Elixir",
@@ -480,8 +480,8 @@
   "TOUHOUANCIENTS-SOUL_LATTERN.flavor": "Death is a cool summer night, where one may sleep without a care.",
 
   "TOUHOUANCIENTS-TICKET_TO_NETHERWORLD.title": "Netherworld Ticket",
-  "TOUHOUANCIENTS-TICKET_TO_NETHERWORLD.description": "Upon pickup, add [blue]1[/blue] [gold]All Living Things Must Perish[/gold] to your [gold]Deck[/gold].",
-  "TOUHOUANCIENTS-TICKET_TO_NETHERWORLD.eventDescription": "Add [blue]1[/blue] [gold]All Living Things Must Perish[/gold] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-TICKET_TO_NETHERWORLD.description": "Upon pickup, add [blue]1[/blue] [gold]All Life Must Perish[/gold] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-TICKET_TO_NETHERWORLD.eventDescription": "Add [blue]1[/blue] [gold]All Life Must Perish[/gold] to your [gold]Deck[/gold].",
   "TOUHOUANCIENTS-TICKET_TO_NETHERWORLD.flavor": "",
 
   "TOUHOUANCIENTS-SAIGYOUJI_BRANCH.title": "Saigyouji Withered Branch",
@@ -535,7 +535,7 @@
   "TOUHOUANCIENTS-LOVE_COLOR_FLASHLIGHT.flavor": "If it's not flashy, it's not magic! The most important thing about danmaku is firepower Da☆Ze!",
 
   "TOUHOUANCIENTS-COMET_ACCELERATOR.title": "Comet Accelerator",
-  "TOUHOUANCIENTS-COMET_ACCELERATOR.description": "At the start of each turn, draw [blue]2[/blue] additional cards and add [blue]{DazeNum}[/blue] [gold]Daze[/gold] into your [gold]Discard Pile[/gold].",
+  "TOUHOUANCIENTS-COMET_ACCELERATOR.description": "At the start of each turn, draw [blue]2[/blue] additional cards and add [blue]{DazeNum}[/blue] [gold]Dazed[/gold] into your [gold]Discard Pile[/gold].",
   "TOUHOUANCIENTS-COMET_ACCELERATOR.flavor": "The speed required to escape the Scarlet Devil Mansion while carrying books is 11.2 meters per second.",
 
   "TOUHOUANCIENTS-KOMPEITO_POT.title": "Konpeito Pot",
@@ -617,8 +617,8 @@
   "TOUHOUANCIENTS-BOTTOMLESS_STOMACH.flavor": "Whether physical or spiritual, organic or inorganic — anything and everything goes straight down her gullet.",
 
   "TOUHOUANCIENTS-GLUTTONOUS_FANG.title": "Gluttonous Jaws",
-  "TOUHOUANCIENTS-GLUTTONOUS_FANG.description": "Upon pickup, add [blue]1[/blue] [gold]The Feast[/gold] to your [gold]Deck[/gold].",
-  "TOUHOUANCIENTS-GLUTTONOUS_FANG.eventDescription": "Add [blue]1[/blue] [gold]The Feast[/gold] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-GLUTTONOUS_FANG.description": "Upon pickup, add [blue]1[/blue] [gold]Frenzied Feast[/gold] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-GLUTTONOUS_FANG.eventDescription": "Add [blue]1[/blue] [gold]Frenzied Feast[/gold] to your [gold]Deck[/gold].",
   "TOUHOUANCIENTS-GLUTTONOUS_FANG.flavor": "Refuses nothing — except golden apples.",
 
   "TOUHOUANCIENTS-BLOODLICKING_TONGUE.title": "Bloodlicking Tongue",
@@ -699,7 +699,7 @@
   "TOUHOUANCIENTS-GRILLED_MISO.flavor": "Oh~ real grilled miso... now that's the good stuff~",
 
   "TOUHOUANCIENTS-RELIABLE_TANUKI_DISCIPLE.title": "Reliable Tanuki Disciple",
-  "TOUHOUANCIENTS-RELIABLE_TANUKI_DISCIPLE.description": "At the start of each turn, randomly add [blue]{Cards}[/blue] [gold]Minion Dive[/gold], [gold]Minion Strike[/gold], or [gold]Minion Sacrifice[/gold] to your [gold]Hand[/gold].",
+  "TOUHOUANCIENTS-RELIABLE_TANUKI_DISCIPLE.description": "At the start of each turn, randomly add [blue]{Cards}[/blue] [gold]Minion Dive Bomb[/gold], [gold]Minion Strike[/gold], or [gold]Minion Sacrifice[/gold] to your [gold]Hand[/gold].",
   "TOUHOUANCIENTS-RELIABLE_TANUKI_DISCIPLE.flavor": "Oh my, that universe boy's little underling is quite easy on the eyes too.",
 
   "TOUHOUANCIENTS-CRIMSON_CLOUD_KNUCKLES.title": "Crimson Cloud Knuckles",
