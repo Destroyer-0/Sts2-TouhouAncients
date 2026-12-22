@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bpocfv0i15iny"]
+[gd_scene load_steps=8 format=3 uid="uid://bpocfv0i15iny"]
 
 [ext_resource type="Texture2D" uid="uid://d073e1rtaq6tj" path="res://images/DoremySweet.png" id="1_tqx83"]
 [ext_resource type="Texture2D" uid="uid://bjtywhi78dyfj" path="res://images/DoremySweet2.png" id="2_grvo8"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://brwkafgvbvwxs" path="res://scenes/extra/workshopButton.tscn" id="4_iplqo"]
 [ext_resource type="Texture2D" uid="uid://c3qtgstk0u8mj" path="res://images/workshop/八云红.png" id="5_2tabw"]
 [ext_resource type="Texture2D" uid="uid://df20yvy0wllja" path="res://images/workshop/幻想尖塔.jpg" id="6_2tabw"]
+[ext_resource type="Texture2D" uid="uid://dr5p5yo3gjhk4" path="res://images/workshop/幻想曲.jpg" id="7_reverie"]
 
 [node name="DoremySweetAncient" type="Control"]
 layout_mode = 3
@@ -74,5 +75,29 @@ WorkshopId = "3778988352"
 texture = ExtResource("6_2tabw")
 expand_mode = 1
 
+[node name="ReverieWorkshopButton" parent="." instance=ExtResource("4_iplqo")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 97.0
+offset_bottom = 68.0
+grow_horizontal = 1
+grow_vertical = 1
+texture_normal = ExtResource("7_reverie")
+ignore_texture_size = true
+stretch_mode = 0
+LocKey = "TOUHOUANCIENTS-REVERIE_RECOMMEND"
+WorkshopId = "3854813368"
+
+[node name="TextureRect" parent="ReverieWorkshopButton" index="0"]
+texture = ExtResource("7_reverie")
+expand_mode = 1
+
 [editable path="TextureButton"]
 [editable path="TextureButton2"]
+[editable path="ReverieWorkshopButton"]
