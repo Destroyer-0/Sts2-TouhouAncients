@@ -102,11 +102,14 @@ public class BottledGalaxy : TouhouAncientRelics
         await Cmd.CustomScaledWait(0.1f, 1f);
 
         var availableCards = new List<CardModel>();
+        // 按 Id.Entry 反查会把同名不同升级状态的卡配错，必须用实例映射
+        var sourceMap = new Dictionary<CardModel, SerializableCard>(ReferenceEqualityComparer.Instance);
         foreach (var serializableCard in combatCardsList)
         {
             var cardModel = CardModel.FromSerializable(serializableCard);
             player.Creature.CombatState.AddCard(cardModel,Owner);
             availableCards.Add(cardModel);
+            sourceMap[cardModel] = serializableCard;
         }
 
         // FromChooseACardScreen 没有「候选≤需求量就自动选」的短路，只剩一张时手动跳过
@@ -125,9 +128,7 @@ public class BottledGalaxy : TouhouAncientRelics
         );
 
         if (selected == null) return;
-
-        var match = combatCardsList.FirstOrDefault(s => s.Id?.Entry == selected.Id.Entry);
-        if (match == null) return;
+        if (!sourceMap.TryGetValue(selected, out var match)) return;
 
         await CardPileCmd.Add(selected, PileType.Hand);
         combatCardsList.Remove(match);
