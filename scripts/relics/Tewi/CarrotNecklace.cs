@@ -37,14 +37,19 @@ public class CarrotNecklace : TouhouAncientRelics
         }
     }
 
+    public override Task BeforeRoomEntered(AbstractRoom room)
+    {
+        base.Status = room is MerchantRoom ? RelicStatus.Active : RelicStatus.Normal;
+        return Task.CompletedTask;
+    }
+
     public override decimal ModifyMerchantPrice(Player player, MerchantEntry entry, decimal cost)
     {
         if (player != base.Owner) return cost;
 
-        // 仅翻倍"移除卡牌"服务价格
+        // 仅翻倍"移除卡牌"服务价格；此为纯查询钩子，不能在此调 Flash
         if (entry is MerchantCardRemovalEntry)
         {
-            Flash();
             return cost * 2m;
         }
         return cost;
