@@ -288,6 +288,41 @@
 
 ---
 
+## 增量更新（2026-12-21，创意工坊推荐按钮文案：幻想曲）
+
+挂在哆来咪背景场景（`touhouancients-doremy_sweet_ancient.tscn`）的推荐按钮，创意工坊 ID `3854813368`，三语键位均追加在 `LABEL_KO_RECOMMEND` 之后。
+
+| 字段 | 中文原文 | English | 日本語 |
+|------|---------|---------|--------|
+| `REVERIE_RECOMMEND.title` | 东方尖塔·幻想曲 | `Reverie - Touhou Spire` | `ふぁんたじあ - とうほうせんとう` |
+| `REVERIE_RECOMMEND.description` | 更多的卡牌，更多的遗物，更多的东方\n幻想曲尽可能为每名东方角色都准备了对应卡牌与遗物，还有更多... | `More cards, more relics, more Touhou.\nReverie strives to prepare corresponding cards and relics for every Touhou character, and more...` | もっと多くのカード、もっと多くのレリック、もっと多くの東方。\nふぁんたじあはできる限りすべての東方キャラクターに、それぞれ対応するカードとレリックを用意しています。ほかにもまだまだ... |
+
+### 备注
+
+- 标题的英文 `Reverie - Touhou Spire` 与日文 `ふぁんたじあ - とうほうせんとう` 均为用户指定写法，照搬不改。
+- 「遗物」英文 `relics`、日文「レリック」，与既有推荐文案一致。
+
+---
+
+## 增量更新（2026-12-21，创意工坊推荐按钮文案：Label子）
+
+挂在博丽灵梦背景场景（`touhouancients-hakurei_reimu_ancient.tscn`）的推荐按钮，创意工坊 ID `3849695745`，三语键位均追加在 `FUMO_SPIRE_RECOMMEND` 之后。
+
+| 字段 | 中文原文 | English | 日本語 |
+|------|---------|---------|--------|
+| `LABEL_KO_RECOMMEND.title` | Label子 | `Label-ko` | `ラベル子` |
+| `LABEL_KO_RECOMMEND.description` | 她是 C62 版《蓬莱人形》碟面上的角色，通称 [gold]label子[/gold]。\n除了蓬莱人形和蓬莱少女绘幻想之外，本 mod 还有东方旧作和一些推理小说的 neta，对这部分感兴趣的朋友也请不要错过哦。 | `She is the character featured on the disc artwork of the C62 edition of Dolls in Pseudo Paradise, commonly known as [gold]label-ko[/gold].\nBesides Dolls in Pseudo Paradise and Hourai Shoujo Eigensou, this mod also draws on the PC-98 Touhou games and various mystery novels as references. If any of that interests you, don't miss out!` | 彼女はC62版『蓬莱人形』のディスク面に描かれたキャラクターで、通称[gold]ラベル子[/gold]。\n蓬莱人形と蓬莱少女絵幻想に加え、このModには東方旧作や推理小説のネタも含まれています。そういった部分に興味のある方はぜひお見逃しなく！ |
+
+### 备注
+
+- 《蓬莱人形》英文取东方官方英译 `Dolls in Pseudo Paradise`（Steam 创意工坊原条目即用此名）。
+- 《蓬莱少女绘幻想》无官方英译，沿用创意工坊条目的罗马音写法 `Hourai Shoujo Eigensou`；日文写作「蓬莱少女絵幻想」。
+- 「碟面」英文沿用原条目的 `disc artwork`；「东方旧作」英文取 `PC-98 Touhou games`、日文「東方旧作」。
+- 「neta」英文意译为 `references`，日文保留「ネタ」。
+- 角色通称的 `label子` 在 zhs 用 `[gold]` 标记，英日同位置标记。
+
+---
+
 ## 增量更新（2026-12-14，创意工坊推荐按钮文案：Fumo尖塔）
 
 挂在渡里贝子背景场景（`touhouancients-watari_nina_ancient.tscn`）的推荐按钮，创意工坊 ID `3815677275`，三语键位均追加在 `ONOZUKA_KOMACHI_RECOMMEND` 之后。
