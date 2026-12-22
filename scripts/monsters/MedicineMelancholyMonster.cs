@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using TouhouAncients.Scripts.powers;
+using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.monsters;
 
@@ -121,11 +122,18 @@ public sealed class MedicineMelancholyMonster : TouhouAncientMonsterBase
     /// </summary>
     private async Task GloryThornyPathMove(IReadOnlyList<Creature> targets)
     {
+        SfxCmd.Play(NMedicineThornPathVfx.VineCastSfx);
+        if (NMedicineThornPathVfx.SpawnPath(base.Creature, targets) is { } thornPath)
+            await thornPath.Impacted;
+
         await DamageCmd.Attack(GloryThornyPathDamage)
             .FromMonster(this)
-            .WithAttackerFx(null, AttackSfx)
             .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitVfxNode(NMedicineThornPathVfx.CreateImpactForTarget)
+            .SpawningHitVfxOnEachCreature()
             .Execute(null);
+
+        NMedicineThornPathVfx.PlaySelfThornsAura(base.Creature);
         await PowerCmd.Apply<ThornsPower>(new ThrowingPlayerChoiceContext(), base.Creature, GloryThornyThorns, base.Creature, null);
     }
 
