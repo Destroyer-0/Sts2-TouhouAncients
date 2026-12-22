@@ -18,31 +18,29 @@ using MegaCrit.Sts2.Core.TestSupport;
 namespace TouhouAncients.Scripts.Vfx;
 
 /// <summary>
-/// 梅蒂欣「光荣的荆棘路」攻击特效：地面荆棘蔓延、目标破土棘藤缠绕与自身荆棘环绕。
+/// 梅蒂欣「光荣的荆棘路」攻击特效：破土泥尘与贴地棘藤蔓延、目标破土缠绕与自身荆棘环绕。
 /// </summary>
 public partial class NMedicineThornPathVfx : Node2D
 {
     public const string VineCastSfx = "event:/sfx/enemy/enemy_attacks/vine_shambler/vine_shambler_cast";
 
     private const string VineShamblerVfxPath = "res://scenes/vfx/monsters/vine_shambler_vines/vine_shambler_vines_vfx.tscn";
+    private const string VineDirtTexPath = "res://images/vfx/monsters/vine_shambler/vine_shambler_vine_dirt.png";
     private const string EntangledMainTexPath = "res://images/vfx/ui/card/afflictions/entangled/ui_card_entangled_main.png";
     private const string EntangledMainMatPath = "res://materials/vfx/ui/card/afflictions/entangled/vfx_ui_card_affliction_entangled_main.tres";
     private const string EntangledLeafTexPath = "res://images/vfx/ui/card/afflictions/entangled/ui_card_entangled_leaf.png";
     private const string EntangledLeafMatPath = "res://materials/vfx/ui/card/afflictions/entangled/vfx_ui_card_affliction_entangled_leaves.tres";
-    private const string GroundSpikeTexPath = "res://images/vfx/ground_spike.png";
 
-    private const int PathClusterCount = 5;
+    private const int PathWaveCount = 5;
 
     // 偏毒紫暗红：与棕色藤蔓贴图相乘后呈暗紫红荆棘色
     private static readonly Color VineFrontTint = new(0.62f, 0.26f, 0.92f, 1f);
     private static readonly Color VineBackTint = new(0.42f, 0.16f, 0.65f, 1f);
     private static readonly Color VineDirtTint = new(0.55f, 0.25f, 0.68f, 0.9f);
-    private static readonly Color TaintedWrapTint = new(0.76f, 0.22f, 0.86f, 1f);
+    private static readonly Color PathVineTint = new(0.66f, 0.18f, 0.78f, 0.85f);
+    private static readonly Color PathDirtTint = new(0.46f, 0.24f, 0.52f, 0.88f);
     private static readonly Color SelfAuraTint = new(0.84f, 0.24f, 0.68f, 1f);
     private static readonly Color LeafTint = new(0.70f, 0.95f, 0.78f, 1f);
-    private static readonly Color SpikeFrontTint = new(0.72f, 0.16f, 0.66f, 0.95f);
-    private static readonly Color SpikeAltTint = new(0.86f, 0.22f, 0.56f, 0.95f);
-    private static readonly Color SpikeBackTint = new(0.32f, 0.06f, 0.34f, 0.85f);
 
     private enum Mode
     {
@@ -61,10 +59,10 @@ public partial class NMedicineThornPathVfx : Node2D
     private Vector2 _hitboxSize;
     private bool _shouldShake;
 
-    /// <summary>地面荆棘蔓延到达目标瞬间完成，供伤害结算对齐。</summary>
+    /// <summary>地面棘藤蔓延到达目标瞬间完成，供伤害结算对齐。</summary>
     public Task Impacted => _impacted.Task;
 
-    /// <summary>在战斗特效层创建并挂载地面荆棘蔓延节点。</summary>
+    /// <summary>在战斗特效层创建并挂载地面棘藤蔓延节点。</summary>
     public static NMedicineThornPathVfx? SpawnPath(Creature attacker, IReadOnlyList<Creature> targets)
     {
         if (TestMode.IsOn)
@@ -172,34 +170,43 @@ public partial class NMedicineThornPathVfx : Node2D
 
     private async Task RunPathAsync(CancellationToken ct)
     {
-        Texture2D? spikeTex = LoadTexture(GroundSpikeTexPath);
-        if (spikeTex == null)
+        Texture2D? dirtTex = LoadTexture(VineDirtTexPath);
+        Texture2D? vineTex = LoadTexture(EntangledMainTexPath);
+        ShaderMaterial? vineMat = LoadMaterial(EntangledMainMatPath);
+
+        if (dirtTex == null && vineTex == null)
         {
             _impacted.TrySetResult();
             this.QueueFreeSafely();
             return;
         }
 
-        for (int i = 0; i < PathClusterCount; i++)
+        for (int i = 0; i < PathWaveCount; i++)
         {
             if (ct.IsCancellationRequested || !GodotObject.IsInstanceValid(this))
                 return;
 
-            float progress = Mathf.Lerp(0.16f, 0.92f, i / (float)(PathClusterCount - 1));
-            float sizeScale = Mathf.Lerp(0.52f, 1.05f, progress);
+            float progress = Mathf.Lerp(0.15f, 0.90f, i / (float)(PathWaveCount - 1));
+            float intensity = Mathf.Lerp(0.70f, 1.15f, progress);
 
             foreach (Vector2 targetBase in _targetBases)
             {
                 Vector2 pos = _origin.Lerp(targetBase, progress);
-                bool movingRight = targetBase.X >= _origin.X;
-                SpawnSpikeCluster(spikeTex, pos, movingRight, sizeScale);
+                float dir = targetBase.X >= _origin.X ? 1f : -1f;
+
+                if (vineTex != null)
+                    SpawnGroundVineWisp(vineTex, vineMat, pos, dir, intensity);
+                if (dirtTex != null)
+                    SpawnDirtPuff(dirtTex, pos, dir, count: 4, intensity);
+                if (i % 2 == 1)
+                    SpawnLeafBurst(pos + new Vector2(0f, -14f), count: 2, spreadScale: 0.55f);
             }
 
-            await Cmd.CustomScaledWait(0.03f, 0.052f, cancellationToken: ct);
+            await Cmd.CustomScaledWait(0.032f, 0.055f, cancellationToken: ct);
         }
 
         _impacted.TrySetResult();
-        await Cmd.CustomScaledWait(0.32f, 0.55f, cancellationToken: ct);
+        await Cmd.CustomScaledWait(0.45f, 0.72f, cancellationToken: ct);
         if (GodotObject.IsInstanceValid(this))
             this.QueueFreeSafely();
     }
@@ -211,9 +218,7 @@ public partial class NMedicineThornPathVfx : Node2D
         if (_shouldShake)
             NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
 
-        SpawnEntangledWrap(_creatureCenter, _hitboxSize, TaintedWrapTint, holdSeconds: 0.42f);
-        SpawnLeafBurst(_creatureCenter, count: 7);
-        SpawnImpactSpikes(_creatureBase);
+        SpawnLeafBurst(_creatureCenter, count: 7, spreadScale: 1f);
 
         await Cmd.CustomScaledWait(0.75f, 1.15f, cancellationToken: ct);
         if (GodotObject.IsInstanceValid(this))
@@ -223,69 +228,95 @@ public partial class NMedicineThornPathVfx : Node2D
     private async Task RunSelfAuraAsync(CancellationToken ct)
     {
         SpawnEntangledWrap(_creatureCenter, _hitboxSize * 0.92f, SelfAuraTint, holdSeconds: 0.36f);
+        SpawnLeafBurst(_creatureCenter, count: 4, spreadScale: 0.7f);
 
-        Texture2D? spikeTex = LoadTexture(GroundSpikeTexPath);
-        if (spikeTex != null)
-        {
-            SpawnSpike(spikeTex, _creatureBase + new Vector2(-58f, 6f), movingRight: false, 0.58f, SpikeBackTint, 0.42f);
-            SpawnSpike(spikeTex, _creatureBase + new Vector2(-30f, 10f), movingRight: false, 0.72f, SpikeAltTint, 0.48f);
-            SpawnSpike(spikeTex, _creatureBase + new Vector2(30f, 10f), movingRight: true, 0.72f, SpikeFrontTint, 0.48f);
-            SpawnSpike(spikeTex, _creatureBase + new Vector2(58f, 6f), movingRight: true, 0.58f, SpikeBackTint, 0.42f);
-        }
+        Texture2D? vineTex = LoadTexture(EntangledMainTexPath);
+        if (vineTex != null)
+            SpawnGroundVineWisp(vineTex, LoadMaterial(EntangledMainMatPath), _creatureBase, dir: 0f, intensity: 0.9f);
 
         await Cmd.CustomScaledWait(0.62f, 0.92f, cancellationToken: ct);
         if (GodotObject.IsInstanceValid(this))
             this.QueueFreeSafely();
     }
 
-    private void SpawnSpikeCluster(Texture2D spikeTex, Vector2 basePos, bool movingRight, float scale)
+    private void SpawnGroundVineWisp(Texture2D vineTex, ShaderMaterial? vineMat, Vector2 basePos, float dir, float intensity)
     {
-        float jitterY = Rng.Chaotic.NextFloat(-6f, 8f);
-        float dir = movingRight ? 1f : -1f;
+        // 原图 1024x1024 为竖向双藤，旋转 90° 后 X 控制贴地厚度、Y 控制水平延伸长度
+        float thickness = 0.075f * intensity;
+        float length = 0.21f * intensity;
+        Vector2 startPos = basePos + new Vector2(-dir * 12f, Rng.Chaotic.NextFloat(-6f, 6f));
+        Vector2 endPos = startPos + new Vector2(dir * 32f, Rng.Chaotic.NextFloat(-4f, 4f));
 
-        SpawnSpike(spikeTex, basePos + new Vector2(-dir * 16f, jitterY - 4f), movingRight, scale * 0.82f, SpikeBackTint, 0.46f);
-        SpawnSpike(spikeTex, basePos + new Vector2(0f, jitterY + 4f), movingRight, scale, SpikeFrontTint, 0.50f);
-        SpawnSpike(spikeTex, basePos + new Vector2(dir * 20f, jitterY + 2f), movingRight, scale * 0.68f, SpikeAltTint, 0.44f);
-    }
-
-    private void SpawnImpactSpikes(Vector2 basePos)
-    {
-        Texture2D? spikeTex = LoadTexture(GroundSpikeTexPath);
-        if (spikeTex == null)
-            return;
-
-        SpawnSpike(spikeTex, basePos + new Vector2(-72f, 6f), movingRight: false, 0.85f, SpikeBackTint, 0.56f);
-        SpawnSpike(spikeTex, basePos + new Vector2(-34f, 12f), movingRight: false, 1.05f, SpikeFrontTint, 0.62f);
-        SpawnSpike(spikeTex, basePos + new Vector2(34f, 12f), movingRight: true, 1.05f, SpikeAltTint, 0.62f);
-        SpawnSpike(spikeTex, basePos + new Vector2(72f, 6f), movingRight: true, 0.85f, SpikeBackTint, 0.56f);
-    }
-
-    private void SpawnSpike(Texture2D texture, Vector2 globalPos, bool movingRight, float scale, Color tint, float duration)
-    {
-        Sprite2D spike = new()
+        Sprite2D wisp = new()
         {
-            Texture = texture,
-            Offset = new Vector2(0f, -53f),
-            FlipH = movingRight,
-            Modulate = tint,
-            Skew = Mathf.DegToRad(movingRight ? Rng.Chaotic.NextFloat(10f, 24f) : Rng.Chaotic.NextFloat(-24f, -10f)),
+            Texture = vineTex,
+            Material = vineMat,
+            TextureRepeat = TextureRepeatEnum.Enabled,
+            Rotation = Mathf.Pi * 0.5f + Rng.Chaotic.NextFloat(-0.08f, 0.08f),
+            Scale = new Vector2(thickness * 0.5f, length * 0.65f),
+            Modulate = new Color(PathVineTint.R, PathVineTint.G, PathVineTint.B, 0f),
         };
+        AddChild(wisp);
+        wisp.GlobalPosition = startPos;
 
-        float widthScale = scale * Rng.Chaotic.NextFloat(0.72f, 1.05f);
-        float heightScale = scale * Rng.Chaotic.NextFloat(0.9f, 1.32f);
-        spike.Scale = new Vector2(widthScale * 0.7f, 0.04f);
+        // 位移独立于淡入淡出链，避免把整段步骤时长拉长到位移结束之后
+        Tween moveTween = wisp.CreateTween();
+        moveTween.TweenProperty(wisp, "global_position", endPos, 0.50f)
+            .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
 
-        AddChild(spike);
-        spike.GlobalPosition = globalPos;
-
-        Tween tween = spike.CreateTween();
-        tween.TweenProperty(spike, "scale", new Vector2(widthScale, heightScale), 0.09f)
-            .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Back);
-        tween.TweenInterval(duration * 0.35f);
-        tween.TweenProperty(spike, "scale", new Vector2(widthScale * 0.55f, 0.05f), duration * 0.55f)
+        Tween tween = wisp.CreateTween();
+        tween.TweenProperty(wisp, "scale", new Vector2(thickness, length), 0.14f)
+            .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+        tween.Parallel().TweenProperty(wisp, "modulate:a", PathVineTint.A, 0.12f)
+            .SetEase(Tween.EaseType.Out);
+        tween.TweenInterval(0.08f);
+        tween.TweenProperty(wisp, "modulate:a", 0f, 0.28f)
             .SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
-        tween.Parallel().TweenProperty(spike, "modulate:a", 0f, duration * 0.55f)
-            .SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
+        tween.Parallel().TweenProperty(wisp, "scale", new Vector2(thickness * 0.65f, length * 1.12f), 0.28f)
+            .SetEase(Tween.EaseType.Out);
+    }
+
+    private void SpawnDirtPuff(Texture2D dirtTex, Vector2 basePos, float dir, int count, float intensity)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            float scale = Rng.Chaotic.NextFloat(0.24f, 0.44f) * intensity;
+            float riseTime = Rng.Chaotic.NextFloat(0.14f, 0.22f);
+            float fallTime = Rng.Chaotic.NextFloat(0.18f, 0.28f);
+            float totalTime = riseTime + fallTime;
+
+            Vector2 startPos = basePos + new Vector2(
+                Rng.Chaotic.NextFloat(-24f, 24f),
+                Rng.Chaotic.NextFloat(-4f, 8f));
+            float peakY = startPos.Y - Rng.Chaotic.NextFloat(26f, 64f) * intensity;
+            float endX = startPos.X + dir * Rng.Chaotic.NextFloat(12f, 44f) + Rng.Chaotic.NextFloat(-28f, 28f);
+            float endY = startPos.Y + Rng.Chaotic.NextFloat(4f, 16f);
+
+            Sprite2D clod = new()
+            {
+                Texture = dirtTex,
+                Rotation = Rng.Chaotic.NextFloat(-Mathf.Pi, Mathf.Pi),
+                Scale = Vector2.One * scale,
+                Modulate = new Color(PathDirtTint.R, PathDirtTint.G, PathDirtTint.B, 0f),
+            };
+            AddChild(clod);
+            clod.GlobalPosition = startPos;
+
+            Tween driftTween = clod.CreateTween().SetParallel(true);
+            driftTween.TweenProperty(clod, "global_position:x", endX, totalTime)
+                .SetEase(Tween.EaseType.Out);
+            driftTween.TweenProperty(clod, "rotation", clod.Rotation + Rng.Chaotic.NextFloat(-3.5f, 3.5f), totalTime);
+
+            Tween arcTween = clod.CreateTween();
+            arcTween.TweenProperty(clod, "global_position:y", peakY, riseTime)
+                .SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
+            arcTween.Parallel().TweenProperty(clod, "modulate:a", PathDirtTint.A, 0.05f);
+            arcTween.TweenProperty(clod, "global_position:y", endY, fallTime)
+                .SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
+            arcTween.Parallel().TweenProperty(clod, "modulate:a", 0f, fallTime)
+                .SetEase(Tween.EaseType.In);
+            arcTween.Parallel().TweenProperty(clod, "scale", Vector2.One * (scale * 0.4f), fallTime);
+        }
     }
 
     /// <summary>复用藤蔓蹒跚者的前后双层 Spine 破土藤蔓并在入树前同时染色。</summary>
@@ -354,7 +385,7 @@ public partial class NMedicineThornPathVfx : Node2D
             .SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
     }
 
-    private void SpawnLeafBurst(Vector2 center, int count)
+    private void SpawnLeafBurst(Vector2 center, int count, float spreadScale)
     {
         Texture2D? leafTex = LoadTexture(EntangledLeafTexPath);
         if (leafTex == null)
@@ -365,12 +396,12 @@ public partial class NMedicineThornPathVfx : Node2D
         for (int i = 0; i < count; i++)
         {
             float angle = Rng.Chaotic.NextFloat(0f, Mathf.Tau);
-            Vector2 startOffset = new(
+            Vector2 startOffset = new Vector2(
                 Mathf.Cos(angle) * Rng.Chaotic.NextFloat(22f, 70f),
-                Mathf.Sin(angle) * Rng.Chaotic.NextFloat(18f, 88f));
-            Vector2 drift = new(
+                Mathf.Sin(angle) * Rng.Chaotic.NextFloat(18f, 88f)) * spreadScale;
+            Vector2 drift = new Vector2(
                 Mathf.Cos(angle) * Rng.Chaotic.NextFloat(55f, 130f),
-                Mathf.Sin(angle) * Rng.Chaotic.NextFloat(30f, 85f) + Rng.Chaotic.NextFloat(25f, 70f));
+                Mathf.Sin(angle) * Rng.Chaotic.NextFloat(30f, 85f) + Rng.Chaotic.NextFloat(25f, 70f)) * spreadScale;
 
             float scale = Rng.Chaotic.NextFloat(0.24f, 0.40f);
             float duration = Rng.Chaotic.NextFloat(0.45f, 0.78f);
