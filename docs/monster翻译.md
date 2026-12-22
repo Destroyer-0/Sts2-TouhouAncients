@@ -792,3 +792,21 @@ jpn 与 eng 保持一致（旧工作流下以英文填充，现改为独立日�
 |---|---|---|---|
 | `TOUHOUANCIENTS-UFO_PET_MONSTER.name` | 神秘UFO | `Mysterious UFO` | 謎のUFO |
 
+---
+
+## 增量更新（2026-12-22，渡里贝子战斗 BGM 切换按钮）
+
+> 战斗右侧按钮点击在默认 BGM 与「宇宙冷漠」间切换；两条 HoverTip 文案按当前状态切换，`{bgmName}` 取 `.bgm`，`{bgmNameYuzhoulengmo}` 取新增键。
+
+### encounters.json
+
+| 键名 | 中文（zhs） | English | 日本語 |
+|---|---|---|---|
+| `TOUHOUANCIENTS-WATARI_NINA_ENCOUNTER.bgm_yuzhoulengmo` | 🎵宇！宙！冷！漠！🎵 | `🎵COSMIC INDIFFERENCE🎵` | 🎵宇！宙！冷！漠！🎵 |
+| `TOUHOUANCIENTS-WATARI_NINA_ENCOUNTER.bgm_tip.to_yuzhoulengmo` | 将BGM切换为 [jitter][aqua]{bgmNameYuzhoulengmo}[/aqua][/jitter]！ | `Switch the BGM to [jitter][aqua]{bgmNameYuzhoulengmo}[/aqua][/jitter]!\n(This is a Chinese internet meme song.)` | BGMを[jitter][aqua]{bgmNameYuzhoulengmo}[/aqua][/jitter]に切り替える！\n（中国のネット上で流行したネタ曲。） |
+| `TOUHOUANCIENTS-WATARI_NINA_ENCOUNTER.bgm_tip.to_default` | 将BGM切换为 [gold]{bgmName}[/gold]。 | `Switch the BGM to [gold]{bgmName}[/gold].` | BGMを[gold]{bgmName}[/gold]に切り替える。 |
+
+- `bgm_yuzhoulengmo`：按用户要求，英文用「宇宙冷漠」的大写直译 `COSMIC INDIFFERENCE`；日文因原曲名全为汉字且该 meme 在日文圈亦以汉字呈现，保留 `宇！宙！冷！漠！`。
+- meme 备注只加在 eng / jpn 的 `to_yuzhoulengmo` 条，用 `\n` 换行跟在主句后；zhs 不加（用户明确要求）。
+- 日语「ネタ曲」对应中文「meme 歌曲」；BGM 沿用原版日文写法 `BGM`。
+

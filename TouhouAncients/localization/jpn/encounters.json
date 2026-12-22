@@ -10,6 +10,9 @@
   "TOUHOUANCIENTS-WATARI_NINA_ENCOUNTER.title": "渡里ニナ",
   "TOUHOUANCIENTS-WATARI_NINA_ENCOUNTER.loss": "{character}は[gold]{encounter}[/gold]が鼓吹する陰謀論の中で戦意を失った。",
   "TOUHOUANCIENTS-WATARI_NINA_ENCOUNTER.bgm": "二枚貝の上のハルシネーション",
+  "TOUHOUANCIENTS-WATARI_NINA_ENCOUNTER.bgm_yuzhoulengmo": "🎵宇！宙！冷！漠！🎵",
+  "TOUHOUANCIENTS-WATARI_NINA_ENCOUNTER.bgm_tip.to_yuzhoulengmo": "BGMを[jitter][aqua]{bgmNameYuzhoulengmo}[/aqua][/jitter]に切り替える！\n（中国のネット上で流行したネタ曲。）",
+  "TOUHOUANCIENTS-WATARI_NINA_ENCOUNTER.bgm_tip.to_default": "BGMを[gold]{bgmName}[/gold]に切り替える。",
 
   "TOUHOUANCIENTS-KOTIYA_SANAE_ENCOUNTER.title": "東風谷早苗",
   "TOUHOUANCIENTS-KOTIYA_SANAE_ENCOUNTER.loss": "{character}は[aqua]現人神[/aqua][gold]{encounter}[/gold]を打ち破るほどの奇跡を起こせなかった。",
