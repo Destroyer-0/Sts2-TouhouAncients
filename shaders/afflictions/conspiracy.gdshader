@@ -154,7 +154,9 @@ void fragment() {
 		// 竖直上升数据流线条（稀疏克制，减少对卡面文字的遮挡）
 		float xp = uv.x * stream_columns;
 		float xdelta = fwidth(xp);
-		float cr = hash21(vec2(floor(xp), 7.0));
+		float col = floor(xp);
+		// 第二分量必须随列变化：写死常数会让 p3.x==p3.z 退化，成片列哈希偏低
+		float cr = hash21(vec2(col, col * 0.37 + 7.0));
 		float active = step(0.76, cr);
 		float yphase = uv.y * (3.0 + cr * 6.0) + t * stream_speed * (0.5 + cr) + cr * 13.0;
 		float ydelta = fwidth(yphase);
