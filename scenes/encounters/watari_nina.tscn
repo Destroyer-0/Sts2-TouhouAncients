@@ -1,4 +1,7 @@
-[gd_scene format=3]
+[gd_scene load_steps=3 format=3 uid="uid://cggh35tmb26a8"]
+
+[ext_resource type="Script" uid="uid://g4awgxbxtbq2" path="res://scripts/Ui/NinaBgmToggleButton.cs" id="1_bgmtoggle"]
+[ext_resource type="Texture2D" uid="uid://bh1ijd08e747c" path="res://images/sprite/nina/card1.jpg" id="2_icon"]
 
 [node name="WatariNina" type="Control"]
 layout_mode = 3
@@ -10,3 +13,14 @@ grow_vertical = 2
 
 [node name="nina" type="Marker2D" parent="."]
 position = Vector2(1343, 736)
+
+[node name="BgmToggle" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1824.0
+offset_top = 300.0
+offset_right = 1920.0
+offset_bottom = 396.0
+texture_normal = ExtResource("2_icon")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("1_bgmtoggle")
