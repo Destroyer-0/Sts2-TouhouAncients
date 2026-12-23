@@ -86,6 +86,7 @@ public class AllCreationHisou : TouhouAncientCards
                 SfxCmd.Play("event:/sfx/characters/attack_fire");
                 nGroundFireVfx.Scale = Vector2.One * scale;
                 NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(nGroundFireVfx);
+                ApplyPlumRedColor(nGroundFireVfx);
                 scale += 0.2f;
             }
 
@@ -164,6 +165,33 @@ public class AllCreationHisou : TouhouAncientCards
         //     //     await ApplyOnAllPlayer(x => PowerCmd.Apply<FocusPower>(x, 1m, playerCreature, this));
         //     // }
         // }
+
+        // 地火无梅红枚举，AddChild 触发 _Ready 后直接改 shader 参数
+        static void ApplyPlumRedColor(NGroundFireVfx vfx)
+        {
+            const string firePath = "MainFire/VfxAdditiveStepFire";
+            if (vfx.GetNodeOrNull<Node2D>(firePath) is { } fire)
+            {
+                if (fire.GetNodeOrNull<Sprite2D>("SteppedFireMix") is { Material: ShaderMaterial mixMat } mix)
+                {
+                    var mat = (ShaderMaterial)mixMat.Duplicate();
+                    mix.Material = mat;
+                    mat.SetShaderParameter("OuterColor", new Color("ff2a7f"));
+                    mat.SetShaderParameter("InnerColor", new Color("ff7ab0"));
+                }
+                // 共享资源，先复制再改
+                if (fire.GetNodeOrNull<Sprite2D>("SteppedFireAdd") is { Material: ShaderMaterial addMat } add)
+                {
+                    var mat = (ShaderMaterial)addMat.Duplicate();
+                    add.Material = mat;
+                    mat.SetShaderParameter("OuterColor", new Color("7a0a3a"));
+                }
+            }
+
+            var tint = new Color("ff5c9c");
+            if (vfx.GetNodeOrNull<GpuParticles2D>("Ember") is { } ember) ember.Modulate = tint;
+            if (vfx.GetNodeOrNull<GpuParticles2D>("FlameSprites") is { } flames) flames.Modulate = tint;
+        }
 
         // async Task ApplyOnAllPlayer(Func<Creature, Task> task)
         // {
