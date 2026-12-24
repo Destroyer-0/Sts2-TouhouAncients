@@ -788,7 +788,7 @@
   "TOUHOUANCIENTS-MELTING_WAX_DREAM.flavor": "[thinky_dots]「夢の使者よ……君はきっと、私の夢をたくさん見てきたのだろう……それを持っていったら……もう少しだけ、眠らせてくれ……」[/thinky_dots]",
 
   "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.title": "燎燭の夢",
-  "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.description": "各戦闘開始時、[gold]極光の炎[/gold]を[blue]{Cards}[/blue]枚[gold]手札[/gold]に加える。それらは[gold]廃棄[/gold]を持つ。",
+  "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.description": "各戦闘開始時、[gold]極光の炎[/gold]を[blue]{Cards}[/blue]枚[gold]手札[/gold]に加える。それらは[gold]廃棄[/gold]と[gold]エセリアル[/gold]を持つ。",
   "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.flavor": "「あらら！ テスカタラの夢が欲しいの？ なんて可愛らしい子かしらねえ」",
 
   "TOUHOUANCIENTS-WIND_PRIESTESS_DREAM.title": "風祝の夢",

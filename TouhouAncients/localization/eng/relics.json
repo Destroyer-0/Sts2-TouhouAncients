@@ -788,7 +788,7 @@
   "TOUHOUANCIENTS-MELTING_WAX_DREAM.flavor": "[thinky_dots]\"Dream Manager? You must have seen many of my dreams... Now that you've taken it, let me sleep a little longer...\"[/thinky_dots]",
 
   "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.title": "Blazing Candle Dream",
-  "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.description": "At the start of each combat, put [blue]{Cards}[/blue] [gold]Brightest Flame[/gold] into your [gold]Hand[/gold]. {Cards:plural:It has|They have} [gold]Exhaust[/gold].",
+  "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.description": "At the start of each combat, put [blue]{Cards}[/blue] [gold]Brightest Flame[/gold] into your [gold]Hand[/gold]. {Cards:plural:It has|They have} [gold]Exhaust[/gold] and [gold]Ethereal[/gold].",
   "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.flavor": "\"Oh, dear! You want Tezcatara's dream? You're such a cute little thing.\"",
 
   "TOUHOUANCIENTS-WIND_PRIESTESS_DREAM.title": "Wind Priestess Dream",
