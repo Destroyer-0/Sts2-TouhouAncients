@@ -15,7 +15,7 @@ using MegaCrit.Sts2.Core.Models.RelicPools;
 namespace TouhouAncients.Scripts.relics.DoremySweet;
 
 /// <summary>
-/// 燎焰之梦：在每场战斗开始时，将1张至亮之焰放入你的手牌，其拥有保留、消耗。
+/// 燎焰之梦：在每场战斗开始时，将1张至亮之焰放入你的手牌，其拥有保留、消耗、虚无。
 /// </summary>
 [Pool(typeof(EventRelicPool))]
 public class BlazingFlameDream : TouhouAncientRelics
@@ -24,7 +24,8 @@ public class BlazingFlameDream : TouhouAncientRelics
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         HoverTipFactory.FromCardWithCardHoverTips<BrightestFlame>()
-            .Append(HoverTipFactory.FromKeyword(CardKeyword.Exhaust));
+            .Append(HoverTipFactory.FromKeyword(CardKeyword.Exhaust))
+            .Append(HoverTipFactory.FromKeyword(CardKeyword.Ethereal));
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
@@ -41,6 +42,7 @@ public class BlazingFlameDream : TouhouAncientRelics
         {
             var card = player.Creature.CombatState.CreateCard<BrightestFlame>(player);
             CardCmd.ApplyKeyword(card, CardKeyword.Exhaust);
+            CardCmd.ApplyKeyword(card, CardKeyword.Ethereal);
             cards.Add(card);
         }
 
