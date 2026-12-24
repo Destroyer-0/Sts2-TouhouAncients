@@ -1,6 +1,6 @@
 {
   "OPTION_INK_DYED_CHERRY_BLOSSOMS.name": "Hanami",
-  "OPTION_INK_DYED_CHERRY_BLOSSOMS.description": "Restore the Max HP you lost due to [purple]Ink-Dyed Cherry Blossoms[/purple]. ({MaxHpGain}).",
+  "OPTION_INK_DYED_CHERRY_BLOSSOMS.description": "Restore the Max HP you lost due to [purple]Ink-Dyed Cherry Blossoms[/purple]{MaxHpGain:cond:>0? ({MaxHpGain})|}.",
   "OPTION_INK_DYED_CHERRY_BLOSSOMS.descriptionDisabled": "It is not yet time for the [pink][sine]cherry blossoms to bloom[/sine][/pink].",
 
   "OPTION_WITCHS_CAULDRON.name": "Brew",

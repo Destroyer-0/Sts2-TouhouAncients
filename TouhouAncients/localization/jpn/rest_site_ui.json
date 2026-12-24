@@ -1,6 +1,6 @@
 {
   "OPTION_INK_DYED_CHERRY_BLOSSOMS.name": "花見",
-  "OPTION_INK_DYED_CHERRY_BLOSSOMS.description": "[purple]墨染の桜[/purple]によって失った最大HPを回復する。({MaxHpGain})。",
+  "OPTION_INK_DYED_CHERRY_BLOSSOMS.description": "[purple]墨染の桜[/purple]によって失った最大HPを回復する{MaxHpGain:cond:>0?({MaxHpGain})|}。",
   "OPTION_INK_DYED_CHERRY_BLOSSOMS.descriptionDisabled": "まだ[pink][sine]桜は咲いていない[/sine][/pink]。",
 
   "OPTION_WITCHS_CAULDRON.name": "調合",

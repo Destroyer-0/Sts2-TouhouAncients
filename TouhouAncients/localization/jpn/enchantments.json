@@ -13,7 +13,7 @@
     "TOUHOUANCIENTS-MIRACLE.extraCardText": "奇跡を呼び起こす能力",
     "TOUHOUANCIENTS-MIRACLE.title": "奇跡",
 
-	"TOUHOUANCIENTS-BLOODSHED.description": "HPを{Heal:diff()}回復する。このカードが各戦闘で初めてダメージを与えた時、ブロックされなかったダメージに等しいHPを追加で回復する。",
+	"TOUHOUANCIENTS-BLOODSHED.description": "HPを[blue]{Heal:diff()}[/blue][green]回復[/green]する。このカードが各戦闘で初めてダメージを与えた時、ブロックされなかったダメージに等しいHPを追加で回復する。",
     "TOUHOUANCIENTS-BLOODSHED.title": "流血",
 
     "TOUHOUANCIENTS-RECOLLECTION.description": "このカードが初めて[gold]捨て札[/gold]に入った時、このカードをプレイする。",
