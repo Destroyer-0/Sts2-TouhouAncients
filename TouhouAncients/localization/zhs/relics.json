@@ -789,7 +789,7 @@
   "TOUHOUANCIENTS-MELTING_WAX_DREAM.flavor": "[thinky_dots]“梦的使者？你应该见过很多我的梦……拿走以后就让我再睡一会儿吧……”[/thinky_dots]",
 
   "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.title": "燎烛之梦",
-  "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.description": "在每场战斗开始时，将[blue]{Cards}[/blue]张[gold]至亮之焰[/gold]放入你的[gold]手牌[/gold]，其拥有[gold]消耗[/gold]。",
+  "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.description": "在每场战斗开始时，将[blue]{Cards}[/blue]张[gold]至亮之焰[/gold]放入你的[gold]手牌[/gold]，其拥有[gold]消耗[/gold]、[gold]虚无[/gold]。",
   "TOUHOUANCIENTS-BLAZING_FLAME_DREAM.flavor": "“哦，亲爱的！你想要特兹卡塔拉的梦境？你真是个可爱的小家伙呢。”",
 
   "TOUHOUANCIENTS-WIND_PRIESTESS_DREAM.title": "风祝之梦",

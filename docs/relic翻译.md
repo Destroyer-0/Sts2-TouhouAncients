@@ -2538,7 +2538,7 @@ jpn 与 eng 保持一致（旧工作流下以英文填充，现改为独立日�
 | 字段 | 翻译 |
 |------|------|
 | `.title` | `Blazing Candle Dream` |
-| `.description` | `At the start of each combat, put [blue]{Cards}[/blue] [gold]Brightest Flame[/gold] into your [gold]Hand[/gold]. {Cards:plural:It has|They have} [gold]Exhaust[/gold].` |
+| `.description` | `At the start of each combat, put [blue]{Cards}[/blue] [gold]Brightest Flame[/gold] into your [gold]Hand[/gold]. {Cards:plural:It has|They have} [gold]Exhaust[/gold] and [gold]Ethereal[/gold].` |
 | `.flavor` | `""`（留空） |
 
 #### 邪契之梦 `SINISTER_PACT_DREAM`
@@ -3874,3 +3874,23 @@ zhs 补上 flavor，eng / jpn 随之补译（旧 eng 为空串、旧 jpn `反響
 
 > 「山彦」保留 `yamabiko`，与附魔 `ECHO` 的 `YaHoo!!` / 「YeHaa!!」同梗，不意译成 `mountain echo`。
 > 与「回音话筒 → 回音喇叭」的标题校准同属 `ECHO_MICROPHONE` 的后续修正。
+
+---
+
+## 燎烛之梦 `BLAZING_FLAME_DREAM` 追加虚无（2026-12-24）
+
+至亮之焰由「消耗」改为「消耗、虚无」（`BlazingFlameDream.cs` 追加 `CardKeyword.Ethereal`），zhs 同步后刷新 eng / jpn。
+
+### 中文原文
+```json
+"TOUHOUANCIENTS-BLAZING_FLAME_DREAM.description": "在每场战斗开始时，将[blue]{Cards}[/blue]张[gold]至亮之焰[/gold]放入你的[gold]手牌[/gold]，其拥有[gold]消耗[/gold]、[gold]虚无[/gold]。"
+```
+
+### 翻译（仅刷新字段）
+| 字段 | English | 日本語 |
+|------|---------|--------|
+| `.description` | `At the start of each combat, put [blue]{Cards}[/blue] [gold]Brightest Flame[/gold] into your [gold]Hand[/gold]. {Cards:plural:It has\|They have} [gold]Exhaust[/gold] and [gold]Ethereal[/gold].` | `各戦闘開始時、[gold]極光の炎[/gold]を[blue]{Cards}[/blue]枚[gold]手札[/gold]に加える。それらは[gold]廃棄[/gold]と[gold]エセリアル[/gold]を持つ。` |
+
+### 说明
+- `虚无` → `Ethereal` / 「エセリアル」，沿用本模组 `HEAVY_DICE` 同句式（`with [gold]Exhaust[/gold] and [gold]Ethereal[/gold]` / 「[gold]廃棄[/gold]と[gold]エセリアル[/gold]を持つ」）。
+- `.title` / `.flavor` 未改动。
