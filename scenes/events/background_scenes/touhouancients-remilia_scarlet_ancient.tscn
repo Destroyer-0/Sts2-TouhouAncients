@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://0bmyb6rtng7y"]
+[gd_scene load_steps=6 format=3 uid="uid://0bmyb6rtng7y"]
 
 [ext_resource type="Texture2D" uid="uid://x802u7erd7ix" path="res://images/RemiliaScarlet.png" id="1_sic4p"]
 [ext_resource type="PackedScene" uid="uid://brwkafgvbvwxs" path="res://scenes/extra/workshopButton.tscn" id="2_workshop"]
 [ext_resource type="Texture2D" uid="uid://b45tco0loy5b0" path="res://images/workshop/蕾米.png" id="3_e37e0"]
 [ext_resource type="Texture2D" uid="uid://3bpb8gl0s0qx" path="res://images/workshop/咲夜.png" id="4_3oov7"]
+[ext_resource type="Texture2D" uid="uid://ce1ecefc06fac" path="res://images/workshop/flandre.png" id="5_flandre"]
 
 [node name="RemiliaScarletAncient" type="Control"]
 layout_mode = 3
@@ -49,5 +50,23 @@ WorkshopId = "3747638816"
 [node name="TextureRect" parent="SakuyaWorkshopButton" index="0"]
 texture = ExtResource("4_3oov7")
 
+[node name="FlandreWorkshopButton" parent="." instance=ExtResource("2_workshop")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 128.0
+offset_bottom = 128.0
+texture_normal = ExtResource("5_flandre")
+ignore_texture_size = true
+stretch_mode = 0
+LocKey = "TOUHOUANCIENTS-FLANDRE_SCARLET_RECOMMEND"
+WorkshopId = "3858138047"
+
+[node name="TextureRect" parent="FlandreWorkshopButton" index="0"]
+texture = ExtResource("5_flandre")
+expand_mode = 1
+
 [editable path="RemiliaWorkshopButton"]
 [editable path="SakuyaWorkshopButton"]
+[editable path="FlandreWorkshopButton"]

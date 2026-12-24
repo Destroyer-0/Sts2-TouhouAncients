@@ -43,7 +43,7 @@
 
 	"TOUHOUANCIENTS-BLOOD_POND.description": "エナジーと[gold]スター[/gold]のコストが[blue]0[/blue]になる。[gold]リプレイ[/gold][blue]{Times}[/blue]を得る。\n[red]戦闘終了時、このカードは饕餮尤魔に呑み込まれる。[/red]",
     "TOUHOUANCIENTS-BLOOD_POND.title": "黒い水",
-    "TOUHOUANCIENTS-BLOOD_POND.extraCardText": "憎悪にまみれた有機物",
+    "TOUHOUANCIENTS-BLOOD_POND.extraCardText": "[jitter]憎悪にまみれた有機物[/jitter]",
 
     "TOUHOUANCIENTS-ECHO.description": "このカードをプレイした後、このカードのコピー1枚を[gold]手札[/gold]に加える。このターン、そのコストは[blue]1[/blue]増加する。",
     "TOUHOUANCIENTS-ECHO.extraCardText": "YeHaa!!",
