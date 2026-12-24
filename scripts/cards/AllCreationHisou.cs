@@ -37,6 +37,7 @@ public class AllCreationHisou : TouhouAncientCards
     private const CardRarity rarity = CardRarity.Ancient;
     private const TargetType targetType = TargetType.Self;
     private const bool shouldShowInCardLibrary = true;
+    private const float plumHue = 0.933f; // #FF2A7F 的色相
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
 
@@ -78,6 +79,7 @@ public class AllCreationHisou : TouhouAncientCards
         if (nHyperbeamVfx != null)
         {
             nHyperbeamVfx.GlobalScale = new Vector2(2, 2);
+            ApplyPlumRedToHyperbeam(nHyperbeamVfx);
             NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(nHyperbeamVfx);
             float scale = 2.8f;
             NGroundFireVfx nGroundFireVfx = NGroundFireVfx.Create(playerCreature);
@@ -167,7 +169,7 @@ public class AllCreationHisou : TouhouAncientCards
         // }
 
         // 地火无梅红枚举，AddChild 触发 _Ready 后直接改 shader 参数
-        static void ApplyPlumRedColor(NGroundFireVfx vfx)
+        void ApplyPlumRedColor(NGroundFireVfx vfx)
         {
             const string firePath = "MainFire/VfxAdditiveStepFire";
             if (vfx.GetNodeOrNull<Node2D>(firePath) is { } fire)
@@ -191,6 +193,85 @@ public class AllCreationHisou : TouhouAncientCards
             var tint = new Color("ff5c9c");
             if (vfx.GetNodeOrNull<GpuParticles2D>("Ember") is { } ember) ember.Modulate = tint;
             if (vfx.GetNodeOrNull<GpuParticles2D>("FlameSprites") is { } flames) flames.Modulate = tint;
+        }
+
+        // 光束场景只有蓝系配色：蓝系色相换成梅红，白色核心不动
+        static void ApplyPlumRedToHyperbeam(Node root)
+        {
+            var stack = new Stack<Node>();
+            stack.Push(root);
+            while (stack.Count > 0)
+            {
+                Node node = stack.Pop();
+                foreach (Node child in node.GetChildren()) stack.Push(child);
+
+                if (node is CanvasItem item)
+                {
+                    Color tint = ToPlumRed(item.SelfModulate);
+                    if (tint != item.SelfModulate) item.SelfModulate = tint;
+
+                    if (item.Material is ShaderMaterial mat && TryBuildPlumLut(mat, out GradientTexture1D lut))
+                    {
+                        var matCopy = (ShaderMaterial)mat.Duplicate();
+                        matCopy.SetShaderParameter("lut", lut);
+                        item.Material = matCopy;
+                    }
+                }
+
+                // 共享材质不能原地改，先复制再换 ramp
+                if (node is GpuParticles2D particles && particles.ProcessMaterial is ParticleProcessMaterial procMat)
+                {
+                    GradientTexture1D? ramp = procMat.ColorRamp is GradientTexture1D r ? ToPlumGradient(r) : null;
+                    GradientTexture1D? initRamp = procMat.ColorInitialRamp is GradientTexture1D i ? ToPlumGradient(i) : null;
+                    if (ramp != null || initRamp != null)
+                    {
+                        var procCopy = (ParticleProcessMaterial)procMat.Duplicate();
+                        if (ramp != null) procCopy.ColorRamp = ramp;
+                        if (initRamp != null) procCopy.ColorInitialRamp = initRamp;
+                        particles.ProcessMaterial = procCopy;
+                    }
+                }
+            }
+        }
+
+        static Color ToPlumRed(Color c) =>
+            c.S < 0.05f || c.H is < 0.45f or > 0.78f ? c : Color.FromHsv(plumHue, c.S, c.V, c.A);
+
+        static GradientTexture1D? ToPlumGradient(GradientTexture1D source)
+        {
+            if (source.Gradient is not { } gradient) return null;
+            Color[] colors = gradient.Colors;
+            bool changed = false;
+            for (int i = 0; i < colors.Length; i++)
+            {
+                Color mapped = ToPlumRed(colors[i]);
+                changed |= mapped != colors[i];
+                colors[i] = mapped;
+            }
+            if (!changed) return null;
+            return new GradientTexture1D
+            {
+                Gradient = new Gradient
+                {
+                    Offsets = gradient.Offsets,
+                    Colors = colors,
+                    InterpolationMode = gradient.InterpolationMode,
+                    InterpolationColorSpace = gradient.InterpolationColorSpace,
+                },
+                Width = source.Width,
+                UseHdr = source.UseHdr,
+            };
+        }
+
+        static bool TryBuildPlumLut(ShaderMaterial mat, out GradientTexture1D lut)
+        {
+            lut = null!;
+            if (mat.Shader is not { } shader) return false;
+            if (!shader.GetShaderUniformList().Any(u => u.As<Godot.Collections.Dictionary>()["name"].ToString() == "lut")) return false;
+            if (mat.GetShaderParameter("lut").As<GradientTexture1D>() is not { } src) return false;
+            if (ToPlumGradient(src) is not { } mapped) return false;
+            lut = mapped;
+            return true;
         }
 
         // async Task ApplyOnAllPlayer(Func<Creature, Task> task)
