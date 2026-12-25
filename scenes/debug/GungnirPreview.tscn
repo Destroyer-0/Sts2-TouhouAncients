@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/Vfx/NGungnirPreview.cs" id="1_script"]
+
+[node name="GungnirPreview" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(960, 540)
+enabled = true
+
+[node name="PlayerHolder" type="Node2D" parent="."]
+position = Vector2(540, 740)
+
+[node name="PlayerStandIn" type="ColorRect" parent="PlayerHolder"]
+offset_left = -72.0
+offset_top = -280.0
+offset_right = 72.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.32, 0.56, 0.85, 0.72)
+
+[node name="PlayerLabel" type="Label" parent="PlayerHolder"]
+offset_left = -64.0
+offset_top = -42.0
+offset_right = 64.0
+offset_bottom = -12.0
+theme_override_colors/font_color = Color(0.88, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "玩家占位"
+horizontal_alignment = 1
+
+[node name="EnemyHolder" type="Node2D" parent="."]
+position = Vector2(1380, 610)
+
+[node name="EnemyStandIn" type="ColorRect" parent="EnemyHolder"]
+offset_left = -95.0
+offset_top = -140.0
+offset_right = 95.0
+offset_bottom = 140.0
+mouse_filter = 2
+color = Color(0.75, 0.25, 0.3, 0.82)
+
+[node name="EnemyLabel" type="Label" parent="EnemyHolder"]
+offset_left = -88.0
+offset_top = -16.0
+offset_right = 88.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 0.9, 0.92, 1)
+theme_override_font_sizes/font_size = 20
+text = "目标敌人占位"
+horizontal_alignment = 1
+
+[node name="VfxLayer" type="Node2D" parent="."]
+z_index = 10
+
+[node name="Hint" type="Label" parent="."]
+z_index = 50
+offset_left = 40.0
+offset_top = 24.0
+offset_right = 1500.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(0.95, 0.88, 0.92, 1)
+theme_override_font_sizes/font_size = 26
+text = "神枪「冈格尼尔」纯特效预览（空格 暂停/继续 ｜ R 重播）"
+
+[node name="StatusLabel" type="Label" parent="."]
+z_index = 50
+offset_left = 40.0
+offset_top = 80.0
+offset_right = 1600.0
+offset_bottom = 124.0
+theme_override_colors/font_color = Color(1, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 22
+text = "准备中…"
