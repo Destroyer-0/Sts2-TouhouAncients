@@ -183,7 +183,7 @@ public sealed class KijinSeijaMonster : TouhouAncientMonsterBase
                 .WithHitCount(DreamBowHits)
                 .OnlyPlayAnimOnce()
                 .SpawningHitVfxOnEachCreature()
-                .WithHitFx("vfx/vfx_attack_slash")
+                .WithHitFx("vfx/vfx_attack_blunt")
                 .AfterAttackerAnim(() =>
                 {
                     Control? container = NCombatRoom.Instance?.CombatVfxContainer ?? base.Creature.GetVfxContainer();
