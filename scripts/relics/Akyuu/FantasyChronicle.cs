@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -7,6 +8,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Models.Relics;
@@ -62,11 +64,14 @@ public class FantasyChronicle : TouhouAncientRelics
 
     /// <summary>
     /// 选项过滤阶段一定会带着事件主人调到这里，比 <c>Prep</c> 更可靠地拿到玩家来掷定候选牌。
+    /// 古老牙齿对应的牌取不到时跳过本遗物；无 player 的图鉴/预生成仍显示。
     /// </summary>
     public override bool CanAppear(Player? player)
     {
-        if (!_prepared && IsMutable && player != null) SetupForPlayer(player);
-        return true;
+        if (player == null) return true;
+        if (!_prepared && IsMutable) SetupForPlayer(player);
+        // 未预准备的 canonical 无法安全掷定（会建牌），保留可出
+        return !_prepared || _toothCard != null;
     }
 
     /// <summary>任务牌卡面 + 全部候选牌；选项阶段由 <see cref="SetupForPlayer"/> 备好，缺失时借 Owner 补算。</summary>
@@ -108,8 +113,18 @@ public class FantasyChronicle : TouhouAncientRelics
     {
         AssertMutable();
         _prepared = true;
-        DustyTomeCard = PickDustyTomeCard(player);
-        ToothCard = ResolveToothCard(player);
+        try
+        {
+            DustyTomeCard = PickDustyTomeCard(player);
+            ToothCard = ResolveToothCard(player);
+        }
+        catch (Exception ex)
+        {
+            // 古老牙齿升级表损坏时抛异常会让整个事件选项生成失败；直接清空候选并让 CanAppear 跳过本遗物
+            _dustyTomeCard = null;
+            _toothCard = null;
+            Log.Warn($"[TouhouAncients] 幻想万象录：读取古老牙齿对应牌失败，本次不出现：{(ex.InnerException ?? ex).Message}");
+        }
     }
 
     public override async Task AfterObtained()
@@ -120,8 +135,15 @@ public class FantasyChronicle : TouhouAncientRelics
         Flash();
         FantasyChronicleCard card = player.RunState.CreateCard<FantasyChronicleCard>(player);
         // 选项阶段已掷定；经由其它途径获得时才现场补算
-        card.DustyTomeCard = _dustyTomeCard ?? PickDustyTomeCard(player);
-        card.ToothCard = _toothCard ?? ResolveToothCard(player);
+        try
+        {
+            card.DustyTomeCard = _dustyTomeCard ?? PickDustyTomeCard(player);
+            card.ToothCard = _toothCard ?? ResolveToothCard(player);
+        }
+        catch (Exception ex)
+        {
+            Log.Warn($"[TouhouAncients] 幻想万象录：读取古老牙齿对应牌失败，跳过对应候选：{(ex.InnerException ?? ex).Message}");
+        }
         CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(card, PileType.Deck), 2f);
     }
 
