@@ -12,7 +12,11 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
+using MegaCrit.Sts2.Core.Models.Characters;
+using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
+using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.cards;
 
@@ -47,8 +51,29 @@ public class GungnirSpearCard : TouhouAncientCards
         HoverTipFactory.Static(StaticHoverTip.Block),
     ];
 
+    protected override IEnumerable<string> ExtraRunAssetPaths => NGungnirSpearVfx.AssetPaths;
+
     public GungnirSpearCard() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
     {
+    }
+
+    public override Task BeforeCombatStart()
+    {
+        if (CombatManager.Instance.IsInProgress && !IsCanonical && !IsDupe && !HasBeenRemovedFromState
+            && Pile is { IsCombatPile: true })
+        {
+            NGungnirSpearVfx.EnsureForCard(Owner, this);
+        }
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterCardEnteredCombat(CardModel card)
+    {
+        if (card == this && !IsDupe && !HasBeenRemovedFromState && Pile is { IsCombatPile: true })
+        {
+            NGungnirSpearVfx.EnsureForCard(Owner, this);
+        }
+        return Task.CompletedTask;
     }
 
     public override async Task BeforeHandDraw(Player player, PlayerChoiceContext choiceContext,
@@ -64,8 +89,26 @@ public class GungnirSpearCard : TouhouAncientCards
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
-        await DamageCmd.Attack(base.DynamicVars.CalculatedDamage).FromCard(this,cardPlay).Targeting(cardPlay.Target)
-            .WithHitFx("vfx/vfx_attack_blunt", null, "blunt_attack.mp3")
+        string animName = Owner.Character is Regent ? "sovereignBladeTrigger" : "Cast";
+        float delay = Owner.Character is Regent ? 0.25f : Owner.Character.CastAnimDelay;
+
+        await DamageCmd.Attack(base.DynamicVars.CalculatedDamage)
+            .FromCard(this, cardPlay)
+            .Targeting(cardPlay.Target)
+            .WithAttackerAnim(animName, delay)
+            .WithAttackerFx(null, "event:/sfx/characters/regent/regent_sovereign_blade")
+            .AfterAttackerAnim(async () =>
+            {
+                NGungnirSpearVfx? vfxNode = NGungnirSpearVfx.GetVfxNode(Owner, this)
+                    ?? NGungnirSpearVfx.EnsureForCard(Owner, this);
+                NCreature? targetNode = NCombatRoom.Instance?.GetCreatureNode(cardPlay.Target);
+                if (vfxNode != null && targetNode != null)
+                {
+                    await vfxNode.ThrowAndWaitImpactAsync(targetNode.VfxSpawnPosition);
+                }
+            })
+            .WithHitFx(VfxCmd.bloodyImpactPath, null, "slash_attack.mp3")
+            .WithHitVfxNode(NGungnirImpactShatterVfx.Create)
             .Execute(choiceContext);
     }
 
@@ -77,9 +120,31 @@ public class GungnirSpearCard : TouhouAncientCards
         return new CardLocation(cardLocation.player, PileType.Hand, CardPilePosition.Top);
     }
 
+    protected override void AfterThisWasTransformedIntoInternal(CardModel _)
+    {
+        if (Owner != null)
+        {
+            NGungnirSpearVfx.RemoveForCard(Owner, this);
+        }
+    }
+
     public override async Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
     {
-        if (!CombatManager.Instance.IsInProgress || card != this || card.HasBeenRemovedFromState) return;
+        if (card != this) return;
+
+        if (!IsDupe)
+        {
+            if (CombatManager.Instance.IsInProgress && !HasBeenRemovedFromState && card.Pile is { IsCombatPile: true })
+            {
+                NGungnirSpearVfx.EnsureForCard(Owner, this);
+            }
+            else if (Owner != null)
+            {
+                NGungnirSpearVfx.RemoveForCard(Owner, this);
+            }
+        }
+
+        if (!CombatManager.Instance.IsInProgress || card.HasBeenRemovedFromState) return;
         // 出牌中（Play 堆）不能拉回，否则依赖"牌在出牌堆"的判定（如致死性）会失效
         if (card.Pile != null && card.Pile.Type != PileType.Hand && card.Pile.Type != PileType.Play
             && PileType.Hand.GetPile(Owner).Cards.Count < CardPile.MaxCardsInHand)
