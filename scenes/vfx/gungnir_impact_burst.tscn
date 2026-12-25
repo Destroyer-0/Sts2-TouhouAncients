@@ -1,0 +1,93 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://shaders/bat.png" id="1_bat"]
+[ext_resource type="Shader" path="res://shaders/gungnir_bat_particle.gdshader" id="2_bat_shader"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_dot"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.85, 0.9, 0.65, 1, 0.1, 0.25, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dot"]
+gradient = SubResource("Gradient_dot")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_dissolve"]
+offsets = PackedFloat32Array(0, 0.28, 0.75, 1)
+colors = PackedColorArray(1, 0.92, 0.95, 1, 1, 0.14, 0.32, 0.95, 0.62, 0.02, 0.16, 0.5, 0.25, 0, 0.06, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dissolve"]
+gradient = SubResource("Gradient_dissolve")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dissolve"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(185, 30, 0)
+direction = Vector3(1, 0, 0)
+spread = 180.0
+initial_velocity_min = 90.0
+initial_velocity_max = 420.0
+gravity = Vector3(0, -60, 0)
+damping_min = 240.0
+damping_max = 460.0
+scale_min = 0.35
+scale_max = 1.15
+color_ramp = SubResource("GradientTexture1D_dissolve")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bat"]
+shader = ExtResource("2_bat_shader")
+
+[sub_resource type="Gradient" id="Gradient_bat"]
+offsets = PackedFloat32Array(0, 0.25, 0.72, 1)
+colors = PackedColorArray(1, 0.14, 0.22, 1, 0.72, 0.03, 0.06, 0.96, 0.3, 0.01, 0.04, 0.75, 0.15, 0, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bat"]
+gradient = SubResource("Gradient_bat")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bat"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 28.0
+angle_min = -28.0
+angle_max = 28.0
+direction = Vector3(0, -0.35, 0)
+spread = 180.0
+initial_velocity_min = 160.0
+initial_velocity_max = 420.0
+angular_velocity_min = -45.0
+angular_velocity_max = 45.0
+gravity = Vector3(0, -90, 0)
+damping_min = 220.0
+damping_max = 380.0
+scale_min = 0.16
+scale_max = 0.34
+color_ramp = SubResource("GradientTexture1D_bat")
+
+[node name="GungnirImpactBurst" type="Node2D"]
+
+[node name="DissolveParticles" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_add")
+emitting = false
+amount = 56
+texture = SubResource("GradientTexture2D_dot")
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.92
+process_material = SubResource("ParticleProcessMaterial_dissolve")
+
+[node name="BatParticles" type="GPUParticles2D" parent="."]
+z_index = 1
+material = SubResource("ShaderMaterial_bat")
+emitting = false
+amount = 16
+texture = ExtResource("1_bat")
+lifetime = 0.72
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("ParticleProcessMaterial_bat")
