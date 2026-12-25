@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -9,6 +10,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.RelicPools;
@@ -38,6 +40,7 @@ public class IridescentDream : TouhouAncientRelics
             BindingFlags.NonPublic | BindingFlags.Instance, null, [typeof(Player)], null);
 
     private List<IHoverTip> _extraHoverTips = new();
+    private bool _prepared;
 
     private ModelId? _starterRelic;
     private ModelId? _upgradedRelic;
@@ -103,14 +106,27 @@ public class IridescentDream : TouhouAncientRelics
     {
         if (player?.Creature == null) return false;
 
+        // Prep 已掷定过时直接看结果，避免重复反射读坏掉的升级表
+        if (_prepared && IsMutable)
+            return _starterCard != null && HasUpgradedStarterRelic(player);
+
         return FindStarterCard(player) != null && HasUpgradedStarterRelic(player);
     }
 
-    /// <summary>牌组里「古老牙齿」所指代的初始卡牌；取不到（上游改名）或牌组里没有则返回 <c>null</c>。</summary>
+    /// <summary>牌组里「古老牙齿」所指代的初始卡牌；取不到或读取失败则返回 <c>null</c>。</summary>
     private CardModel? FindStarterCard(Player player)
     {
-        // 方法体不碰实例状态，用 canonical 实例即可，不需要克隆
-        return GetTranscendenceStarterCardMethod?.Invoke(ModelDb.Relic<ArchaicTooth>(), [player]) as CardModel;
+        try
+        {
+            // 方法体不碰实例状态，用 canonical 实例即可，不需要克隆
+            return GetTranscendenceStarterCardMethod?.Invoke(ModelDb.Relic<ArchaicTooth>(), [player]) as CardModel;
+        }
+        catch (Exception ex)
+        {
+            // 部分 Mod 未注册升华牌，读升级表会抛；按无牌处理并跳过本遗物
+            Log.Warn($"[TouhouAncients] 虹光之梦：读取古老牙齿对应牌失败，本次不出现：{(ex.InnerException ?? ex).Message}");
+            return null;
+        }
     }
 
     /// <summary>
@@ -136,6 +152,8 @@ public class IridescentDream : TouhouAncientRelics
     /// <param name="player">正在生成遗物选项的玩家。</param>
     public void SetupForPlayer(Player player)
     {
+        _prepared = true;
+
         // 1) 初始遗物 → 先古版本（复用原版「欧洛巴斯之触」的升级对照表）
         var starterRelic = player.Relics.FirstOrDefault(r => r.Rarity == RelicRarity.Starter);
         if (starterRelic != null)
