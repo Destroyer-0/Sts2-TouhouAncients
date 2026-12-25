@@ -356,7 +356,7 @@ public sealed class ToutetsuYuumaMonster : TouhouAncientMonsterBase
             .FromMonster(this)
             .WithAttackerFx(null, AttackSfx)
             .WithHitCount(_chaosHellCombo)
-            .WithHitFx("vfx/vfx_attack_slash")
+            .WithHitFx("vfx/vfx_bloody_impact")
             .WithHitVfxNode(t =>
             {
                 if (t.GetCreatureNode() is not { } node) return null;
