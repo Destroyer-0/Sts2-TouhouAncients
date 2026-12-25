@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bojpjh56yguek"]
+[gd_scene load_steps=8 format=3 uid="uid://bojpjh56yguek"]
 
 [ext_resource type="Texture2D" uid="uid://48paalpd2v8v" path="res://images/KirisameMarisa.png" id="1_bw5gw"]
 [ext_resource type="Texture2D" uid="uid://cagamjjmt6v5g" path="res://images/Marisa2.png" id="2_uuj7r"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://brwkafgvbvwxs" path="res://scenes/extra/workshopButton.tscn" id="4_workshop"]
 [ext_resource type="Texture2D" uid="uid://cqnf80a0wn0wx" path="res://images/workshop/魔理沙.png" id="5_f73qc"]
 [ext_resource type="Texture2D" uid="uid://bfpay47e5u5nn" path="res://images/workshop/character_icon_Marisa.png" id="6_f73qc"]
+[ext_resource type="Texture2D" uid="uid://ab1f67211fe3f" path="res://images/workshop/nitori.png" id="7_nitori"]
 
 [node name="WatariNinaAncient" type="Control"]
 layout_mode = 3
@@ -73,5 +74,23 @@ WorkshopId = "3747692822"
 [node name="TextureRect" parent="MarisaNoobCannonWorkshopButton" index="0"]
 texture = ExtResource("6_f73qc")
 
+[node name="NitoriWorkshopButton" parent="." instance=ExtResource("4_workshop")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 128.0
+offset_bottom = 125.875
+texture_normal = ExtResource("7_nitori")
+ignore_texture_size = true
+stretch_mode = 0
+LocKey = "TOUHOUANCIENTS-NITORI_RECOMMEND"
+WorkshopId = "3861012137"
+
+[node name="TextureRect" parent="NitoriWorkshopButton" index="0"]
+texture = ExtResource("7_nitori")
+expand_mode = 1
+
 [editable path="MarisaWorkshopButton"]
 [editable path="MarisaNoobCannonWorkshopButton"]
+[editable path="NitoriWorkshopButton"]
