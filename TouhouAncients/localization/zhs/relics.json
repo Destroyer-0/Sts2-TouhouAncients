@@ -1018,5 +1018,94 @@
   "TOUHOUANCIENTS-REPORTER_CAMERA.title": "记者相机",
   "TOUHOUANCIENTS-REPORTER_CAMERA.description": "拾起时，将一张[gold]决定性瞬间[/gold]加入你的[gold]牌组[/gold]。你可以在休息处[gold]登报[/gold]。",
   "TOUHOUANCIENTS-REPORTER_CAMERA.eventDescription": "将一张[gold]决定性瞬间[/gold]加入你的[gold]牌组[/gold]。你可以在休息处[gold]登报[/gold]。",
-  "TOUHOUANCIENTS-REPORTER_CAMERA.flavor": "射命丸文遗物测试。"
+  "TOUHOUANCIENTS-REPORTER_CAMERA.flavor": "射命丸文遗物测试。",
+
+  "TOUHOUANCIENTS-CANVAS_POUCH.title": "帆布荷包",
+  "TOUHOUANCIENTS-CANVAS_POUCH.description": "商店中出售的第[blue]2[/blue]个遗物被替换为[gold]商店专属遗物[/gold]。购买首个[gold]商店专属遗物[/gold]的价格降至[blue]0[/blue]，购买后，其余商品价格恢复正常并使此遗物失效。",
+  "TOUHOUANCIENTS-CANVAS_POUCH.flavor": "既然河童能伸长手臂，那肯定是利用这一招来网罗万物的。",
+
+  "TOUHOUANCIENTS-HIHIIROKANE.title": "绯绯色金",
+  "TOUHOUANCIENTS-HIHIIROKANE.description": "每当你在商店房间外获得遗物时，额外获得[blue]{Gold}[/blue][gold]金币[/gold]。",
+  "TOUHOUANCIENTS-HIHIIROKANE.flavor": "传说中极为稀有的金属，据说与来自宇宙的力量同源。",
+
+  "TOUHOUANCIENTS-COPPER_PARTS.title": "铜制零件",
+  "TOUHOUANCIENTS-COPPER_PARTS.description": "你在商店中每消费[blue]{Gold}[/blue][gold]金币[/gold]，随机[gold]升级[/gold][blue]1[/blue]张牌。",
+  "TOUHOUANCIENTS-COPPER_PARTS.flavor": "氧化的涂蜡切制铜制零件。",
+
+  "TOUHOUANCIENTS-GIANT_WRENCH.title": "巨大扳手",
+  "TOUHOUANCIENTS-GIANT_WRENCH.description": "拾起时，[gold]升级[/gold][blue]{Cards}[/blue]张牌并失去[red]{Damage}[/red]点生命。",
+  "TOUHOUANCIENTS-GIANT_WRENCH.eventDescription": "[gold]升级[/gold][blue]{Cards}[/blue]张牌并失去[red]{Damage}[/red]点生命。",
+  "TOUHOUANCIENTS-GIANT_WRENCH.flavor": "感觉和河童们的身材很不匹配……",
+
+  "TOUHOUANCIENTS-VALLEY_MAP.title": "溪谷地图",
+  "TOUHOUANCIENTS-VALLEY_MAP.description": "拾起时，将第一层的地图替换为河童们精心设计好的旅游路线。",
+  "TOUHOUANCIENTS-VALLEY_MAP.eventDescription": "将第一层的地图替换为河童们精心设计好的旅游路线。",
+  "TOUHOUANCIENTS-VALLEY_MAP.flavor": "绝对安全的溪谷漂流路线！价格童叟无欺！（注：人身保险费用不包括在内）",
+
+  "TOUHOUANCIENTS-MINI_NUCLEAR_WARHEAD.title": "迷你核弹头",
+  "TOUHOUANCIENTS-MINI_NUCLEAR_WARHEAD.description": "在第[blue]{Turn}[/blue]回合结束时，对自身造成[blue]{SelfDamage}[/blue]点伤害，对所有敌人造成[blue]{Damage}[/blue]点伤害并给予[blue]{WeakPower}[/blue]层[gold]虚弱[/gold]。",
+  "TOUHOUANCIENTS-MINI_NUCLEAR_WARHEAD.flavor": "核电，轻而易举啊！",
+
+  "TOUHOUANCIENTS-CUCUMBER_BATTERY.title": "黄瓜电池",
+  "TOUHOUANCIENTS-CUCUMBER_BATTERY.description": "回合结束时，如果你拥有至少{Energy:energyIcons()}，获得[blue]1[/blue]瓶[gold]能量药水[/gold]。",
+  "TOUHOUANCIENTS-CUCUMBER_BATTERY.flavor": "多亏了《河童相传胡瓜遣》，河童们的黄瓜现在产量完全溢出了。",
+  "TOUHOUANCIENTS-CUCUMBER_BATTERY.inspirationTitle": "灵感来源",
+
+  "TOUHOUANCIENTS-HIGH_PRESSURE_WATER_GUN.title": "高压水枪",
+  "TOUHOUANCIENTS-HIGH_PRESSURE_WATER_GUN.description": "你的[gold]打击[/gold]命中敌人时，使其在当回合失去[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。",
+  "TOUHOUANCIENTS-HIGH_PRESSURE_WATER_GUN.flavor": "老子特娘的高压水枪呢？",
+
+  "TOUHOUANCIENTS-MISFORTUNE_SUPPRESSOR.title": "厄运抑制器",
+  "TOUHOUANCIENTS-MISFORTUNE_SUPPRESSOR.description": "每当你抽到[red]诅咒[/red]牌时，抽[blue]{Cards}[/blue]张牌，如果其没有[gold]虚无[/gold]，将其[gold]变化[/gold]为[gold]燃料[/gold]，并使此遗物在本场战斗中失效。",
+  "TOUHOUANCIENTS-MISFORTUNE_SUPPRESSOR.flavor": "众神的伤痕。",
+
+  "TOUHOUANCIENTS-EXTENDABLE_ARM_RELIC.title": "“延展手臂”",
+  "TOUHOUANCIENTS-EXTENDABLE_ARM_RELIC.description": "拾起时，将[blue]1[/blue]张[gold]延展手臂[/gold]加入你的[gold]牌组[/gold]。",
+  "TOUHOUANCIENTS-EXTENDABLE_ARM_RELIC.eventDescription": "将[blue]1[/blue]张[gold]延展手臂[/gold]加入你的[gold]牌组[/gold]。",
+  "TOUHOUANCIENTS-EXTENDABLE_ARM_RELIC.flavor": "抓住你了！",
+
+  "TOUHOUANCIENTS-PHYSICS_EXCALIBUR.title": "物理学圣剑",
+  "TOUHOUANCIENTS-PHYSICS_EXCALIBUR.description": "在[gold]精英[/gold]与[gold]Boss[/gold]战斗开始时，获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]并给予所有敌人[blue]{VulnerablePower}[/blue]层[gold]易伤[/gold]。",
+  "TOUHOUANCIENTS-PHYSICS_EXCALIBUR.flavor": "给我一个支点，我能翘起瀑布巨兽！",
+
+  "TOUHOUANCIENTS-SUPPORT_TORPEDO.title": "支援鱼雷",
+  "TOUHOUANCIENTS-SUPPORT_TORPEDO.description": "你每打出[blue]{Count}[/blue]张牌，下一张攻击牌额外造成[blue]{Bonus}%[/blue]伤害。",
+  "TOUHOUANCIENTS-SUPPORT_TORPEDO.flavor": "“魔理沙，你上次的材料钱还没付呢！”",
+
+  "TOUHOUANCIENTS-OPTICAL_CAMOUFLAGE_SUIT.title": "光学迷彩服",
+  "TOUHOUANCIENTS-OPTICAL_CAMOUFLAGE_SUIT.description": "回合开始时，敌人的攻击意图伤害总和首次超过你的当前生命值时，获得[blue]{IntangiblePower}[/blue]层[gold]无实体[/gold]。",
+  "TOUHOUANCIENTS-OPTICAL_CAMOUFLAGE_SUIT.flavor": "哇—啊！光学迷彩服又出故障啦！",
+
+  "TOUHOUANCIENTS-REPLICA_CORE.title": "仿制核心",
+  "TOUHOUANCIENTS-REPLICA_CORE.description": "拾起时，获得[blue]{Rewards}[/blue]组来自[blue]故障机器人[/blue]的[gold]卡牌奖励[/gold]。在每场战斗开始时，获得[blue]{OrbSlots}[/blue]个[gold]充能球栏位[/gold]。",
+  "TOUHOUANCIENTS-REPLICA_CORE.eventDescription": "获得[blue]{Rewards}[/blue]组来自[blue]故障机器人[/blue]的[gold]卡牌奖励[/gold]。在每场战斗开始时，获得[blue]{OrbSlots}[/blue]个[gold]充能球栏位[/gold]。",
+  "TOUHOUANCIENTS-REPLICA_CORE.flavor": "几乎能以假乱真建筑师的手艺。",
+
+  "TOUHOUANCIENTS-HOLOGRAPHIC_PROJECTOR.title": "全息投影仪",
+  "TOUHOUANCIENTS-HOLOGRAPHIC_PROJECTOR.description": "拾起时，获得[blue]{Slots}[/blue]个仅能储存[blue]数字化[/blue][gold]药水[/gold]的药水栏位与[blue]1[/blue]瓶随机[gold]药水[/gold]。每当你丢弃非[blue]数字化[/blue][gold]药水[/gold]时，获得[blue]2[/blue]份其[blue]数字化[/blue]的复制品。",
+  "TOUHOUANCIENTS-HOLOGRAPHIC_PROJECTOR.eventDescription": "获得[blue]{Slots}[/blue]个仅能储存[blue]数字化[/blue][gold]药水[/gold]的药水栏位与[blue]1[/blue]瓶随机[gold]药水[/gold]。每当你丢弃非[blue]数字化[/blue][gold]药水[/gold]时，获得[blue]2[/blue]份其[blue]数字化[/blue]的复制品。",
+  "TOUHOUANCIENTS-HOLOGRAPHIC_PROJECTOR.flavor": "天狗们也许用得着。",
+
+  "TOUHOUANCIENTS-COLOSSUS_MODEL.title": "巨像模型",
+  "TOUHOUANCIENTS-COLOSSUS_MODEL.description": "你可以[gold]加工[/gold]你的[gold]卡牌奖励[/gold]。\n商店的一个药水栏位将出售[purple]合金[/purple]。\n你可以在[gold]休息处[/gold]与商店进行[gold][b]巨像计划[/b][/gold]。",
+  "TOUHOUANCIENTS-COLOSSUS_MODEL.flavor": "而我们称之为高效。",
+
+  "TOUHOUANCIENTS-PRECISION_ARMOR.title": "合金装甲",
+  "TOUHOUANCIENTS-PRECISION_ARMOR.description": "在每场战斗开始时，获得[blue]{PlatingPower}[/blue]层[gold]覆甲[/gold]。每场战斗你前[blue]{Triggers}[/blue]次从卡牌中获得[gold]格挡[/gold]时，失去[blue]1[/blue]层[gold]覆甲[/gold]。",
+  "TOUHOUANCIENTS-PRECISION_ARMOR.flavor": "不就是一只鹿吗？看我用机甲把它推回去！",
+
+  "TOUHOUANCIENTS-YOUKAI_IN_A_BOX.title": "“箱中妖怪”",
+  "TOUHOUANCIENTS-YOUKAI_IN_A_BOX.description": "拾起时，将[blue]{Cards}[/blue]张[red]疑虑[/red]加入你的[gold]牌组[/gold]，从[blue]{Choices}[/blue]张带有[purple]蛇行[/purple][gold]附魔[/gold]的耗能为[blue]{EnergyCost}[/blue]的卡牌中选择[blue]1[/blue]张加入你的[gold]牌组[/gold]。",
+  "TOUHOUANCIENTS-YOUKAI_IN_A_BOX.eventDescription": "将[blue]{Cards}[/blue]张[red]疑虑[/red]加入你的[gold]牌组[/gold]，从[blue]{Choices}[/blue]张带有[purple]蛇行[/purple][gold]附魔[/gold]的耗能为[blue]{EnergyCost}[/blue]的卡牌中选择[blue]1[/blue]张加入你的[gold]牌组[/gold]。",
+  "TOUHOUANCIENTS-YOUKAI_IN_A_BOX.flavor": "谁把妖精关进里面了？",
+
+  "TOUHOUANCIENTS-THREE_D_PRINTER.title": "3D打印机",
+  "TOUHOUANCIENTS-THREE_D_PRINTER.description": "拾起时，获得[blue]{Rewards}[/blue]组完全一致的[gold]卡牌奖励[/gold]。",
+  "TOUHOUANCIENTS-THREE_D_PRINTER.eventDescription": "获得[blue]{Rewards}[/blue]组完全一致的[gold]卡牌奖励[/gold]。",
+  "TOUHOUANCIENTS-THREE_D_PRINTER.flavor": "恩……或许可以命名成“夜魇打印机”？",
+
+  "TOUHOUANCIENTS-UNKNOWN_BLUEPRINT.title": "未知蓝图",
+  "TOUHOUANCIENTS-UNKNOWN_BLUEPRINT.description": "拾起时，随机获得[blue]2[/blue]件[aqua]河城荷取[/aqua]遗物，将一张[red]机械保修[/red]加入你的[gold]牌组[/gold]。",
+  "TOUHOUANCIENTS-UNKNOWN_BLUEPRINT.eventDescription": "随机获得[blue]2[/blue]件[aqua]河城荷取[/aqua]遗物，将一张[red]机械保修[/red]加入你的[gold]牌组[/gold]。",
+  "TOUHOUANCIENTS-UNKNOWN_BLUEPRINT.flavor": "工程师的骄傲结晶。"
 }

@@ -172,5 +172,23 @@
     "TOUHOUANCIENTS-GENSOKYO_CHRONICLE.description": "从[blue]{Cards}[/blue]张{IfUpgraded:show:[green]升级过的[/green]}[gold]东方先古之民[/gold]卡牌中选择一张加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。\n[purple]愿您有一个安全美好的幻想乡生活。[/purple]",
 
     "TOUHOUANCIENTS-SPIRE_HEROES_LEGEND.title": "高塔英雄传",
-    "TOUHOUANCIENTS-SPIRE_HEROES_LEGEND.description": "从[blue]{Cards}[/blue]张{IfUpgraded:show:[green]升级过的[/green]}源自[gold]先古之树[/gold]的[gold]先古之民[/gold]卡牌中选择一张加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。\n[orange]他们多数有好多谜团，这些谜团总会解开的。[/orange]"
+    "TOUHOUANCIENTS-SPIRE_HEROES_LEGEND.description": "从[blue]{Cards}[/blue]张{IfUpgraded:show:[green]升级过的[/green]}源自[gold]先古之树[/gold]的[gold]先古之民[/gold]卡牌中选择一张加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。\n[orange]他们多数有好多谜团，这些谜团总会解开的。[/orange]",
+
+    "TOUHOUANCIENTS-EXTENDABLE_ARM.title": "延展手臂",
+    "TOUHOUANCIENTS-EXTENDABLE_ARM.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n随机将{Cards:diff()}张[gold]抽牌堆[/gold]的牌加入[gold]手牌[/gold]并[gold]升级[/gold]它们。",
+
+    "TOUHOUANCIENTS-PLANETARY_DEVASTATION.title": "地爆天星",
+    "TOUHOUANCIENTS-PLANETARY_DEVASTATION.description": "在你的下个回合开始时，造成{Damage:diff()}点伤害并给予{VulnerablePower:diff()}层[gold]易伤[/gold]。",
+
+    "TOUHOUANCIENTS-NEUTRON_SWEEP.title": "中子灭杀",
+    "TOUHOUANCIENTS-NEUTRON_SWEEP.description": "在你的下个回合开始时，造成{Damage:diff()}点伤害。",
+
+    "TOUHOUANCIENTS-GLOBAL_PACIFIER.title": "安乐天使",
+    "TOUHOUANCIENTS-GLOBAL_PACIFIER.description": "在你的下{Turns:diff()}个回合开始时，[gold]击晕[/gold]该敌人给予其{Block:diff()}点[gold]格挡[/gold]。",
+
+    "TOUHOUANCIENTS-DIVINE_DELUGE.title": "天洪浩荡",
+    "TOUHOUANCIENTS-DIVINE_DELUGE.description": "在你的下个回合开始时，造成{Damage:diff()}点伤害，抽满你的[gold]手牌[/gold]，获得{Energy:energyIcons()}。",
+
+    "TOUHOUANCIENTS-MECHANICAL_WARRANTY.title": "机械保修",
+    "TOUHOUANCIENTS-MECHANICAL_WARRANTY.description": "在你的回合结束时，如果这张牌在你的[gold]手牌[/gold]中，你失去[blue]{Gold}[/blue][gold]金币[/gold]。\n累计消耗[blue]{GoldThreshold}[/blue][gold]金币[/gold]后，将此牌从你的[gold]牌组[/gold]中移除。{ShowProgress:\n（还需消耗[blue]{GoldSpent}[/blue][gold]金币[/gold]）|}"
 }

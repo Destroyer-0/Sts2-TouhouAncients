@@ -58,5 +58,14 @@
   "TOUHOUANCIENTS-NITORI_RECOMMEND.title": "河城荷取",
   "TOUHOUANCIENTS-NITORI_RECOMMEND.description": "来自妖怪之山的河童工程师，带着引以为傲的[blue][b]河童科技[/b][/blue]来到了尖塔。部署机关、组装工具、叠起[gold]装甲[/gold]！\n来试试[aqua]河城荷取[/aqua]作为可控角色的Mod吧！",
   "TOUHOUANCIENTS-TENSHI_RECOMMEND.title": "比那名居天子",
-  "TOUHOUANCIENTS-TENSHI_RECOMMEND.description": "有顶天的不良天人，娇纵自负而无可匹敌。\n操纵[rainbow]极光[/rainbow]与[orange]要石[/orange]，来试试[blue]比那名居天子[/blue]作为可控角色的Mod吧！"
+  "TOUHOUANCIENTS-TENSHI_RECOMMEND.description": "有顶天的不良天人，娇纵自负而无可匹敌。\n操纵[rainbow]极光[/rainbow]与[orange]要石[/orange]，来试试[blue]比那名居天子[/blue]作为可控角色的Mod吧！",
+  "TOUHOUANCIENTS-COLOSSUS_PROJECT.selectPrompt": "选择一张巨像卡牌加入你的[gold]牌组[/gold]。",
+  "TOUHOUANCIENTS-COLOSSUS_PROCESS.title": "加工",
+  "TOUHOUANCIENTS-COLOSSUS_PROCESS.description": "将卡牌奖励中的卡牌全部加工为[purple]合金[/purple]，依照稀有度分别获得[blue]20[/blue]/[blue]30[/blue]/[blue]50[/blue]/[blue]70[/blue][purple]合金[/purple]。",
+  "TOUHOUANCIENTS-COLOSSUS_ALLOY.title": "合金",
+  "TOUHOUANCIENTS-COLOSSUS_ALLOY.description": "用于巨像计划的资源。可通过在商店购买或加工卡牌获得。",
+  "TOUHOUANCIENTS-MERCHANT_ALLOY.title": "合金",
+  "TOUHOUANCIENTS-MERCHANT_ALLOY.description": "购买后获得[blue]{Alloy}[/blue][purple]合金[/purple]。",
+  "TOUHOUANCIENTS-DIGITAL_POTION.title": "数字化",
+  "TOUHOUANCIENTS-DIGITAL_POTION.description": "通过[gold]全息投影仪[/gold]生成的数字化复制品，优先存入[blue]数字化[/blue]药水栏位。"
 }

@@ -203,5 +203,25 @@
 
   "TOUHOUANCIENTS-MUSOU_MUSOU_IMMUNITY_POWER.title": "无念无想",
   "TOUHOUANCIENTS-MUSOU_MUSOU_IMMUNITY_POWER.description": "免疫[gold]易伤[/gold]、[gold]虚弱[/gold]、[gold]脆弱[/gold]与所有伤害，持续[blue]1[/blue]回合。",
-  "TOUHOUANCIENTS-MUSOU_MUSOU_IMMUNITY_POWER.smartDescription": "免疫[gold]易伤[/gold]、[gold]虚弱[/gold]、[gold]脆弱[/gold]与所有伤害，持续[blue]{Amount}[/blue]回合。"
+  "TOUHOUANCIENTS-MUSOU_MUSOU_IMMUNITY_POWER.smartDescription": "免疫[gold]易伤[/gold]、[gold]虚弱[/gold]、[gold]脆弱[/gold]与所有伤害，持续[blue]{Amount}[/blue]回合。",
+
+  "TOUHOUANCIENTS-WATER_GUN_STRENGTH_DOWN_POWER.title": "高压水枪",
+  "TOUHOUANCIENTS-WATER_GUN_STRENGTH_DOWN_POWER.description": "在本回合内失去[gold]力量[/gold]。",
+  "TOUHOUANCIENTS-WATER_GUN_STRENGTH_DOWN_POWER.smartDescription": "在本回合内失去[blue]{Amount}[/blue]点[gold]力量[/gold]。",
+
+  "TOUHOUANCIENTS-PLANETARY_DEVASTATION_POWER.title": "地爆天星",
+  "TOUHOUANCIENTS-PLANETARY_DEVASTATION_POWER.description": "在你的下个回合开始时，受到[blue]40[/blue]点伤害并获得[blue]99[/blue]层[gold]易伤[/gold]。",
+  "TOUHOUANCIENTS-PLANETARY_DEVASTATION_POWER.smartDescription": "在你的下个回合开始时，受到[blue]{Damage}[/blue]点伤害并获得[blue]{VulnerablePower}[/blue]层[gold]易伤[/gold]。",
+
+  "TOUHOUANCIENTS-NEUTRON_SWEEP_POWER.title": "中子灭杀",
+  "TOUHOUANCIENTS-NEUTRON_SWEEP_POWER.description": "在你的下个回合开始时，受到[blue]40[/blue]点伤害。",
+  "TOUHOUANCIENTS-NEUTRON_SWEEP_POWER.smartDescription": "在你的下个回合开始时，受到[blue]{Damage}[/blue]点伤害。",
+
+  "TOUHOUANCIENTS-GLOBAL_PACIFIER_POWER.title": "安乐天使",
+  "TOUHOUANCIENTS-GLOBAL_PACIFIER_POWER.description": "在接下来的回合开始时，被[gold]击晕[/gold]并获得[blue]100[/blue]点[gold]格挡[/gold]。",
+  "TOUHOUANCIENTS-GLOBAL_PACIFIER_POWER.smartDescription": "在你的下[blue]{Amount}[/blue]个回合开始时，被[gold]击晕[/gold]并获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+
+  "TOUHOUANCIENTS-DIVINE_DELUGE_POWER.title": "天洪浩荡",
+  "TOUHOUANCIENTS-DIVINE_DELUGE_POWER.description": "在你的下个回合开始时，受到[blue]25[/blue]点伤害，施放者抽满[gold]手牌[/gold]并获得[blue]2[/blue]能量。",
+  "TOUHOUANCIENTS-DIVINE_DELUGE_POWER.smartDescription": "在你的下个回合开始时，受到[blue]{Damage}[/blue]点伤害，施放者抽满[gold]手牌[/gold]并获得{Energy:energyIcons()}。"
 }

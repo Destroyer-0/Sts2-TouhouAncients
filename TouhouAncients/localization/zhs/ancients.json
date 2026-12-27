@@ -981,5 +981,16 @@
   "TOUHOUANCIENTS-IDLE_KOISHI_ANCIENT.pages.INITIAL.description": "这个角色还在制作中！",
   "TOUHOUANCIENTS-IDLE_KOISHI_ANCIENT.pages.INITIAL.options.SUPPORT.title": "为蔷薇偶像应援！",
   "TOUHOUANCIENTS-IDLE_KOISHI_ANCIENT.pages.INITIAL.options.SUPPORT.description": "拾起[gold]应援棒[/gold]，在每一场战斗中为[green]地底蔷薇[/green]的演出应援。",
-  "TOUHOUANCIENTS-IDLE_KOISHI_ANCIENT.pages.IDOL_CHOICE.description": ""
+  "TOUHOUANCIENTS-IDLE_KOISHI_ANCIENT.pages.IDOL_CHOICE.description": "",
+
+  "TOUHOUANCIENTS-KAWASHIRO_NITORI_ANCIENT.title": "河城 荷取",
+  "TOUHOUANCIENTS-KAWASHIRO_NITORI_ANCIENT.epithet": "暗港的便利屋",
+  "TOUHOUANCIENTS-KAWASHIRO_NITORI_ANCIENT.blitz.title": "极速·溪谷漂流",
+  "TOUHOUANCIENTS-KAWASHIRO_NITORI_ANCIENT.pages.INITIAL.options.MEET_NEOW.title": "转接服务",
+  "TOUHOUANCIENTS-KAWASHIRO_NITORI_ANCIENT.pages.INITIAL.options.MEET_NEOW.description": "申请切换到涅奥服务",
+  "TOUHOUANCIENTS-KAWASHIRO_NITORI_ANCIENT.talk.MEET_NEOW.ancient": "……",
+  "TOUHOUANCIENTS-KAWASHIRO_NITORI_ANCIENT.talk.MEET_NEOW.next": "继续",
+  "TOUHOUANCIENTS-KAWASHIRO_NITORI_ANCIENT.talk.MEET_NEOW.silent": "……",
+  "TOUHOUANCIENTS-KAWASHIRO_NITORI_ANCIENT.talk.firstVisitEver.0-0.ancient": "盟友！这一次的登塔之旅你一定会用得上这些工具的哦！",
+  "TOUHOUANCIENTS-KAWASHIRO_NITORI_ANCIENT.talk.ANY.0-0r.ancient": "盟友！这一次的登塔之旅你一定会用得上这些工具的哦！"
 }
