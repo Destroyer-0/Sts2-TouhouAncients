@@ -154,10 +154,10 @@ Ooh! Just as the rumors said... |
 ### 对话翻译
 | 对话键 | 中文 | English |
 |--------|------|---------|
-| `talk.firstVisitEver.0-0.ancient` | 欢迎来到红魔馆~我是这里的家主，蕾米莉亚·斯卡雷特。还请允许我的女仆向您介绍馆内的宏伟珍藏吧。 | Welcome to the Scarlet Devil Mansion~ I am the mistress of this estate, Remilia Scarlet. Allow my maid to introduce you to the magnificent treasures within. |
+| `talk.firstVisitEver.0-0.ancient` | 红魔馆来了位新客人呢~我是这里的家主，蕾米莉亚·斯卡雷特。还请允许我的女仆向你介绍馆内的宏伟珍藏吧。 | A new guest has arrived at the Scarlet Devil Mansion~ I am the mistress of this house, Remilia Scarlet. Please allow my maid to introduce you to the magnificent treasures within. |
 | `talk.ANY.0-0r.ancient` | 呵呵，你我的命运又于此相汇了。 | Heheh, our fates converge once again. |
 | `talk.ANY.1-0r.ancient` | 吸血鬼的力量，可是能够轻易扭转命运的噢。 | The power of a vampire can easily twist fate, you know. |
-| `talk.ANY.2-0r.ancient` | 又有客人来参加我的茶会了。咲夜，记得多准备一份呐。 | Another guest for my tea party. Sakuya, remember to prepare an extra serving. |
+| `talk.ANY.2-0r.ancient` | 之前的客人又来参加我的茶会了。咲夜，记得多准备一份呐。 | The previous guest has come to my tea party again. Sakuya, remember to prepare an extra serving. |
 | `talk.ANY.3-0r.ancient` | 又回来了么？......或许这一次，你的命运会有所不同呢。 | Back again? ...Perhaps this time, your fate will be different. |
 | `talk.ANY.4-0r.ancient` | 这里的怪物实在是无趣至极，你能给我带来点更有意思的话题吗？ | The monsters here are dreadfully dull. Can you bring me something more interesting to talk about? |
 | `talk.SILENT.0-0.ancient` | 馆里居然出现了一位刺客？美铃那家伙看来又在偷懒呢。 | An assassin has appeared in the mansion? Looks like Meiling is slacking off again. |
@@ -1710,3 +1710,20 @@ zhs 侧新增 2 条键，eng / jpn 同步补齐，插入位置在 `talk.ANY.4-0r
 - 「海市蜃楼」写作「蜃気楼」，读法「ミラージュ」按约定用 `[b][/b]` 包住。
 - `6-0r` 句式为《魔法の塔》内老人提示的改编（攻击力→格挡、石头人→盛碗虫），非原句复刻。
 - 原版术语沿用：进阶 `Ascension` / 「アセンション」；巢穴（Act）`Hive` / 「魔窟」；盛碗虫 `Bowlbug` / 「ボウルバグ」；格挡 `Block` / 「ブロック」。
+
+---
+
+## 重译（2026-12-27，蕾米莉亚 2 条）
+
+**键名**: `TOUHOUANCIENTS-REMILIA_SCARLET_ANCIENT`
+
+zhs 中文先行改动，eng / jpn 按新中文重译（同时回填上方原表）。
+
+| 对话键 | 中文 | English | 日本語 |
+|--------|------|---------|--------|
+| `talk.firstVisitEver.0-0.ancient` | 红魔馆来了位新客人呢~我是这里的家主，蕾米莉亚·斯卡雷特。还请允许我的女仆向你介绍馆内的宏伟珍藏吧。 | A new guest has arrived at the Scarlet Devil Mansion~ I am the mistress of this house, Remilia Scarlet. Please allow my maid to introduce you to the magnificent treasures within. | 紅魔館に新しいお客様が来たわね～ 私はここの当主、レミリア・スカーレットよ。館内の壮大なコレクションを、私のメイドに案内させてあげるわ。 |
+| `talk.ANY.2-0r.ancient` | 之前的客人又来参加我的茶会了。咲夜，记得多准备一份呐。 | The previous guest has come to my tea party again. Sakuya, remember to prepare an extra serving. | 前に来たお客様がまた私のお茶会に来たわね。咲夜、一人分多く用意してちょうだい。 |
+
+- 专有名词沿用：红魔馆 `Scarlet Devil Mansion` / 「紅魔館」；茶会 `tea party` / 「お茶会」；咲夜 `Sakuya` / 「咲夜」。
+- 「呢~」→ `~` / 「わね～」；「呐」→ 「ちょうだい」，英语延续原译 `prepare an extra serving`。
+- 日译自称/口吻沿用蕾米既有台词：「私」＋「～わね」「～てあげるわ」「～ちょうだい」。
