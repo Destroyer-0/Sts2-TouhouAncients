@@ -131,6 +131,7 @@ public class TouhouAncientsConfig : SimpleModConfig
         if (BanHiedaNoAkyuu) mask |= 1UL << 25;
         // 蔷薇偶像暂时下线：固定置位。恢复时改回 if (BanIdleKoishi)
         mask |= 1UL << 26;
+        if (BanKawashiroNitori) mask |= 1UL << 27;
         return mask;
     }
 
@@ -169,6 +170,7 @@ public class TouhouAncientsConfig : SimpleModConfig
             nameof(DoremySweetAncient) => 24, // 哆来咪·苏伊特，仅第一幕出现，与涅奥同池抽取
             nameof(HiedaNoAkyuuAncient) => 25, // 稗田阿求，仅第一幕出现，与涅奥、哆来咪同池抽取
             nameof(IdleKoishiAncient) => 26, // 蔷薇偶像，仅第二幕出现
+            nameof(KawashiroNitoriAncient) => 27, // 河城荷取，仅第一幕出现
             _ => -1
         };
     }
@@ -212,6 +214,7 @@ public class TouhouAncientsConfig : SimpleModConfig
             nameof(FutatsuiwaMamizouAncient) => BanMamizou,
             nameof(DoremySweetAncient) => BanDoremySweet,
             nameof(HiedaNoAkyuuAncient) => BanHiedaNoAkyuu,
+            nameof(KawashiroNitoriAncient) => BanKawashiroNitori,
             nameof(IdleKoishiAncient) => true, // 蔷薇偶像暂时下线，恢复时改回 BanIdleKoishi
             _ => false
         };
@@ -333,6 +336,11 @@ public class TouhouAncientsConfig : SimpleModConfig
     /// 禁用稗田阿求（仅第一幕出现）
     /// </summary>
     public static bool BanHiedaNoAkyuu { get; set; } = false;
+
+    /// <summary>
+    /// 禁用河城荷取（仅第一幕出现）
+    /// </summary>
+    public static bool BanKawashiroNitori { get; set; } = false;
 
     /// <summary>
     /// 配置该列表中先古之民不出现
@@ -465,7 +473,7 @@ public class TouhouAncientsConfig : SimpleModConfig
     {
         if (GodotObject.IsInstanceValid(row))
         {
-            row.Visible = BanNeow && BanDoremySweet && BanHiedaNoAkyuu;
+            row.Visible = BanNeow && BanDoremySweet && BanHiedaNoAkyuu && BanKawashiroNitori;
         }
     }
 }
