@@ -1,8 +1,9 @@
-[gd_scene load_steps=50 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/Vfx/NGungnirSpearVfx.cs" id="1_script"]
-[ext_resource type="Texture2D" path="res://images/vfx/gungnir/gungnir_form_sheet.png" id="2_sheet"]
-[ext_resource type="Shader" path="res://shaders/gungnir_spear_aura.gdshader" id="3_aura"]
+[ext_resource type="Shader" path="res://shaders/gungnir_condense.gdshader" id="2_condense"]
+[ext_resource type="Texture2D" path="res://images/vfx/gungnir/冈格尼尔（无特效版）.png" id="4_spear"]
+[ext_resource type="Shader" path="res://shaders/gungnir_spear_flow.gdshader" id="5_flow"]
 
 [sub_resource type="Curve2D" id="Curve2D_orbit"]
 _data = {
@@ -10,265 +11,11 @@ _data = {
 }
 point_count = 5
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_spear_aura"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spear_flow"]
 resource_local_to_scene = true
-shader = ExtResource("3_aura")
-shader_parameter/flow_strength = 0.25
-shader_parameter/grid_size = Vector2(6, 6)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f00"]
-atlas = ExtResource("2_sheet")
-region = Rect2(0, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f01"]
-atlas = ExtResource("2_sheet")
-region = Rect2(256, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f02"]
-atlas = ExtResource("2_sheet")
-region = Rect2(512, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f03"]
-atlas = ExtResource("2_sheet")
-region = Rect2(768, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f04"]
-atlas = ExtResource("2_sheet")
-region = Rect2(1024, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f05"]
-atlas = ExtResource("2_sheet")
-region = Rect2(1280, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f06"]
-atlas = ExtResource("2_sheet")
-region = Rect2(0, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f07"]
-atlas = ExtResource("2_sheet")
-region = Rect2(256, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f08"]
-atlas = ExtResource("2_sheet")
-region = Rect2(512, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f09"]
-atlas = ExtResource("2_sheet")
-region = Rect2(768, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f10"]
-atlas = ExtResource("2_sheet")
-region = Rect2(1024, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f11"]
-atlas = ExtResource("2_sheet")
-region = Rect2(1280, 256, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f12"]
-atlas = ExtResource("2_sheet")
-region = Rect2(0, 512, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f13"]
-atlas = ExtResource("2_sheet")
-region = Rect2(256, 512, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f14"]
-atlas = ExtResource("2_sheet")
-region = Rect2(512, 512, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f15"]
-atlas = ExtResource("2_sheet")
-region = Rect2(768, 512, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f16"]
-atlas = ExtResource("2_sheet")
-region = Rect2(1024, 512, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f17"]
-atlas = ExtResource("2_sheet")
-region = Rect2(1280, 512, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f18"]
-atlas = ExtResource("2_sheet")
-region = Rect2(0, 768, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f19"]
-atlas = ExtResource("2_sheet")
-region = Rect2(256, 768, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f20"]
-atlas = ExtResource("2_sheet")
-region = Rect2(512, 768, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f21"]
-atlas = ExtResource("2_sheet")
-region = Rect2(768, 768, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f22"]
-atlas = ExtResource("2_sheet")
-region = Rect2(1024, 768, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f23"]
-atlas = ExtResource("2_sheet")
-region = Rect2(1280, 768, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f24"]
-atlas = ExtResource("2_sheet")
-region = Rect2(0, 1024, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f25"]
-atlas = ExtResource("2_sheet")
-region = Rect2(256, 1024, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f26"]
-atlas = ExtResource("2_sheet")
-region = Rect2(512, 1024, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f27"]
-atlas = ExtResource("2_sheet")
-region = Rect2(768, 1024, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f28"]
-atlas = ExtResource("2_sheet")
-region = Rect2(1024, 1024, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f29"]
-atlas = ExtResource("2_sheet")
-region = Rect2(1280, 1024, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f30"]
-atlas = ExtResource("2_sheet")
-region = Rect2(0, 1280, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f31"]
-atlas = ExtResource("2_sheet")
-region = Rect2(256, 1280, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f32"]
-atlas = ExtResource("2_sheet")
-region = Rect2(512, 1280, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f33"]
-atlas = ExtResource("2_sheet")
-region = Rect2(768, 1280, 256, 256)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_spear"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f00")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f01")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f02")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f03")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f04")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f05")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f06")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f07")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f08")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f09")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f10")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f11")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f12")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f13")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f14")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f15")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f16")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f17")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f18")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f19")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f20")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f21")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f22")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f23")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f24")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f25")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f26")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f27")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f28")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f29")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f30")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f31")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f32")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f33")
-}],
-"loop": false,
-"name": &"condense",
-"speed": 72.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f33")
-}],
-"loop": false,
-"name": &"idle",
-"speed": 1.0
-}]
+shader = ExtResource("5_flow")
+shader_parameter/formation = 1.0
+shader_parameter/launch = 0.0
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
 blend_mode = 1
@@ -285,23 +32,8 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[sub_resource type="Gradient" id="Gradient_condense"]
-offsets = PackedFloat32Array(0, 0.45, 1)
-colors = PackedColorArray(1, 0.18, 0.36, 0, 1, 0.24, 0.42, 0.9, 1, 0.92, 0.96, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_condense"]
-gradient = SubResource("Gradient_condense")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_condense"]
-particle_flag_disable_z = true
-emission_shape = 1
-emission_sphere_radius = 160.0
-gravity = Vector3(0, 0, 0)
-radial_accel_min = -720.0
-radial_accel_max = -380.0
-scale_min = 0.24
-scale_max = 0.68
-color_ramp = SubResource("GradientTexture1D_condense")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_condense"]
+shader = ExtResource("2_condense")
 
 [sub_resource type="Gradient" id="Gradient_ambient"]
 offsets = PackedFloat32Array(0, 0.35, 1)
@@ -335,23 +67,26 @@ curve = SubResource("Curve2D_orbit")
 
 [node name="BobRoot" type="Node2D" parent="SpearRoot"]
 
-[node name="SpearSprite" type="AnimatedSprite2D" parent="SpearRoot/BobRoot"]
-material = SubResource("ShaderMaterial_spear_aura")
-scale = Vector2(2.3, 2.3)
-sprite_frames = SubResource("SpriteFrames_spear")
-animation = &"idle"
-offset = Vector2(21, 0)
+[node name="SpearSprite" type="Sprite2D" parent="SpearRoot/BobRoot"]
+material = SubResource("ShaderMaterial_spear_flow")
+texture_filter = 4
+position = Vector2(0, -5)
+rotation = 0.7853982
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("4_spear")
 
 [node name="CondenseParticles" type="GPUParticles2D" parent="SpearRoot/BobRoot"]
 material = SubResource("CanvasItemMaterial_add")
 emitting = false
-amount = 22
+amount = 928
 texture = SubResource("GradientTexture2D_dot")
-lifetime = 0.55
+lifetime = 0.4722222
 one_shot = true
-explosiveness = 0.55
+explosiveness = 1.0
+fixed_fps = 0
+visibility_rect = Rect2(-320, -200, 640, 400)
 local_coords = true
-process_material = SubResource("ParticleProcessMaterial_condense")
+process_material = SubResource("ShaderMaterial_condense")
 
 [node name="AmbientParticles" type="GPUParticles2D" parent="SpearRoot/BobRoot"]
 material = SubResource("CanvasItemMaterial_add")

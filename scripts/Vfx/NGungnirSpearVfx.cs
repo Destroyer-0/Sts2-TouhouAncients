@@ -67,21 +67,21 @@ public partial class NGungnirSpearVfx : Node2D
     private Path2D _orbitPath = null!;
     private Node2D _spearRoot = null!;
     private Node2D _bobRoot = null!;
-    private AnimatedSprite2D _spearSprite = null!;
-    private ShaderMaterial? _spearAuraMat;
+    private Sprite2D _spearSprite = null!;
+    private ShaderMaterial _spearMaterial = null!;
     private GpuParticles2D _condenseParticles = null!;
     private GpuParticles2D _ambientParticles = null!;
     private Control _hitbox = null!;
     private NSelectionReticle? _selectionReticle;
     private NHoverTipSet? _hoverTip;
 
-    private float _baseSpearScale = 1.15f;
+    private Vector2 _spearScale;
+    private float _formation;
     private Vector2 _targetOrbitPosition;
     private bool _positionedOnOrbit;
     private bool _isBehindCharacter;
     private bool _isFocused;
     private bool _isAttacking;
-    private bool _isCondensing;
     private float _bobTime;
     private int _attackSerial;
 
@@ -165,14 +165,13 @@ public partial class NGungnirSpearVfx : Node2D
         _orbitPath = GetNode<Path2D>("%Path");
         _spearRoot = GetNode<Node2D>("SpearRoot");
         _bobRoot = GetNode<Node2D>("SpearRoot/BobRoot");
-        _spearSprite = GetNode<AnimatedSprite2D>("SpearRoot/BobRoot/SpearSprite");
+        _spearSprite = GetNode<Sprite2D>("SpearRoot/BobRoot/SpearSprite");
         _condenseParticles = GetNode<GpuParticles2D>("SpearRoot/BobRoot/CondenseParticles");
         _ambientParticles = GetNode<GpuParticles2D>("SpearRoot/BobRoot/AmbientParticles");
         _hitbox = GetNode<Control>("SpearRoot/Hitbox");
 
-        _baseSpearScale = _spearSprite.Scale.X;
-        _spearAuraMat = _spearSprite.Material as ShaderMaterial;
-        _spearSprite.AnimationFinished += OnSpriteAnimationFinished;
+        _spearScale = _spearSprite.Scale;
+        _spearMaterial = (ShaderMaterial)_spearSprite.Material;
         _hitbox.MouseEntered += OnFocused;
         _hitbox.MouseExited += OnUnfocused;
         _hitbox.FocusEntered += OnFocused;
@@ -303,15 +302,14 @@ public partial class NGungnirSpearVfx : Node2D
         _bobRoot.Position = new Vector2(0f, Mathf.Sin(_bobTime * 2.6f) * 5f);
         _bobRoot.Rotation = Mathf.Sin(_bobTime * 1.9f) * 0.03f;
 
-        if (!_isCondensing)
+        if (_formation < 1f)
         {
-            float pulse = _baseSpearScale * (1f + Mathf.Sin(_bobTime * 3.2f) * 0.025f);
-            _spearSprite.Scale = new Vector2(pulse, pulse);
+            _formation = Mathf.Min(1f, _formation + (float)(delta / _condenseParticles.Lifetime));
+            _spearMaterial.SetShaderParameter("formation", _formation);
+            if (_formation >= 1f)
+                _ambientParticles.Emitting = true;
         }
-        else
-        {
-            _spearSprite.Scale = new Vector2(_baseSpearScale, _baseSpearScale);
-        }
+        _spearSprite.Scale = _spearScale * (1f + Mathf.Sin(_bobTime * 3.2f) * 0.025f * _formation);
     }
 
     /// <summary>蓄力并掷向目标，在命中瞬间返回供伤害结算同步；后台继续粒子分解并在轨道重凝聚。</summary>
@@ -332,14 +330,13 @@ public partial class NGungnirSpearVfx : Node2D
         _pendingImpactTcs = impactTcs;
 
         _isAttacking = true;
-        _isCondensing = false;
+        _condenseParticles.Visible = false;
         _ambientParticles.Emitting = false;
         _bobRoot.Position = Vector2.Zero;
         _bobRoot.Rotation = 0f;
         _spearSprite.Visible = true;
-        _spearSprite.Scale = new Vector2(_baseSpearScale, _baseSpearScale);
-        _spearSprite.Play("idle");
-        _spearAuraMat?.SetShaderParameter("flow_strength", 0.35f);
+        _spearSprite.Scale = _spearScale;
+        _spearMaterial.SetShaderParameter("formation", 1f);
         UpdateHoverTip();
 
         if (IsPreviewMode)
@@ -393,6 +390,7 @@ public partial class NGungnirSpearVfx : Node2D
             Tween windup = CreateTween();
             _moveTween = windup;
             windup.TweenProperty(_spearRoot, "rotation", angle, WindupDuration * 0.7f);
+            windup.Parallel().TweenProperty(_spearMaterial, "shader_parameter/launch", 1f, WindupDuration);
             windup.Parallel().TweenProperty(_spearRoot, "global_position", pullPos, WindupDuration)
                 .SetEase(Tween.EaseType.Out)
                 .SetTrans(Tween.TransitionType.Expo);
@@ -484,7 +482,6 @@ public partial class NGungnirSpearVfx : Node2D
 
             _spearRoot.GlobalPosition = _targetOrbitPosition;
             _spearRoot.Rotation = 0f;
-            _spearSprite.Visible = true;
             _isAttacking = false;
             StartCondenseAnimation();
             UpdateHoverTip();
@@ -505,31 +502,13 @@ public partial class NGungnirSpearVfx : Node2D
         if (IsRemoving || !GodotObject.IsInstanceValid(_spearSprite))
             return;
 
-        _isCondensing = true;
+        _formation = 0f;
+        _spearMaterial.SetShaderParameter("formation", 0f);
+        _spearMaterial.SetShaderParameter("launch", 0f);
         _ambientParticles.Emitting = false;
         _spearSprite.Visible = true;
-        _spearSprite.Scale = new Vector2(_baseSpearScale, _baseSpearScale);
-        _spearSprite.Frame = 0;
-        _spearSprite.Play("condense");
-        _spearAuraMat?.SetShaderParameter("flow_strength", 0.25f);
+        _condenseParticles.Visible = true;
         _condenseParticles.Restart();
-    }
-
-    private void OnSpriteAnimationFinished()
-    {
-        if (!GodotObject.IsInstanceValid(_spearSprite))
-            return;
-
-        if (_spearSprite.Animation == "condense")
-        {
-            _isCondensing = false;
-            _spearSprite.Play("idle");
-            _spearAuraMat?.SetShaderParameter("flow_strength", 1.0f);
-            if (!_isAttacking && !IsRemoving)
-            {
-                _ambientParticles.Emitting = true;
-            }
-        }
     }
 
     // 每个距离点独立实例化 OneShot 粒子，规避 Godot 4 手动 EmitParticle 的 inactive_time 一锅端清空

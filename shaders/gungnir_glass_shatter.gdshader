@@ -4,7 +4,7 @@ render_mode blend_mix;
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear;
 uniform float progress : hint_range(0.0, 1.0) = 0.0;
 uniform float seed_offset = 0.0;
-uniform float cell_scale = 7.0;
+uniform float cell_scale = 4.25;
 uniform float distortion_strength = 0.018;
 uniform float explode_distance = 0.16;
 
@@ -56,14 +56,14 @@ void fragment() {
 
 		float voronoi_edge = d2 - d1;
 
-		// 7~9 条从受击点辐射的不规则蛛网主裂纹
 		float ang = atan(p.y, p.x);
-		float spoke_count = floor(7.0 + fract(sin(seed_offset * 12.9898) * 43758.5453) * 3.0);
+		float spoke_count = floor(4.0 + fract(sin(seed_offset * 12.9898) * 43758.5453) * 2.0);
 		float jitter = sin(r * 19.0 + seed_offset * 2.3) * 0.065 + sin(r * 37.0 - seed_offset) * 0.032;
 		float spoke_phase = abs(fract((ang + jitter + seed_offset * 0.17) / 6.2831853 * spoke_count) - 0.5) * 2.0;
-		float radial_crack = spoke_phase * max(r, 0.08) * 1.45;
+		// 按角间距和碎片尺寸补偿，避免裂纹减少后线条变粗。
+		float radial_crack = spoke_phase * max(r, 0.08) * 1.45 * (8.0 / spoke_count);
 
-		float crack_metric = min(voronoi_edge * 0.85, radial_crack);
+		float crack_metric = min(voronoi_edge * 0.85 * (7.0 / cell_scale), radial_crack);
 		float line_width = mix(0.024, 0.048, flash) * (0.65 + 0.55 * (1.0 - smoothstep(0.0, 0.85, r)));
 		float crack_line = (1.0 - smoothstep(0.0, line_width, crack_metric)) * inside_reach * region_mask;
 		float crack_glow = (1.0 - smoothstep(0.0, line_width * 2.8, crack_metric)) * inside_reach * region_mask;
