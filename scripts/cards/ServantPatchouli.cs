@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Cards;
+using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.cards;
 
@@ -30,6 +31,7 @@ public class ServantPatchouli : TouhouAncientCards
     private const bool shouldShowInCardLibrary = true;
     
     protected override HashSet<CardTag> CanonicalTags => new HashSet<CardTag> { CardTag.Minion };
+    protected override IEnumerable<string> ExtraRunAssetPaths => [NPhilosopherStonesVfx.ScenePath];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new EnergyVar(2),
@@ -47,6 +49,7 @@ public class ServantPatchouli : TouhouAncientCards
     {
         if (Owner.PlayerCombatState == null) return;
         if (base.Owner.Creature.CombatState == null) return;
+        NPhilosopherStonesVfx.Play(Owner.Creature);
         List<CardModel> list = base.Owner.PlayerCombatState.Hand.Cards.ToList();
         foreach (var cardModel in list)
         {

@@ -1,0 +1,61 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/Vfx/NRainbowQiVfx.cs" id="1_script"]
+[ext_resource type="Shader" path="res://shaders/servant_rainbow_qi.gdshader" id="2_qi"]
+[ext_resource type="Shader" path="res://shaders/servant_rainbow_star.gdshader" id="3_star"]
+
+[sub_resource type="FastNoiseLite" id="MistNoise"]
+frequency = 0.032
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="MistTexture"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("MistNoise")
+
+[sub_resource type="ShaderMaterial" id="BackMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("2_qi")
+shader_parameter/mist = SubResource("MistTexture")
+shader_parameter/back = true
+
+[sub_resource type="ShaderMaterial" id="FrontMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("2_qi")
+shader_parameter/mist = SubResource("MistTexture")
+shader_parameter/back = false
+
+[sub_resource type="ShaderMaterial" id="StarMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("3_star")
+shader_parameter/elapsed = 0.0
+
+[node name="RainbowQi" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Back" type="Node2D" parent="."]
+
+[node name="Mist" type="ColorRect" parent="Back"]
+material = SubResource("BackMaterial")
+offset_left = -230.0
+offset_top = -208.0
+offset_right = 230.0
+offset_bottom = 208.0
+mouse_filter = 2
+
+[node name="Front" type="ColorRect" parent="."]
+material = SubResource("FrontMaterial")
+offset_left = -230.0
+offset_top = -208.0
+offset_right = 230.0
+offset_bottom = 208.0
+mouse_filter = 2
+
+[node name="Star" type="ColorRect" parent="."]
+material = SubResource("StarMaterial")
+offset_left = -244.0
+offset_top = -244.0
+offset_right = 244.0
+offset_bottom = 244.0
+mouse_filter = 2
