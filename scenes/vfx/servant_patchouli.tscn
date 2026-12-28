@@ -1,14 +1,18 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/Vfx/NPhilosopherStonesVfx.cs" id="1_script"]
 [ext_resource type="Shader" path="res://shaders/servant_magic_circle.gdshader" id="2_circle"]
 [ext_resource type="Shader" path="res://shaders/servant_stone.gdshader" id="3_stone"]
+[ext_resource type="Shader" path="res://shaders/servant_stone_glow.gdshader" id="4_stone_glow"]
 
 [sub_resource type="ShaderMaterial" id="CircleMaterial"]
 shader = ExtResource("2_circle")
 
 [sub_resource type="ShaderMaterial" id="StoneMaterial"]
 shader = ExtResource("3_stone")
+
+[sub_resource type="ShaderMaterial" id="StoneGlowMaterial"]
+shader = ExtResource("4_stone_glow")
 
 [node name="PhilosopherStones" type="Node2D"]
 script = ExtResource("1_script")
@@ -32,4 +36,19 @@ offset_top = -46.0
 offset_right = 46.0
 offset_bottom = 46.0
 pivot_offset = Vector2(46, 46)
+mouse_filter = 2
+
+[node name="Glow" type="ColorRect" parent="Stone"]
+show_behind_parent = true
+material = SubResource("StoneGlowMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -22.0
+offset_top = -22.0
+offset_right = 22.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
