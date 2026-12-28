@@ -14,7 +14,14 @@ public static class AncientEntrancePatch
     {
         if (____isPreFinished || ____event is not AncientEventModel || ____event.GetType().Namespace != "TouhouAncients.Scripts") return;
 
-        int style = ____event is IdleKoishiAncient ? 17 : System.Array.IndexOf(Types, ____event.GetType().Name); if (style < 0) return;
+        int style = ____event switch
+        {
+            IdleKoishiAncient => 17,
+            DoremySweetAncient => 18,
+            HiedaNoAkyuuAncient => 19,
+            _ => System.Array.IndexOf(Types, ____event.GetType().Name)
+        };
+        if (style < 0) return;
         // Match the selected ancient even when a trainer opens its room in another act.
         Callable.From(() => { if (GodotObject.IsInstanceValid(__instance) && __instance.IsInsideTree()) NAncientEntranceTransition.Play(__instance, style); }).CallDeferred();
     }
