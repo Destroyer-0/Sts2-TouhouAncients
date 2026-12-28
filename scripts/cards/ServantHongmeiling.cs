@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using TouhouAncients.Scripts.cardTags;
 using TouhouAncients.Scripts.powers;
+using TouhouAncients.Scripts.Vfx;
 
 namespace TouhouAncients.Scripts.cards;
 
@@ -36,6 +37,7 @@ public class ServantHongmeiling : TouhouAncientCards
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
 
     protected override HashSet<CardTag> CanonicalTags => new HashSet<CardTag> { CardTag.Minion };
+    protected override IEnumerable<string> ExtraRunAssetPaths => [NRainbowQiVfx.ScenePath];
     public override bool GainsBlock => true;
 
     public ServantHongmeiling() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
@@ -46,6 +48,7 @@ public class ServantHongmeiling : TouhouAncientCards
     {
         await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
         await PowerCmd.Apply<VigorOnBlockPower>(choiceContext, base.Owner.Creature, 50m, base.Owner.Creature, this);
+        NRainbowQiVfx.Play(Owner.Creature);
     }
 
     protected override void OnUpgrade()
