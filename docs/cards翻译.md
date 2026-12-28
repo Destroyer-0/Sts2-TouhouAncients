@@ -288,6 +288,31 @@
 
 ---
 
+## 增量更新（2026-12-25，创意工坊推荐按钮文案：芙兰朵露 / 河城荷取 / 比那名居天子）
+
+三个推荐按钮分别挂在蕾米莉亚（`touhouancients-remilia_scarlet_ancient.tscn`，ID `3858138047`）、魔理沙 / 早苗（`touhouancients-kirisame_marisa_ancient.tscn`、`touhouancients-kotiya_sanae_ancient.tscn`，ID `3861012137`）、天子（`touhouancients-hinanawi_tenshi_ancient.tscn`，ID `3853266045`）背景场景；三语键位均追加在 `REVERIE_RECOMMEND` 之后。
+
+| 字段 | 中文原文 | English | 日本語 |
+|------|---------|---------|--------|
+| `FLANDRE_SCARLET_RECOMMEND.title` | 芙兰朵露 | `Flandre` | フランドール |
+| `FLANDRE_SCARLET_RECOMMEND.description` | [gold]笼中的小鸟[/gold]也想看看外面的风景~\n魔法少女[rainbow]芙兰朵露[/rainbow]，一位能够把安静的小孩都吓哭的[red]吸血鬼[/red]！使用[gold]禁忌[/gold]的力量与[gold]魔法[/gold]战斗，快来跟随[rainbow]七彩[/rainbow]的步伐吧！ | `[gold]The caged bird[/gold] wants to see the outside world too~\nThe magical girl [rainbow]Flandre[/rainbow], a [red]vampire[/red] who can scare even quiet children to tears! Fight with [gold]forbidden[/gold] power and [gold]magic[/gold], and come follow the [rainbow]seven-colored[/rainbow] footsteps!` | [gold]籠の中の鳥[/gold]も外の景色を見てみたい～\n魔法少女[rainbow]フランドール[/rainbow]、静かな子供ですら泣かせてしまう[red]吸血鬼[/red]！[gold]禁忌[/gold]の力と[gold]魔法[/gold]で戦い、[rainbow]七色[/rainbow]の足取りを追いかけよう！ |
+| `NITORI_RECOMMEND.title` | 河城荷取 | `Nitori Kawashiro` | 河城にとり |
+| `NITORI_RECOMMEND.description` | 来自妖怪之山的河童工程师，带着引以为傲的[blue][b]河童科技[/b][/blue]来到了尖塔。部署机关、组装工具、叠起[gold]装甲[/gold]！\n来试试[aqua]河城荷取[/aqua]作为可控角色的Mod吧！ | `A kappa engineer from Youkai Mountain arrives at the Spire with her prized [blue][b]kappa technology[/b][/blue]. Deploy machines, assemble tools, and build up [gold]Plating[/gold]!\nTry out the [aqua]Nitori Kawashiro[/aqua] mod as a playable character!` | 妖怪の山から来た河童の技師。誇り高き[blue][b]河童の技術[/b][/blue]を携えて尖塔へとやって来た。機械を配備し、道具を組み立て、[gold]プレート[/gold]を積み重ねよう！\n[aqua]河城にとり[/aqua]をプレイアブルキャラクターにするModを試してみませんか！ |
+| `TENSHI_RECOMMEND.title` | 比那名居天子 | `Tenshi Hinanawi` | 比那名居天子 |
+| `TENSHI_RECOMMEND.description` | 有顶天的不良天人，娇纵自负而无可匹敌。\n操纵[rainbow]极光[/rainbow]与[orange]要石[/orange]，来试试[blue]比那名居天子[/blue]作为可控角色的Mod吧！ | `A delinquent celestial of Bhava-agra, spoiled, conceited, and peerless.\nWield [rainbow]Aurora[/rainbow] and [orange]Keystone[/orange], and try out the [blue]Tenshi Hinanawi[/blue] mod as a playable character!` | 有頂天の不良天人。我儘で高慢、そして並ぶ者なし。\n[rainbow]極光[/rainbow]と[orange]要石[/orange]を操り、[blue]比那名居天子[/blue]をプレイアブルキャラクターにするModを試してみませんか！ |
+
+### 备注
+
+- 「芙兰朵露」只给名不带姓，英文 `Flandre` / 日文「フランドール」，与 `REMILIA_SCARLET_RECOMMEND.title`（蕾米莉亚 → `Remilia` / 「レミリア」）同型。
+- 荷取日文名取东方原版写法「河城にとり」（`jpn/ancients.json` 的魔理沙台词已用「にとり」）；英文名 `Nitori Kawashiro` 名前姓后。
+- 天子英文名沿用既有 `Tenshi Hinanawi`（`ancients.json` / `encounters.json` / `settings_ui.json`）。
+- 「装甲」按 STS2 原版关键字：英文 `Plating`、日文「プレート」（原版 zhs 作「覆甲」）；「河童科技」→ `kappa technology` / 「河童の技術」；「妖怪之山」→ `Youkai Mountain` / 「妖怪の山」。
+- 「有顶天」英文取佛教/东方圈通译 `Bhava-agra`，日文保留「有頂天」。
+- 「极光 / 要石」→ `Aurora` / `Keystone`，日文「極光」「要石」。
+- 尾句沿用既有推荐句式：`Try out the ... mod as a playable character!` / `…をプレイアブルキャラクターにするModを試してみませんか！`。
+
+---
+
 ## 增量更新（2026-12-21，创意工坊推荐按钮文案：幻想曲）
 
 挂在哆来咪背景场景（`touhouancients-doremy_sweet_ancient.tscn`）的推荐按钮，创意工坊 ID `3854813368`，三语键位均追加在 `LABEL_KO_RECOMMEND` 之后。
