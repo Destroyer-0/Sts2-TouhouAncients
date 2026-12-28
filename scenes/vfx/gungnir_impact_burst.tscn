@@ -65,11 +65,12 @@ angular_velocity_max = 45.0
 gravity = Vector3(0, -90, 0)
 damping_min = 220.0
 damping_max = 380.0
-scale_min = 0.16
-scale_max = 0.34
+scale_min = 0.10666667
+scale_max = 0.22666667
 color_ramp = SubResource("GradientTexture1D_bat")
 
 [node name="GungnirImpactBurst" type="Node2D"]
+scale = Vector2(1.5, 1.5)
 
 [node name="DissolveParticles" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_add")
@@ -79,6 +80,7 @@ texture = SubResource("GradientTexture2D_dot")
 lifetime = 0.45
 one_shot = true
 explosiveness = 0.92
+local_coords = true
 process_material = SubResource("ParticleProcessMaterial_dissolve")
 
 [node name="BatParticles" type="GPUParticles2D" parent="."]
@@ -90,4 +92,5 @@ texture = ExtResource("1_bat")
 lifetime = 0.72
 one_shot = true
 explosiveness = 0.9
+local_coords = true
 process_material = SubResource("ParticleProcessMaterial_bat")

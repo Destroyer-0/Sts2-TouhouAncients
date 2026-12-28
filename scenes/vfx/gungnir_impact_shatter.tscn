@@ -8,11 +8,12 @@ resource_local_to_scene = true
 shader = ExtResource("2_shader")
 shader_parameter/progress = 0.0
 shader_parameter/seed_offset = 0.0
-shader_parameter/cell_scale = 7.0
+shader_parameter/cell_scale = 4.25
 shader_parameter/distortion_strength = 0.018
 shader_parameter/explode_distance = 0.16
 
 [node name="GungnirImpactShatterVfx" type="Node2D"]
+scale = Vector2(1.5, 1.5)
 script = ExtResource("1_script")
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="."]
