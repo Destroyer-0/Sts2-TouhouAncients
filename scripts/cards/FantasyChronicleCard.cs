@@ -131,6 +131,7 @@ public class FantasyChronicleCard : TouhouAncientCards
             CardSelectorPrefs prefs = new(base.SelectionScreenPrompt, 1) { Cancelable = false };
             CardModel? picked = (await CardSelectCmd.FromSimpleGrid(
                 new BlockingPlayerChoiceContext(), candidates, player, prefs)).FirstOrDefault();
+            if (picked == null) return;
             await CardCmd.Transform(this, picked);
             if (akyuuCard != null && picked.Id == akyuuCard.Id) await GrantAkyuuMission(player);
         });
