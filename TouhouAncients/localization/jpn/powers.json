@@ -146,8 +146,8 @@
   "TOUHOUANCIENTS-AWAKENED_SHELL_POWER.smartDescription": "自分のターン終了時、[blue]{Amount}[/blue]HP回復する。\n[i][yellow]目覚めよ！\n新たな尖塔を築こう！\n私たちの夜明けはいまここにある！[/yellow][/i]",
 
   "TOUHOUANCIENTS-CURIOSITY_POWER.title": "好奇心",
-  "TOUHOUANCIENTS-CURIOSITY_POWER.description": "プレイヤーが[gold]パワー[/gold]カードを[blue]{CardsNeeded}[/blue]枚プレイするたび、[blue]2[/blue][gold]筋力[/gold]を得る。\n[jitter][i][blue]カァー……クワァーッ？！[/blue][/i][/jitter]",
-  "TOUHOUANCIENTS-CURIOSITY_POWER.smartDescription": "プレイヤーが[gold]パワー[/gold]カードを[blue]{CardsNeeded}[/blue]枚プレイするたび、[blue]2[/blue][gold]筋力[/gold]を得る。\n次の発動まであと[blue]{Remaining}[/blue]枚。\n[jitter][i][blue]カァー……クワァーッ？！[/blue][/i][/jitter]",
+  "TOUHOUANCIENTS-CURIOSITY_POWER.description": "すべてのプレイヤーが合計で[gold]パワー[/gold]カードを[blue]{CardsNeeded}[/blue]枚プレイするたび、[blue]2[/blue][gold]筋力[/gold]を得る。\n[jitter][i][blue]カァー……クワァーッ？！[/blue][/i][/jitter]",
+  "TOUHOUANCIENTS-CURIOSITY_POWER.smartDescription": "すべてのプレイヤーが合計で[gold]パワー[/gold]カードを[blue]{CardsNeeded}[/blue]枚プレイするたび、[blue]2[/blue][gold]筋力[/gold]を得る。{CardsNeeded:cond:>1?\n次の発動まであと[blue]{Remaining}[/blue]枚。|}\n[jitter][i][blue]カァー……クワァーッ？！[/blue][/i][/jitter]",
 
   "TOUHOUANCIENTS-FICTIONAL_CITY_COUNT_POWER.title": "蜃気楼",
   "TOUHOUANCIENTS-FICTIONAL_CITY_COUNT_POWER.description": "{Amount:cond:>5?Ciallo～[yellow]ニナ[/yellow]の真実を浴びて[gold]目覚め[/gold]よ！|[gold]虚構都市[/gold]をあと[blue]{Remaining}[/blue]枚引くと、[yellow]ニナ[/yellow]があなたのターンを乗っ取る。\n[i][yellow][sine]ビッグ・ブラザーがあなたを見ている！[/sine][/yellow][/i]}",
