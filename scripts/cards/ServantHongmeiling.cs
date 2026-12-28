@@ -48,7 +48,8 @@ public class ServantHongmeiling : TouhouAncientCards
     {
         await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
         await PowerCmd.Apply<VigorOnBlockPower>(choiceContext, base.Owner.Creature, 50m, base.Owner.Creature, this);
-        NRainbowQiVfx.Play(Owner.Creature);
+        // 特效暂时隐藏
+        // NRainbowQiVfx.Play(Owner.Creature);
     }
 
     protected override void OnUpgrade()
