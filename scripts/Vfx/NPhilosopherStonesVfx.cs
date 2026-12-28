@@ -44,7 +44,6 @@ public partial class NPhilosopherStonesVfx : Node2D
         {
             var gem = i == 0 ? stone : (ColorRect)stone.Duplicate();
             if (i != 0) AddChild(gem);
-            gem.SelfModulate = Elements[i];
             _stones[i] = gem;
         }
         _Process(0);
@@ -78,7 +77,7 @@ public partial class NPhilosopherStonesVfx : Node2D
             Vector2 orbit = Vector2.FromAngle(angle) * new Vector2(174, 61);
             gem.Position = orbit - gem.PivotOffset + Vector2.Up * (appear * 13f + 4f * Mathf.Sin(t * 9f));
             gem.Scale = Vector2.One * appear * (1f + 0.22f * Mathf.Sin(appear * Mathf.Pi)) * fade;
-            gem.Modulate = Colors.White with { A = fade };
+            gem.Modulate = Elements[i] with { A = fade };
         }
     }
 }
