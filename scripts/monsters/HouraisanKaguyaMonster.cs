@@ -51,7 +51,7 @@ public sealed class HouraisanKaguyaMonster : TouhouAncientMonsterBase
     
     /// <summary>每道未解谜题为辉夜提供的伤害减免。</summary>
     private int PuzzleDamageReduction => AscensionHelper.GetValueIfAscension(
-        AscensionLevel.DeadlyEnemies, 4, 3);
+        AscensionLevel.DeadlyEnemies, 5, 4);
 
     private const int EternalNightReturnStrength = 3;
 
