@@ -1,0 +1,107 @@
+[gd_scene load_steps=9 format=3 uid="uid://cre3yj5tpcoo0"]
+
+[ext_resource type="Script" uid="uid://bsp86geep1q71" path="res://scripts/Vfx/NTimeStopPreview.cs" id="1_preview"]
+[ext_resource type="Texture2D" uid="uid://b6kmcu662rjrl" path="res://images/sprite/map/reimu.png" id="2_shrine"]
+[ext_resource type="Texture2D" uid="uid://b8mqhiynini1x" path="res://images/sprite/map/ADV_BG_0029.png" id="3_night"]
+[ext_resource type="Shader" uid="uid://c5frbhhn0xaew" path="res://shaders/time_stop.gdshader" id="4_shader"]
+[ext_resource type="Texture2D" uid="uid://cguywnyj55u2h" path="res://images/vfx/time_warp.png" id="5_watch"]
+[ext_resource type="AudioStream" uid="uid://bk3ne6ws5xxqd" path="res://debug_audio/sfx/STS_SFX_TimeWarp_v2.ogg" id="6_stop"]
+[ext_resource type="AudioStream" uid="uid://b3yngxx75yrto" path="res://debug_audio/sfx/sakuyaTick.mp3" id="7_resume"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_stop"]
+resource_local_to_scene = true
+shader = ExtResource("4_shader")
+shader_parameter/ring_center = Vector2(0.26, 0.58)
+
+[node name="TimeStopPreview" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_preview")
+
+[node name="Shrine" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_shrine")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Night" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3_night")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Capture" type="BackBufferCopy" parent="."]
+copy_mode = 2
+
+[node name="Filter" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_stop")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Watch" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("5_watch")
+
+[node name="StopSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_stop")
+volume_db = -1.9382
+
+[node name="ResumeSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_resume")
+
+[node name="Hud" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.025, 0.04, 0.08, 0.88)
+
+[node name="Progress" type="ColorRect" parent="Hud"]
+layout_mode = 1
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(1, 0.8, 0.4, 1)
+
+[node name="Status" type="Label" parent="Hud"]
+layout_mode = 1
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_right = 286.0
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+theme_override_font_sizes/font_size = 21
+text = "时停预览"
+vertical_alignment = 1
+
+[node name="Keys" type="Label" parent="Hud"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 292.0
+offset_right = -24.0
+theme_override_colors/font_color = Color(0.87, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "空格 暂停    R 重播    S 半速    B 背景    M 静音    H 隐藏提示    点击画面更改波纹中心"
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 3
