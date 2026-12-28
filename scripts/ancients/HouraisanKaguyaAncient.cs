@@ -1,4 +1,5 @@
 using Godot;
+using MegaCrit.Sts2.Core.Entities.Ancients;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.Models;
 using TouhouAncients.Scripts.encounters;
@@ -18,6 +19,32 @@ public class HouraisanKaguyaAncient : TouhouAncientBase
     public override string? CustomRunHistoryIconOutlinePath => "res://images/icon/Character/Outline/HouraisanKaguya.png";
 
     public override TouhouAncientEncounter? ChallengeEncounter => ModelDb.Encounter<HouraisanKaguyaEncounter>();
+
+    // 游戏先查 ANY 通用池再进重复池；把妹红拉黑才能彻底不触发通用对话
+    public override IEnumerable<CharacterModel> AnyCharacterDialogueBlacklist =>
+        base.Owner?.Character is { } character
+        && character.Id.Entry.Contains("MOKOU", StringComparison.OrdinalIgnoreCase)
+            ? new[] { character }
+            : Array.Empty<CharacterModel>();
+
+    protected override AncientDialogueSet DefineDialogues()
+    {
+        var dialogs = base.DefineDialogues();
+        var mokouKeys = dialogs.CharacterDialogues.Keys
+            .Where(k => k.Contains("MOKOU", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        foreach (var key in mokouKeys)
+        {
+            // 前 6 次按 0→1→2→3→4→5 固定，之后只循环 r 后缀的可重复对话
+            dialogs.CharacterDialogues[key] = dialogs.CharacterDialogues[key]
+                .Select((d, i) => new AncientDialogue(Enumerable.Repeat("", d.Lines.Count).ToArray())
+                {
+                    VisitIndex = i
+                })
+                .ToList();
+        }
+        return dialogs;
+    }
     
     protected override IReadOnlyList<TARelicOptionGroup> TARelicOptionPools =>
     [
