@@ -41,6 +41,25 @@ public class MysteriousLeaf : TouhouAncientCards
         AddKeyword(CardKeyword.Retain);
     }
 
+    protected override void DeepCloneFields()
+    {
+        base.DeepCloneFields();
+        _disguise = [.. _disguise];
+        _disguiseCard = null;
+    }
+
+    public override void AfterCreated()
+    {
+        base.AfterCreated();
+        ApplyDisguiseCost();
+    }
+
+    protected override void AfterDeserialized()
+    {
+        base.AfterDeserialized();
+        ApplyDisguiseCost();
+    }
+
     /// <summary>伪装记录（0 或 1 条）。只有牌组里那一张是持有者，战斗副本读牌组原件那一份。</summary>
     private List<SerializableCard> _disguise = [];
 
@@ -208,21 +227,12 @@ public class MysteriousLeaf : TouhouAncientCards
         ApplyDisguiseCost();
     }
 
-    /// <summary>EnergyCost 的基址是首次访问时快照的，伪装变更后要同步一次。</summary>
+    /// <summary>整块重建 EnergyCost（避免各端 Canonical 懒初始化分歧）并刷新星费。</summary>
     private void ApplyDisguiseCost()
     {
         if (!IsMutable) return;
-        if (EnergyCost.CostsX != HasEnergyCostX)
-        {
-            // CostsX 构造后不可改：对不上只能整块换掉（局部费用修正一并丢失）
-            MockSetEnergyCost(new CardEnergyCost(this, CanonicalEnergyCost, HasEnergyCostX));
-            InvokeEnergyCostChanged();
-        }
-        else
-        {
-            EnergyCost.SetCustomBaseCost(CanonicalEnergyCost);
-        }
-
+        MockSetEnergyCost(new CardEnergyCost(this, CanonicalEnergyCost, HasEnergyCostX));
+        InvokeEnergyCostChanged();
         ApplyDisguiseStarCost();
     }
 
