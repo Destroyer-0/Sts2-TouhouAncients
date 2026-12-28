@@ -825,7 +825,7 @@ You remind me of someone annoying. |
 | `talk.IRONCLAD.0-0.ancient` | 纯粹的火焰。有趣的铁甲战士。我会给予你力量的。 | Pure flames. An interesting Ironclad. I shall grant you power. |
 | `talk.SILENT.0-0.ancient` | 我看到了你眼里的杀意，就让她更纯粹一点吧。 | I see the killing intent in your eyes. Let it become even purer. |
 | `talk.DEFECT.0-0.ancient` | 畏惧死亡，惜视生命。哪怕是构装体也不应例外。如果你意识到你的生命之重，就接受我最纯粹的祝福。 | Fear death, cherish life. Even a construct should be no exception. If you recognize the weight of your existence, accept my purest blessing. |
-| `talk.REGENT.0-0.ancient` | [i][font_size=22]纯狐仔细地端详了一会儿储君。[/font_size][/i]\n不管你来自哪个星球，只要不是月球就行。 | [i][font_size=22]Junko studies the Regent carefully for a moment.[/font_size][/i]\nNo matter which planet you’re from, as long as it’s not the moon. |
+| `talk.REGENT.0-0.ancient` | （端详）不管你来自哪个星球，只要不是月球就行。 | (Examining) No matter which planet you’re from, as long as it’s not the moon. |
 
 ## [纯狐]（2026-10-30 新增对话）
 
@@ -1730,33 +1730,14 @@ zhs 中文先行改动，eng / jpn 按新中文重译（同时回填上方原表
 
 ---
 
-## 重译（2026-12-28，纯狐 1 条）
+## 渡里贝子（2026-12-29 补全 fight.title）
 
-**键名**: `TOUHOUANCIENTS-JUNKO_ANCIENT`
+**键名**: `TOUHOUANCIENTS-WATARI_NINA_ANCIENT`
 
-zhs 中文已改为含舞台说明的整句，eng / jpn 按新中文重译（同时回填上方原表）。
+| 键名 | 中文 | English | 日本語 |
+|------|------|---------|--------|
+| `fight.title` | 挑战“全知”的信息妖怪 | Challenge the Omniscient Information Youkai | 「全知」の情報妖怪に挑戦する |
 
-| 对话键 | 中文 | English | 日本語 |
-|--------|------|---------|--------|
-| `talk.REGENT.0-0.ancient` | [i][font_size=22]纯狐仔细地端详了一会儿储君。[/font_size][/i]\n不管你来自哪个星球，只要不是月球就行。 | [i][font_size=22]Junko studies the Regent carefully for a moment.[/font_size][/i]\nNo matter which planet you’re from, as long as it’s not the moon. | [i][font_size=22]純狐はリージェントをしばらくまじまじと見つめた。[/font_size][/i]\nどの星の出身であろうと、月でなければ構わない。 |
-
-- 舞台说明沿用 `HAKUREI_REIMU_ANCIENT.talk.REGENT.0-2.char` 的 `[i][font_size=22]...[/font_size][/i]` 写法；「储君」→ `the Regent` / 「リージェント」（见术语表）。
-- 顺带修正日文原译错字「月でさなければ」→「月でなければ」。
-
----
-
-## 增量更新（2026-12-28，纯狐补充对话）
-
-**键名**: `TOUHOUANCIENTS-JUNKO_ANCIENT`
-
-zhs 侧新增 3 条键，eng / jpn 同步补齐，插入位置与 zhs 键序一致。
-
-| 对话键 | 中文 | English | 日本語 |
-|--------|------|---------|--------|
-| `talk.IRONCLAD.2-0r.ancient` | 复仇剧的幕布落下之时，悲剧的始源与真凶亦会迎来其之罪恶的审判与终结。 | When the curtain falls on the revenge drama, the source of the tragedy and the true culprit shall likewise face judgment and an end for their sins. | 復讐劇の幕が下りる時、悲劇の始源にして真犯人もまた、その罪の裁きと終焉を迎えるだろう。 |
-| `talk.SILENT.2-0r.ancient` | 神明也会流泪，神明亦会流血。唯有死亡能带来永恒与平等的宁静。 | Gods shed tears, and gods bleed as well. Only death can bring eternal and equal peace. | 神も涙を流し、神もまた血を流す。永遠にして平等な安らぎをもたらすのは、死のみだ。 |
-| `talk.REGENT.2-0r.ancient` | 啊啊，如此宏伟的达摩克利斯之剑，正适合悬于月之都的项顶。 | Ahh, what a magnificent Sword of Damocles. It would be just fitting to hang above the Lunar Capital. | ああ、なんと壮大なダモクレスの剣よ。月都の頭上に吊るすにふさわしい。 |
-
-- `talk.IRONCLAD.2-0r.ancient`：暗指铁甲战士杀死自己的部落、纯狐因疏漏导致丈夫杀死自己的儿子，二者同为悲剧的「始源与真凶」，剧终时也要受审而终结；「始源」→ `source` /「始源」，「真凶」→ `true culprit` /「真犯人」。
-- `talk.SILENT.2-0r.ancient`：「神明」同时指纯狐自己与建筑师，译文保留泛指，不点明所指。
-- `talk.REGENT.2-0r.ancient`：「巨剑」指储君的君王之剑，沿用 `Sovereign Blade` /「君王の剣」（见 `WATARI_NINA_ANCIENT.talk.REGENT.1-0r.ancient`）；「月之都」沿用 `Lunar Capital` /「月都」（见 `HOURAISAN_KAGUYA_ANCIENT.talk.ANY.7-0r.ancient`）；达摩克利斯之剑 → `Sword of Damocles` /「ダモクレスの剣」。
+- 该键此前在 `eng/jpn` 缺失（既有缺口），随本次补齐；插入在 `epithet` 之后，与 zhs 键序一致。
+- 句式沿用同文件其它先古：`Challenge ...` / 「〜に挑戦する」。
+- 「全知」沿用同角色台词既有译法：`omniscient`（`I am the omniscient one`）/ 「全知の者」；「信息妖怪」沿用本角色 `epithet`：`Information Youkai` / 「情報妖怪」。

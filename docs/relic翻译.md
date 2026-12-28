@@ -3113,12 +3113,12 @@ zhs flavor 已改为短句诗体，eng / jpn 按新原文重译并要求对仗�
 ### 翻译
 | 语言 | 字段 | 翻译 |
 |------|------|------|
-| eng | `.flavor` | `Far-off dreamland, heaven and earth overturned. Treasure mallet falls, sparks of starlight gush forth.` |
+| eng | `.flavor` | `Far-off dreamland, heaven and earth overturned. Miracle Mallet falls, sparks of starlight gush forth.` |
 | jpn | `.flavor` | `遥けき夢の国に天地は覆り、落つる万宝槌に星火は湧く。` |
 
 ### 说明
-- 原文为 5/4/4/5 的短句诗体，译文按两组对句处理：eng 的 `Far-off dreamland` / `Treasure mallet`、`heaven and earth` / `sparks of starlight`、`overturned` / `gush forth`；jpn 的「～に～は…」句式（`遥けき夢の国に` / `落つる万宝槌に`、`天地は覆り` / `星火は湧く`）。
-- 万宝槌沿用原版日文写法 `万宝槌`（即「打ち出の小槌」的汉名）；英文 `Treasure mallet` 与遗物 `.title` 的 `Magic Mallet` 呼应。
+- 原文为 5/4/4/5 的短句诗体，译文按两组对句处理：eng 的 `Far-off dreamland` / `Miracle Mallet`、`heaven and earth` / `sparks of starlight`、`overturned` / `gush forth`；jpn 的「～に～は…」句式（`遥けき夢の国に` / `落つる万宝槌に`、`天地は覆り` / `星火は湧く`）。
+- 万宝槌沿用原版日文写法 `万宝槌`（即「打ち出の小槌」的汉名）；英文 `Miracle Mallet` 与遗物 `.title` 的 `Miracle Mallet` 呼应。
 - 译文均为单行，未使用 `\n` 换行。
 
 | 键名 | 中文原文 | English |
