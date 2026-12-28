@@ -374,10 +374,10 @@
   "TOUHOUANCIENTS-GHOST_LANTERN.selectionScreenPrompt": "Choose up to [blue]{SelectNum}[/blue] cards to add to your [gold]Deck[/gold].",
   "TOUHOUANCIENTS-GHOST_LANTERN.flavor": "Sound a requiem for the traitors!",
 
-  "TOUHOUANCIENTS-MAGIC_MALLET.title": "Magic Mallet",
-  "TOUHOUANCIENTS-MAGIC_MALLET.description": "Upon pickup, add [blue]1[/blue] [gold]Magic Mallet[/gold] to your [gold]Deck[/gold].",
-  "TOUHOUANCIENTS-MAGIC_MALLET.eventDescription": "Add [blue]1[/blue] [gold]Magic Mallet[/gold] to your [gold]Deck[/gold].",
-  "TOUHOUANCIENTS-MAGIC_MALLET.flavor": "Far-off dreamland, heaven and earth overturned. Treasure mallet falls, sparks of starlight gush forth.",
+  "TOUHOUANCIENTS-MAGIC_MALLET.title": "Miracle Mallet",
+  "TOUHOUANCIENTS-MAGIC_MALLET.description": "Upon pickup, add [blue]1[/blue] [gold]Miracle Mallet[/gold] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-MAGIC_MALLET.eventDescription": "Add [blue]1[/blue] [gold]Miracle Mallet[/gold] to your [gold]Deck[/gold].",
+  "TOUHOUANCIENTS-MAGIC_MALLET.flavor": "Far-off dreamland, heaven and earth overturned. Miracle Mallet falls, sparks of starlight gush forth.",
 
   "TOUHOUANCIENTS-FOLDING_UMBRELLA.title": "Folding Umbrella",
   "TOUHOUANCIENTS-FOLDING_UMBRELLA.description": "At the start of each combat, gain [blue]5[/blue] [gold]Reflect[/gold].",

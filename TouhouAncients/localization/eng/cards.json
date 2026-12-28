@@ -35,7 +35,7 @@
     "TOUHOUANCIENTS-ALL_CREATION_HISOU.title": "Heaven of Scarlet Perception for All Humankind",
     "TOUHOUANCIENTS-ALL_CREATION_HISOU.description": "{IfUpgraded:show:Upgrade, |}Play and [gold]Exhaust[/gold] all cards in your [gold]Hand[/gold] and [gold]Exhaust Pile[/gold].\n[red]The weather in the sky, the stability of the earth, and the temperament of man are all in the palm of my hand![/red]",
 
-    "TOUHOUANCIENTS-MAGIC_WALLET.title": "Magic Mallet",
+    "TOUHOUANCIENTS-MAGIC_WALLET.title": "Miracle Mallet",
     "TOUHOUANCIENTS-MAGIC_WALLET.description": "Add [blue]{Cards}[/blue] random [gold]Colorless[/gold] cards to your [gold]Hand[/gold]. They are free to play this turn.\nIncrease this card's cost by [blue]1[/blue]. The number of Colorless cards generated increases by [blue]1[/blue].",
 
     "TOUHOUANCIENTS-LILY_BELL.title": "Lily of the Valley",
