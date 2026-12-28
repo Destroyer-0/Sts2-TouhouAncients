@@ -32,7 +32,7 @@ namespace TouhouAncients.Scripts.powers;
 /// </summary>
 public sealed class ServantSakuyaPower : TouhouAncientPowerModel
 {
-    private static readonly ModSound TimeStopSfx = new("res://debug_audio/sfx/TimeAuraSe.wav");
+    private static readonly ModSound TimeStopSfx = new("res://debug_audio/sfx/STS_SFX_TimeWarp_v2.ogg");
 
     private static readonly ModSound TimeResumeSfx = new("res://debug_audio/sfx/sakuyaTick.mp3");
 

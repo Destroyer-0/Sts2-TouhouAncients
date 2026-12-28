@@ -17,7 +17,7 @@ using MegaCrit.Sts2.Core.TestSupport;
 namespace TouhouAncients.Scripts.Vfx;
 
 /// <summary>
-/// 时停全屏滤镜：光圈从出手者脚下扩散，扫过处去色、波前反色，结束后渐回原色。
+/// 时停全屏滤镜：反色波纹从出手者向外扩散，收回后留下去色效果，结束时渐回原色。
 /// 冻结只关 <c>CombatSceneContainer</c> 的 ProcessMode——不能用 <c>GetTree().Paused</c>，
 /// 那会连 <c>NRun._Process</c> 里的 NetService.Update 一起停掉，联机直接断包。
 /// </summary>
@@ -27,8 +27,14 @@ public partial class NTimeStopVfx : ColorRect
 
     private const string ShaderPath = "res://shaders/time_stop.gdshader";
 
+    private const string WatchPath = "res://images/vfx/time_warp.png";
+
     /// <summary>光圈扩散用时（秒）。</summary>
-    public const float ExpandSeconds = 0.45f;
+    public const float ExpandSeconds = 0.65f;
+
+    internal const float WaveSeconds = ExpandSeconds + 0.30f;
+
+    private const float WatchSeconds = 1f;
 
     /// <summary>颜色恢复用时（秒）。</summary>
     public const float RecoverSeconds = 0.45f;
@@ -37,7 +43,7 @@ public partial class NTimeStopVfx : ColorRect
 
     private static readonly StringName ParamAspect = new("aspect");
 
-    private static readonly StringName ParamRadius = new("ring_radius");
+    private static readonly StringName ParamWavePhase = new("wave_phase");
 
     private static readonly StringName ParamRecover = new("recover");
 
@@ -65,8 +71,6 @@ public partial class NTimeStopVfx : ColorRect
 
     private int _vfxContainerZIndex;
 
-    private float _maxRadius = 1.2f;
-
     private bool _restored;
 
     private sealed class NodeState
@@ -78,7 +82,7 @@ public partial class NTimeStopVfx : ColorRect
         public required Node.ProcessModeEnum ProcessMode;
     }
 
-    /// <summary>建立滤镜并立即冻结场景（<see cref="ExpandAsync"/> 只负责光圈动画）。</summary>
+    /// <summary>建立滤镜并立即冻结场景。</summary>
     public static NTimeStopVfx? Create(Player actor)
     {
         if (!Available)
@@ -104,7 +108,7 @@ public partial class NTimeStopVfx : ColorRect
         var material = new ShaderMaterial { Shader = shader };
         material.SetShaderParameter(ParamCenter, center);
         material.SetShaderParameter(ParamAspect, screen.X / Mathf.Max(1f, screen.Y));
-        material.SetShaderParameter(ParamRadius, 0f);
+        material.SetShaderParameter(ParamWavePhase, 0f);
         material.SetShaderParameter(ParamRecover, 0f);
 
         int sceneZ = room.SceneContainer?.ZIndex ?? -10;
@@ -124,7 +128,6 @@ public partial class NTimeStopVfx : ColorRect
         vfx.SetAnchorsPreset(LayoutPreset.TopLeft);
         vfx.Position = Vector2.Zero;
         vfx.Size = screen;
-        vfx._maxRadius = Mathf.Max(1.2f, FarCornerDistance(center, screen.X / Mathf.Max(1f, screen.Y)));
 
         var capture = new BackBufferCopy
         {
@@ -141,10 +144,73 @@ public partial class NTimeStopVfx : ColorRect
         return vfx;
     }
 
-    /// <summary>光圈扩散完成时返回（此期间世界已冻结）。</summary>
+    /// <summary>怀表与波纹同时出现，波纹收回后开始出刀。</summary>
     public async Task ExpandAsync()
     {
-        await DriveAsync(0f, _maxRadius, ExpandSeconds, ParamRadius, easeOut: true);
+        PlayWatch();
+        await DriveAsync(WaveSeconds, ParamWavePhase, WavePhaseAt);
+    }
+
+    internal static float WavePhaseAt(float seconds)
+    {
+        if (seconds >= WaveSeconds) return 2f;
+        if (seconds < ExpandSeconds)
+        {
+            float remaining = 1f - seconds / ExpandSeconds;
+            return 1f - remaining * remaining;
+        }
+
+        float t = (seconds - ExpandSeconds) / (WaveSeconds - ExpandSeconds);
+        return 1f + t * t;
+    }
+
+    internal static float RecoveryAt(float seconds)
+    {
+        float t = Mathf.Clamp(seconds / RecoverSeconds, 0f, 1f);
+        return t * t;
+    }
+
+    private void PlayWatch()
+    {
+        if (ResourceLoader.Load<Texture2D>(WatchPath) is not { } texture)
+        {
+            return;
+        }
+
+        // 在滤镜与战斗 UI 之间绘制，随滤镜一起清理。
+        var watch = new Sprite2D
+        {
+            Name = "TimeWarpWatch",
+            Texture = texture,
+            ZAsRelative = false,
+            ZIndex = -1,
+        };
+        // AddChildSafely 可能延迟入树，入树后才能创建绑定到怀表的 Tween。
+        watch.Ready += () =>
+        {
+            void Animate(float seconds) => UpdateWatch(watch, Size, seconds);
+            Animate(0f);
+            Tween tween = watch.CreateTween();
+            tween.TweenMethod(Callable.From<float>(Animate), 0f, WatchSeconds, WatchSeconds);
+            tween.TweenCallback(Callable.From(watch.QueueFree));
+        };
+        this.AddChildSafely(watch);
+    }
+
+    internal static void UpdateWatch(Sprite2D watch, Vector2 size, float seconds)
+    {
+        watch.Visible = seconds >= 0f && seconds < WatchSeconds;
+        if (!watch.Visible) return;
+
+        // 第一圈上升并回落，第二圈按原版的五次平滑曲线淡出。
+        float turns = 2f * seconds / WatchSeconds;
+        float t = Mathf.Max(0f, 1f - turns);
+        float y = 0.3f + 0.7f * t * t * (3f * t - 2f);
+        float a = Mathf.Min(2f - turns, 1f);
+        watch.Position = new Vector2(size.X * 0.5f, size.Y * y);
+        watch.Scale = Vector2.One * (3f * size.Y / 1080f);
+        watch.Rotation = Mathf.Tau * turns;
+        watch.Modulate = new Color(1f, 1f, 1f, a * a * a * (a * (6f * a - 15f) + 10f));
     }
 
     /// <summary>渐回原色并解冻；无论成功与否都会清理。</summary>
@@ -152,7 +218,7 @@ public partial class NTimeStopVfx : ColorRect
     {
         try
         {
-            await DriveAsync(0f, 1f, RecoverSeconds, ParamRecover, easeOut: false);
+            await DriveAsync(RecoverSeconds, ParamRecover, RecoveryAt);
         }
         finally
         {
@@ -193,7 +259,7 @@ public partial class NTimeStopVfx : ColorRect
         }
     }
 
-    private async Task DriveAsync(float from, float to, float seconds, StringName param, bool easeOut)
+    private async Task DriveAsync(float seconds, StringName param, Func<float, float> valueAt)
     {
         float elapsed = 0f;
         while (elapsed < seconds)
@@ -210,11 +276,8 @@ public partial class NTimeStopVfx : ColorRect
 
             elapsed += delta;
             UpdateScreenSize();
-            float t = Mathf.Clamp(elapsed / seconds, 0f, 1f);
-            Set(param, Mathf.Lerp(from, to, easeOut ? 1f - (1f - t) * (1f - t) : t * t));
+            Set(param, valueAt(elapsed));
         }
-
-        Set(param, to);
     }
 
     private void Set(StringName param, float value)
@@ -362,18 +425,5 @@ public partial class NTimeStopVfx : ColorRect
 
         Vector2 center = node.GetGlobalRect().GetCenter();
         return new Vector2(center.X / Mathf.Max(1f, screen.X), center.Y / Mathf.Max(1f, screen.Y));
-    }
-
-    private static float FarCornerDistance(Vector2 center, float aspect)
-    {
-        float max = 0f;
-        foreach (Vector2 corner in new[] { Vector2.Zero, Vector2.Right, Vector2.Down, Vector2.One })
-        {
-            Vector2 offset = corner - center;
-            offset.X *= aspect;
-            max = Mathf.Max(max, offset.Length());
-        }
-
-        return max;
     }
 }
