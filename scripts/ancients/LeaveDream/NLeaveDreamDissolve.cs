@@ -170,7 +170,7 @@ public partial class NLeaveDreamDissolve : Control
     }
 
     /// <summary>构造溶解材质（从 <see cref="ShaderPath"/> 加载着色器）；加载失败时返回 null。</summary>
-    private static ShaderMaterial? CreateInkDissolveMaterial()
+    internal static ShaderMaterial? CreateInkDissolveMaterial()
     {
         var shader = GD.Load<Shader>(ShaderPath);
         if (shader == null)

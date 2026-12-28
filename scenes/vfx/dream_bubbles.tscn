@@ -1,0 +1,28 @@
+[gd_scene load_steps=7 format=3 uid="uid://byt4rnwwyhtf"]
+
+[ext_resource type="Shader" path="res://shaders/dream_bubble_process.gdshader" id="1_process"]
+[ext_resource type="Shader" path="res://shaders/dream_bubble_draw.gdshader" id="2_draw"]
+[ext_resource type="Texture2D" uid="uid://cjobv8nhi401w" path="res://images/vfx/ancient_entrances/dream_bubble.png" id="3_orb"]
+[ext_resource type="Texture2D" uid="uid://cxiiqaaq63nr7" path="res://images/vfx/ancient_entrances/light_01.png" id="4_light"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_process"]
+resource_local_to_scene = true
+shader = ExtResource("1_process")
+shader_parameter/field_size = Vector2(1920, 1080)
+shader_parameter/rise_range = Vector2(0.68, 0.83)
+shader_parameter/squeeze_amount = 0.24
+shader_parameter/size_factor = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_draw"]
+shader = ExtResource("2_draw")
+shader_parameter/halo = ExtResource("4_light")
+
+[node name="DreamBubbles" type="GPUParticles2D"]
+material = SubResource("ShaderMaterial_draw")
+amount = 7
+texture = ExtResource("3_orb")
+lifetime = 1.75
+visibility_rect = Rect2(-240, -240, 2400, 1560)
+local_coords = true
+fixed_fps = 0
+process_material = SubResource("ShaderMaterial_process")

@@ -10,6 +10,7 @@ render_mode unshaded;
 
 uniform sampler2D screen_src : hint_screen_texture, repeat_disable, filter_linear;
 uniform sampler2D ink_noise : repeat_enable;
+uniform bool anchor_to_screen = false;
 uniform float threshold : hint_range(0.0, 1.0) = 1.0;
 
 // 溶解前沿的毛边幅度。
@@ -58,8 +59,10 @@ void fragment() {
     src.rgb = mix(src.rgb, HAZE_TONE, k * 0.5);
 
     // 溶解：噪声低的地方先化开，于是全画面多点同时洇开，而不是整张一起淡。
-    float broad = texture(ink_noise, UV * 0.9).r;
-    float detail = texture(ink_noise, UV * 6.0).r;
+    // 开场精灵越界会改变 CanvasGroup 的包围盒，不能用它的局部 UV 定位噪声。
+    vec2 noise_uv = anchor_to_screen ? SCREEN_UV : UV;
+    float broad = texture(ink_noise, noise_uv * 0.9).r;
+    float detail = texture(ink_noise, noise_uv * 6.0).r;
     float field = broad * 0.82 + detail * 0.18;
     // 两端留余量：threshold=1 时一像素不溶，threshold=0 时一像素不剩
     float start = (1.0 - threshold) * 1.2 - 0.1;
