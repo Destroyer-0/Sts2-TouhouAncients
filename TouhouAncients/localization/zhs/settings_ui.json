@@ -4,6 +4,10 @@
   "TOUHOUANCIENTS-ENABLE_WORKSHOP_RECOMMEND.title": "开启幻想乡Mod推广！",
   "TOUHOUANCIENTS-ENABLE_WORKSHOP_RECOMMEND.hover.desc": "开启后，先古之民背景右下角处会随机出现其他东方Mod的推荐。",
 
+  "TOUHOUANCIENTS-ENABLE_TELEMETRY.title": "允许发送匿名统计",
+  "TOUHOUANCIENTS-ENABLE_TELEMETRY.hover.title": "允许发送匿名统计",
+  "TOUHOUANCIENTS-ENABLE_TELEMETRY.hover.desc": "开启后，将匿名统计东方先古之民的禁用情况、遗物选择、挑战结果及游戏通关情况，用于改善模组平衡性与游戏体验。不采集 Steam ID、玩家昵称、本地路径或游戏日志。您可以随时关闭此功能。",
+
   "TOUHOUANCIENTS-ENABLE_ENTRANCE_ANIMATION.title": "开启入场动画",
   "TOUHOUANCIENTS-ENABLE_ENTRANCE_ANIMATION.hover.title": "入场动画",
   "TOUHOUANCIENTS-ENABLE_ENTRANCE_ANIMATION.hover.desc": "为东方先古之民增添开幕入场效果。\n作者：leddele",

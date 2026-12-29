@@ -78,6 +78,7 @@ public class Entry
         // Mod 配置：只需创建 TouhouAncientsConfig 类，BaseLib 自动发现并注册
         Log.Info("Mod initialized!");
         ModConfigRegistry.Register("TouhouAncients", new TouhouAncientsConfig());
+        Telemetry.TelemetryHooks.Initialize();
     }
 
     /// <summary>

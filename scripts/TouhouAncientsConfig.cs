@@ -50,6 +50,19 @@ public class TouhouAncientsConfig : SimpleModConfig
     [ConfigHoverTip]
     public static bool EnableWorkshopRecommend { get; set; } = true;
 
+    [ConfigHoverTip]
+    public static bool EnableTelemetry
+    {
+        get => _enableTelemetry;
+        set
+        {
+            if (_enableTelemetry == value) return;
+            _enableTelemetry = value;
+            Telemetry.TelemetryHooks.SetConsent(value);
+        }
+    }
+    private static bool _enableTelemetry;
+
     /// <summary>
     /// 先古之民入场动画总开关。关闭后进入先古之民房间不再播放 shader 演出。
     /// </summary>
@@ -138,7 +151,7 @@ public class TouhouAncientsConfig : SimpleModConfig
     /// 返回 Type 对应的禁用位（0~25）；未识别的 Ancient 返回 -1。
     /// 位序必须与 <see cref="BuildBannedMask"/> 保持一致。
     /// </summary>
-    private static int GetBanBit(Type type)
+    internal static int GetBanBit(Type type)
     {
         return type.Name switch
         {
