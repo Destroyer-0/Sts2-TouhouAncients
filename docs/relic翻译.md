@@ -299,8 +299,9 @@
 ### 中文原文
 ```json
 "TOUHOUANCIENTS-MEDICINE_POISON_BOX.title": "蛊毒魔盒",
-"TOUHOUANCIENTS-MEDICINE_POISON_BOX.description": "拾起时，将你[gold]牌组[/gold]中的所有[gold]打击[/gold]变化为[gold]蛇咬[/gold]并[gold]附魔[/gold]：[purple]蛊毒3[/purple]。",
-"TOUHOUANCIENTS-MEDICINE_POISON_BOX.eventDescription": "将你[gold]牌组[/gold]中的所有[gold]打击[/gold]变化为[gold]蛇咬[/gold]并[gold]附魔[/gold]：[purple]蛊毒3[/purple]。",
+"TOUHOUANCIENTS-MEDICINE_POISON_BOX.description": "拾起时，将你[gold]牌组[/gold]中的任意张“[gold]打击[/gold]”变化为[gold]蛇咬[/gold]并[gold]附魔[/gold]：[purple]蛊毒3[/purple]。",
+"TOUHOUANCIENTS-MEDICINE_POISON_BOX.eventDescription": "将你[gold]牌组[/gold]中的任意张“[gold]打击[/gold]”变化为[gold]蛇咬[/gold]并[gold]附魔[/gold]：[purple]蛊毒3[/purple]。",
+"TOUHOUANCIENTS-MEDICINE_POISON_BOX.selectionScreenPrompt": "选择任意张“[gold]打击[/gold]”变化为[gold]蛇咬[/gold]。",
 "TOUHOUANCIENTS-MEDICINE_POISON_BOX.flavor": "八个无名小人偶，竹林偶遇大宝箱。机关隐秘毒蛇藏，八个只剩七。"
 ```
 
@@ -308,12 +309,23 @@
 | 字段 | 翻译 |
 |------|------|
 | `.title` | `Toxic Chemical Box` |
-| `.description` | `Upon pickup, Transform all [gold]Strikes[/gold] in your [gold]Deck[/gold] into [gold]Snakebite[/gold] and [gold]enchant[/gold] them with [purple]Toxic 3[/purple].` |
-| `.eventDescription` | `Transform all [gold]Strikes[/gold] in your [gold]Deck[/gold] into [gold]Snakebite[/gold] and [gold]enchant[/gold] them with [purple]Toxic 3[/purple].` |
+| `.description` | `Upon pickup, Transform any number of [gold]Strikes[/gold] in your [gold]Deck[/gold] into [gold]Snakebite[/gold] and [gold]enchant[/gold] them with [purple]Toxic 3[/purple].` |
+| `.eventDescription` | `Transform any number of [gold]Strikes[/gold] in your [gold]Deck[/gold] into [gold]Snakebite[/gold] and [gold]enchant[/gold] them with [purple]Toxic 3[/purple].` |
+| `.selectionScreenPrompt` | `Choose any number of [gold]Strikes[/gold] to [gold]Transform[/gold] into [gold]Snakebite[/gold].` |
 | `.flavor` | `Eight little nameless dolls found a great chest in the bamboo forest; one tripped its venomous snake hidden trap and then there were seven.` |
+
+### 日文翻译
+| 字段 | 翻译 |
+|------|------|
+| `.title` | `蠱毒の魔箱` |
+| `.description` | `入手時、[gold]デッキ[/gold]内の任意の枚数の[gold]ストライク[/gold]を[gold]蛇の噛みつき[/gold]に[gold]変化[/gold]させ、[purple]蠱毒3[/purple]で[gold]エンチャント[/gold]する。` |
+| `.eventDescription` | `[gold]デッキ[/gold]内の任意の枚数の[gold]ストライク[/gold]を[gold]蛇の噛みつき[/gold]に[gold]変化[/gold]させ、[purple]蠱毒3[/purple]で[gold]エンチャント[/gold]する。` |
+| `.selectionScreenPrompt` | `[gold]蛇の噛みつき[/gold]に[gold]変化[/gold]させる[gold]ストライク[/gold]を任意の枚数選ぶ。` |
+| `.flavor` | `八人の名もなき人形、竹林で大宝箱を見つけて。仕掛けの毒蛇に噛まれて、八人が七人に。` |
 
 ### 备注
 - **蛊毒 → Toxic**: 附魔名 `MEDICINE_POISON` 英文为 `Toxic`。`蛊毒3` 即 `Toxic 3`。
+- **任意张**：英文 `any number of`（套用 `PURGATORY_EMBERS` / `BRAIN_IN_A_VAT` 既有写法）；日文 `任意の枚数の`（套用 `PURGATORY_EMBERS.description`、`TUNAKI_SMOKING_PIPE.description`），选择界面 prompt 套用 `COSMIC_DECREE.selectionScreenPrompt` 的 `任意の枚数選ぶ`。
 
 ---
 

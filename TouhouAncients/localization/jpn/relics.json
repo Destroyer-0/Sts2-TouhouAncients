@@ -407,8 +407,9 @@
   "TOUHOUANCIENTS-STAGE_DEVICE.flavor": "九人の名もなき人形、舞踏会へ誘われて。狂おしい調べは止まらず、九人が八人に。",
 
   "TOUHOUANCIENTS-MEDICINE_POISON_BOX.title": "蠱毒の魔箱",
-  "TOUHOUANCIENTS-MEDICINE_POISON_BOX.description": "入手時、[gold]デッキ[/gold]内のすべての[gold]ストライク[/gold]を[gold]蛇の噛みつき[/gold]に[gold]変化[/gold]させ、[purple]蠱毒3[/purple]で[gold]エンチャント[/gold]する。",
-  "TOUHOUANCIENTS-MEDICINE_POISON_BOX.eventDescription": "[gold]デッキ[/gold]内のすべての[gold]ストライク[/gold]を[gold]蛇の噛みつき[/gold]に[gold]変化[/gold]させ、[purple]蠱毒3[/purple]で[gold]エンチャント[/gold]する。",
+  "TOUHOUANCIENTS-MEDICINE_POISON_BOX.description": "入手時、[gold]デッキ[/gold]内の任意の枚数の[gold]ストライク[/gold]を[gold]蛇の噛みつき[/gold]に[gold]変化[/gold]させ、[purple]蠱毒3[/purple]で[gold]エンチャント[/gold]する。",
+  "TOUHOUANCIENTS-MEDICINE_POISON_BOX.eventDescription": "[gold]デッキ[/gold]内の任意の枚数の[gold]ストライク[/gold]を[gold]蛇の噛みつき[/gold]に[gold]変化[/gold]させ、[purple]蠱毒3[/purple]で[gold]エンチャント[/gold]する。",
+  "TOUHOUANCIENTS-MEDICINE_POISON_BOX.selectionScreenPrompt": "[gold]蛇の噛みつき[/gold]に[gold]変化[/gold]させる[gold]ストライク[/gold]を任意の枚数選ぶ。",
   "TOUHOUANCIENTS-MEDICINE_POISON_BOX.flavor": "八人の名もなき人形、竹林で大宝箱を見つけて。仕掛けの毒蛇に噛まれて、八人が七人に。",
 
   "TOUHOUANCIENTS-LILY_BELL_DIARY.title": "鈴色の日記帳",
